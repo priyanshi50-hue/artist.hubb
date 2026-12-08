@@ -1369,25 +1369,6 @@ footer > span {
     background: #080808;
 }
 
-/* Full-width rooftop artwork */
-.hero-background {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.25) 0%,
-            rgba(0, 0, 0, 0.08) 55%,
-            rgba(0, 0, 0, 0.12) 100%
-        ),
-        url("assets/ishant-rooftop-artist.png");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
 
 /* Remove the separate image panel */
 .hero-visual {
