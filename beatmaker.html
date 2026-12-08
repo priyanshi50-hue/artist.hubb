@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <title>ISHANT STUDIO | BEAT SPACE</title>
+    <link rel="stylesheet" href="beatmaker.css">
+</head>
+<body>
+
+    <div class="studio">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">◈</span>
+                <div>
+                    <h1>ISHANT <span>STUDIO</span></h1>
+                    <p>BEAT SPACE</p>
+                </div>
+            </div>
+
+            <div class="project-name">
+                <input type="text" id="projectName" value="Untitled Project">
+            </div>
+
+            <div class="top-actions">
+    <button id="newProjectBtn" class="top-btn">NEW FILE</button>
+    <button id="saveProjectBtn" class="save-btn">SAVE PROJECT</button>
+    <button id="loadProjectBtn" class="top-btn">LOAD</button>
+    <button id="exportBtn" class="top-btn">EXPORT</button>
+</div>
+        </header>
+
+        <!-- TRANSPORT BAR -->
+        <section class="transport">
+
+            <div class="transport-buttons">
+                <button id="stopBtn" class="transport-btn">■</button>
+                <button id="playBtn" class="play-btn">▶</button>
+            </div>
+
+            <div class="tempo-box">
+                <label>BPM</label>
+                <input type="number" id="bpm" min="40" max="300" value="120">
+            </div>
+
+            <div class="time-signature">
+                <span>TIME</span>
+                <select id="timeSignature">
+                    <option value="4/4">4 / 4</option>
+                    <option value="3/4">3 / 4</option>
+                    <option value="6/8">6 / 8</option>
+                    <option value="5/4">5 / 4</option>
+                </select>
+            </div>
+
+            <div class="transport-status">
+                <span class="status-dot"></span>
+                <span id="statusText">READY</span>
+            </div>
+
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar">
+
+                <div class="sidebar-heading">
+                    <span>STUDIO TOOLS</span>
+                </div>
+
+                <button class="side-item active">
+                    <span>▦</span> Arrangement
+                </button>
+
+                <button class="side-item" id="openLibraryBtn">
+                    <span>♫</span> Instruments
+                </button>
+
+                <button class="side-item">
+                    <span>◉</span> Mixer
+                </button>
+
+                <button class="side-item">
+                    <span>◷</span> Effects
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-heading">
+                    <span>PROJECT</span>
+                </div>
+
+                <div class="project-info">
+                    <p>Tracks</p>
+                    <strong id="trackCount">0</strong>
+                </div>
+
+                <div class="project-info">
+                    <p>Tempo</p>
+                    <strong id="tempoDisplay">120 BPM</strong>
+                </div>
+
+                <div class="project-info">
+                    <p>Time signature</p>
+                    <strong id="signatureDisplay">4/4</strong>
+                </div>
+
+            </aside>
+
+            <!-- CENTER STUDIO -->
+            <section class="studio-content">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Arrangement</h2>
+                        <p>Build your composition track by track.</p>
+                    </div>
+
+                    <button id="addTrackBtn" class="add-track-btn">
+                        ＋ ADD TRACK
+                    </button>
+                </div>
+
+                <!-- TIMELINE -->
+                <div class="timeline-wrapper">
+
+                    <div class="timeline-top">
+                        <div class="track-label-header">TRACKS</div>
+
+                        <div class="timeline-ruler">
+                            <div class="bar-number">1</div>
+                            <div class="bar-number">2</div>
+                            <div class="bar-number">3</div>
+                            <div class="bar-number">4</div>
+                            <div class="bar-number">5</div>
+                            <div class="bar-number">6</div>
+                            <div class="bar-number">7</div>
+                            <div class="bar-number">8</div>
+                        </div>
+                    </div>
+
+                    <div id="trackArea" class="track-area">
+
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-symbol">♫</div>
+                            <h3>Your arrangement is empty</h3>
+                            <p>Add an instrument to begin creating.</p>
+                            <button id="emptyAddTrackBtn">＋ Add your first track</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- EDITOR -->
+                <section class="editor-panel">
+
+                    <div class="editor-header">
+                        <div>
+                            <h3 id="editorTitle">Track Editor</h3>
+                            <p id="editorSubtitle">Select a track to edit.</p>
+                        </div>
+
+                        <span class="editor-badge">EDITING AREA</span>
+                    </div>
+
+                    <div id="editorContent" class="editor-content">
+
+                        <div class="editor-placeholder">
+                            <div>⌘</div>
+                            <p>Your selected track's editor will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <!-- INSTRUMENT LIBRARY MODAL -->
+        <div class="modal-overlay" id="libraryModal">
+
+            <div class="library-modal">
+
+                <div class="library-top">
+
+                    <div>
+                        <p class="library-eyebrow">ISHANT STUDIO / SOUND COLLECTION</p>
+                        <h2>Instrument Library</h2>
+                        <p>Explore sounds and add instruments to your project.</p>
+                    </div>
+
+                    <button id="closeLibraryBtn" class="close-modal">✕</button>
+
+                </div>
+
+                <div class="library-search">
+                    <input
+                        type="text"
+                        id="instrumentSearch"
+                        placeholder="Search instruments..."
+                    >
+                </div>
+
+                <div class="library-filters" id="tierFilters">
+
+                    <button class="filter-btn active" data-tier="all">ALL</button>
+                    <button class="filter-btn" data-tier="foundational">FOUNDATIONAL</button>
+                    <button class="filter-btn" data-tier="intermediate">INTERMEDIATE</button>
+                    <button class="filter-btn" data-tier="advanced">ADVANCED</button>
+                    <button class="filter-btn" data-tier="experimental">EXPERIMENTAL</button>
+
+                </div>
+
+                <div class="library-body">
+
+                    <div class="instrument-list" id="instrumentList"></div>
+
+                    <div class="instrument-details" id="instrumentDetails">
+
+                        <div class="instrument-detail-empty">
+                            <div>♫</div>
+                            <h3>Select an instrument</h3>
+                            <p>Choose an instrument from the library to explore its available sounds.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="beatmaker.js"></script>
+    <script src="beatmaker-arrangement.js"></script>
+</body>
+</html>

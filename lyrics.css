@@ -1,0 +1,482 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #eee;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a51e27;
+}
+
+.nav-label,
+.back-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.back-link:hover {
+    color: #a51e27;
+}
+
+.hero {
+    padding: 110px 8%;
+    border-bottom: 1px solid #292929;
+}
+
+.eyebrow,
+.section-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+.eyebrow {
+    color: #a51e27;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(85px, 14vw, 175px);
+    line-height: .85;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: #a51e27;
+}
+
+.description {
+    max-width: 400px;
+    margin-top: 35px;
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.editor-section,
+.archive-section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.editor {
+    padding: 30px;
+    border: 1px solid #333;
+    background: #0c0c0c;
+}
+
+#lyricTitle,
+#lyricContent {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #eee;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+#lyricTitle {
+    padding: 15px 0 25px;
+    border-bottom: 1px solid #333;
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+#lyricContent {
+    min-height: 300px;
+    padding: 25px 0;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 2;
+}
+
+#lyricTitle::placeholder,
+#lyricContent::placeholder {
+    color: #555;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+#wordCount {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #777;
+}
+
+#saveButton {
+    padding: 15px 22px;
+    border: none;
+    background: #a51e27;
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#saveButton:hover {
+    background: #d02a35;
+}
+
+#message {
+    margin-top: 15px;
+    color: #a51e27;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+.saved-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    color: #777;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+}
+
+.saved-card {
+    padding: 25px;
+    border: 1px solid #333;
+    background: #0c0c0c;
+}
+
+.saved-card h3 {
+    margin-bottom: 15px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    color: #eee;
+}
+
+.saved-card p {
+    margin-bottom: 20px;
+    color: #999;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.saved-card button {
+    margin-right: 8px;
+    padding: 8px 12px;
+    border: 1px solid #555;
+    background: transparent;
+    color: #aaa;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.saved-card button:hover {
+    border-color: #a51e27;
+    color: #a51e27;
+}
+
+footer {
+    min-height: 100px;
+    padding: 30px 8%;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #777;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        height: 75px;
+        padding: 0 6%;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .hero,
+    .editor-section,
+    .archive-section {
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(75px, 17vw, 110px);
+    }
+
+    .section-heading {
+        flex-direction: column;
+    }
+
+    .editor {
+        padding: 18px;
+    }
+
+    .saved-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 6%;
+    }
+}
+/* CREATIVE CO-PILOT */
+
+#copilot-output {
+    margin-top: 30px;
+    padding: 30px;
+    background: #101010;
+    border: 1px solid #292929;
+    border-left: 3px solid #a3132d;
+    border-radius: 8px;
+    min-height: 100px;
+}
+
+#copilot-output h3 {
+    color: #e32645;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+#copilot-output p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+#copilot-input {
+    width: 100%;
+    padding: 15px;
+    background: #080808;
+    border: 1px solid #383838;
+    border-radius: 5px;
+    color: #eee;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+#copilot-input:focus {
+    border-color: #b3132d;
+}
+
+#copilot-output button {
+    padding: 13px 25px;
+    background: #a3132d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#copilot-output button:hover {
+    background: #d51d3e;
+    transform: translateY(-2px);
+}
+
+#copilot-result {
+    margin-top: 22px;
+    padding: 18px;
+    background: #090909;
+    border: 1px solid #252525;
+    border-radius: 5px;
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 700px) {
+    #copilot-output {
+        padding: 20px;
+    }
+
+    #copilot-output h3 {
+        font-size: 18px;
+    }
+}
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.language-selector label {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.language-selector select {
+    background: #111;
+    color: #eee;
+    border: 1px solid #542020;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.language-selector select:focus {
+    border-color: #b52b2b;
+}
+/* WORD VAULT */
+
+.vault-category {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.vault-category label {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.vault-category select {
+    background: #111;
+    color: #eee;
+    border: 1px solid #542020;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.vault-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.vault-words button {
+    background: #111;
+    color: #eee;
+    border: 1px solid #542020;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.vault-words button:hover {
+    background: #651919;
+    border-color: #b52b2b;
+    transform: translateY(-3px);
+}
+
+#copilot-result h3 {
+    color: #d34a4a;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+/* HOOK GENERATOR OPTIONS */
+
+.hook-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.hook-options label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c94b4b;
+}
+
+.hook-options select {
+    width: 100%;
+    padding: 13px;
+    background: #111;
+    color: #eee;
+    border: 1px solid #642222;
+    font-family: inherit;
+    outline: none;
+}
+
+.hook-options select:focus {
+    border-color: #c94b4b;
+}
+/* SAVED PROJECT TITLES */
+
+.saved-title {
+    margin-bottom: 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    color: #eee;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.saved-title:hover {
+    color: #a51e27;
+}

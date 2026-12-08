@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELEASE PLANNER | ISHANT.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#090909;
+    --panel:#111;
+    --panel2:#171717;
+    --line:#292929;
+    --red:#c83b3b;
+    --red2:#e45a5a;
+    --text:#eee;
+    --muted:#858585;
+    --green:#9ac59d;
+    --gold:#d8b36c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.navbar{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,9,9,.95);backdrop-filter:blur(12px);z-index:20}
+.logo{font:13px "DM Mono",monospace;letter-spacing:4px;color:white;text-decoration:none}
+.logo span{color:var(--red2)}
+.nav-label,.back{font:10px "DM Mono",monospace;letter-spacing:2px;color:var(--muted);text-decoration:none}
+.back:hover{color:white}
+.hero{padding:62px 7% 45px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 20%,rgba(160,30,40,.18),transparent 42%),linear-gradient(120deg,#100d0d,#090909)}
+.eyebrow{font:10px "DM Mono",monospace;letter-spacing:4px;color:var(--red2)}
+h1{font:clamp(45px,8vw,82px)/.95 "Oswald",sans-serif;margin:18px 0;text-transform:uppercase}
+h1 span{color:var(--red)}
+.hero p{font-size:13px;line-height:1.9;color:var(--muted);max-width:600px}
+.shell{max-width:1500px;margin:auto;padding:28px 5% 65px}
+.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.group{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #353535;background:#191919;color:#ddd;padding:10px 13px;font-size:9px;letter-spacing:1.2px;transition:.2s}
+button:hover{border-color:var(--red);color:var(--red2)}
+button.primary{background:var(--red);border-color:var(--red);color:white}
+button.primary:hover{background:#a92c2c;color:white}
+button.danger{color:#d77;border-color:#633}
+button:disabled{opacity:.4;cursor:not-allowed}
+.status{font:10px "DM Mono",monospace;color:var(--green);margin:8px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:15px}
+.stat strong{font:25px "DM Mono",monospace}
+.stat span{display:block;color:var(--muted);font:8px "DM Mono",monospace;letter-spacing:1.5px;margin-top:5px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 14px}
+.section-title h2{font:18px "Oswald",sans-serif;letter-spacing:2px;margin:0}
+.section-title small{font:9px "DM Mono",monospace;color:var(--red2);letter-spacing:1px}
+.pipeline{display:grid;grid-template-columns:repeat(7,minmax(125px,1fr));gap:8px;overflow-x:auto;padding-bottom:9px}
+.stage{background:var(--panel);border:1px solid var(--line);padding:13px;min-height:105px}
+.stage strong{font:22px "DM Mono",monospace}
+.stage span{display:block;font:9px "DM Mono",monospace;color:var(--muted);letter-spacing:1px;margin-top:8px}
+.stage.active{border-top:3px solid var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin-bottom:17px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.panel-head h2{font:16px "Oswald",sans-serif;letter-spacing:2px;margin:0}
+.panel-head small{font:9px "DM Mono",monospace;color:var(--red2);letter-spacing:1px}
+.muted{color:var(--muted);font-size:11px;line-height:1.8}
+label{display:block;font:9px "DM Mono",monospace;letter-spacing:1.5px;color:var(--muted);margin:12px 0 7px}
+input,textarea,select{width:100%;background:#090909;color:#eee;border:1px solid #303030;padding:11px;outline:none;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+input::placeholder,textarea::placeholder{color:#555}
+textarea{resize:vertical;line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px;margin-bottom:15px}
+.release-card{background:#151515;border:1px solid #303030;padding:17px;margin:11px 0}
+.release-card:hover{border-color:#654040}
+.release-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.release-name{font:21px "Oswald",sans-serif;letter-spacing:1px;margin:0 0 6px;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid #444;padding:5px 8px;font:8px "DM Mono",monospace;letter-spacing:1px;color:#bbb}
+.badge.red{border-color:#633;color:var(--red2)}
+.badge.green{border-color:#36563b;color:var(--green)}
+.badge.gold{border-color:#69552d;color:var(--gold)}
+.card-meta{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
+.card-desc{font-size:11px;line-height:1.8;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.card-actions button{padding:7px 9px;font-size:8px}
+.progress{height:5px;background:#292929;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--red);width:0}
+.empty{border:1px dashed #333;text-align:center;padding:27px;color:#777;font-size:11px;line-height:1.9}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #292929}
+.task:last-child{border-bottom:0}
+.task input{width:auto;margin-top:3px;accent-color:var(--red)}
+.task span{font-size:11px;line-height:1.6}
+.task.done span{text-decoration:line-through;color:#666}
+.countdown{font:24px "DM Mono",monospace;color:var(--red2);margin:8px 0}
+.countdown-label{font:9px "DM Mono",monospace;color:var(--muted);letter-spacing:1px}
+.asset-row{padding:10px 0;border-bottom:1px solid #292929;font-size:11px;line-height:1.6}
+.asset-row:last-child{border-bottom:0}
+.modal-bg{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal{width:min(700px,100%);max-height:88vh;overflow:auto;background:#141414;border:1px solid #444;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h2{font:21px "Oswald",sans-serif;letter-spacing:2px}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.footer{padding:30px;text-align:center;color:#555;font:9px "DM Mono",monospace;letter-spacing:3px}
+.toast{position:fixed;bottom:20px;right:20px;background:#181818;border:1px solid #444;padding:13px 17px;font:10px "DM Mono",monospace;z-index:100;display:none;max-width:90vw}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:650px){.navbar{padding:0 4%}.nav-label{display:none}.hero{padding:43px 6%}.shell{padding:20px 4%}.panel{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="workspace.html">ISHANT<span>.</span></a>
+    <span class="nav-label">CREATIVE STUDIO / 08</span>
+    <a class="back" href="workspace.html">← BACK TO STUDIO</a>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">08 / THE RELEASE DEPARTMENT</div>
+    <h1>RELEASE<br><span>PLANNER.</span></h1>
+    <p>
+        Take every track from its first idea to its final release.
+        Organise production, track deadlines, prepare assets and build
+        a release plan without losing the details.
+    </p>
+</section>
+
+<main class="shell">
+
+    <div class="toolbar">
+        <div class="group">
+            <button class="primary" id="newReleaseBtn">+ NEW RELEASE</button>
+            <button id="exportBtn">EXPORT BACKUP ↓</button>
+        </div>
+        <div class="group">
+            <button id="importBtn">IMPORT BACKUP ↑</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+    </div>
+
+    <div class="status" id="status">READY / LOCAL AUTOSAVE ENABLED</div>
+
+    <div class="stats">
+        <div class="stat"><strong id="totalCount">0</strong><span>TOTAL PROJECTS</span></div>
+        <div class="stat"><strong id="activeCount">0</strong><span>IN PROGRESS</span></div>
+        <div class="stat"><strong id="readyCount">0</strong><span>READY TO RELEASE</span></div>
+        <div class="stat"><strong id="releasedCount">0</strong><span>RELEASED</span></div>
+    </div>
+
+    <div class="section-title">
+        <h2>RELEASE PIPELINE</h2>
+        <small>01 / PROJECT STATUS</small>
+    </div>
+
+    <div class="pipeline" id="pipeline"></div>
+
+    <div class="grid" style="margin-top:22px">
+
+        <section>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>RELEASE ARCHIVE</h2>
+                    <small id="archiveCount">0 PROJECTS</small>
+                </div>
+
+                <div class="controls">
+                    <input id="searchInput" placeholder="SEARCH RELEASES...">
+
+                    <select id="filterStage">
+                        <option value="all">ALL STAGES</option>
+                        <option>IDEA</option>
+                        <option>WRITING</option>
+                        <option>RECORDING</option>
+                        <option>MIXING</option>
+                        <option>MASTERING</option>
+                        <option>READY</option>
+                        <option>RELEASED</option>
+                    </select>
+
+                    <select id="sortBy">
+                        <option value="updated">RECENTLY UPDATED</option>
+                        <option value="date">RELEASE DATE</option>
+                        <option value="name">TITLE A–Z</option>
+                    </select>
+                </div>
+
+                <div id="releaseList"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>UPCOMING DEADLINES</h2>
+                    <small>02 / WHAT'S NEXT</small>
+                </div>
+                <div id="deadlineList"></div>
+            </div>
+
+        </section>
+
+        <aside>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>NEXT RELEASE</h2>
+                    <small>03 / COUNTDOWN</small>
+                </div>
+                <div id="nextRelease">
+                    <p class="empty">No upcoming releases scheduled.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>RELEASE CHECKLIST</h2>
+                    <small>04 / STANDARD</small>
+                </div>
+                <p class="muted">
+                    A reference checklist for preparing a track.
+                    Each project has its own editable checklist.
+                </p>
+                <div id="standardChecklist"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>RELEASE NOTES</h2>
+                    <small>05 / REMINDERS</small>
+                </div>
+                <p class="muted">
+                    Keep your release strategy, platform requirements,
+                    collaborators and important reminders organised.
+                </p>
+                <textarea id="globalNotes" rows="6" placeholder="General release strategy, notes and reminders..."></textarea>
+                <button class="primary" id="saveGlobalNotes" style="margin-top:10px">SAVE NOTES</button>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">ISHANT. — FROM DRAFT TO RELEASE.</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- PROJECT MODAL -->
+
+<div class="modal-bg" id="projectModal">
+    <div class="modal">
+
+        <div class="modal-head">
+            <h2 id="modalTitle">NEW RELEASE</h2>
+            <button id="closeModal">CLOSE ×</button>
+        </div>
+
+        <input type="hidden" id="projectId">
+
+        <label>TRACK / PROJECT NAME</label>
+        <input id="projectName" maxlength="100" placeholder="Untitled release">
+
+        <div class="two">
+            <div>
+                <label>RELEASE TYPE</label>
+                <select id="releaseType">
+                    <option>Single</option>
+                    <option>EP</option>
+                    <option>Album</option>
+                    <option>Mixtape</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div>
+                <label>CURRENT STAGE</label>
+                <select id="stage">
+                    <option>IDEA</option>
+                    <option>WRITING</option>
+                    <option>RECORDING</option>
+                    <option>MIXING</option>
+                    <option>MASTERING</option>
+                    <option>READY</option>
+                    <option>RELEASED</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="three">
+            <div>
+                <label>RELEASE DATE</label>
+                <input id="releaseDate" type="date">
+            </div>
+            <div>
+                <label>TARGET BPM</label>
+                <input id="projectBpm" type="number" min="40" max="240" placeholder="100">
+            </div>
+            <div>
+                <label>MUSICAL KEY</label>
+                <input id="projectKey" placeholder="e.g. A Minor">
+            </div>
+        </div>
+
+        <label>PROJECT DESCRIPTION</label>
+        <textarea id="description" rows="3" placeholder="Concept, sound, direction and intended audience..."></textarea>
+
+        <label>COLLABORATORS / PRODUCER</label>
+        <input id="collaborators" placeholder="Names, roles, producer...">
+
+        <label>ARTWORK REFERENCE</label>
+        <input id="artwork" placeholder="Artwork filename or reference">
+
+        <label>PLATFORM / DISTRIBUTION NOTES</label>
+        <textarea id="distribution" rows="3" placeholder="Platforms, distributor, metadata, release notes..."></textarea>
+
+        <label>PERSONAL DEADLINE</label>
+        <input id="deadline" type="date">
+
+        <label>PROJECT CHECKLIST</label>
+        <div id="projectChecklist"></div>
+
+        <label>ADDITIONAL NOTES</label>
+        <textarea id="projectNotes" rows="4" placeholder="Anything else to remember..."></textarea>
+
+        <div class="modal-actions">
+            <button class="primary" id="saveProject">SAVE PROJECT</button>
+            <button id="deleteProject" class="danger" style="display:none">DELETE PROJECT</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "ishantReleasePlanner_v1";
+
+const STAGES = [
+    "IDEA",
+    "WRITING",
+    "RECORDING",
+    "MIXING",
+    "MASTERING",
+    "READY",
+    "RELEASED"
+];
+
+const DEFAULT_TASKS = [
+    "Finalise lyrics",
+    "Complete instrumental / beat",
+    "Record lead vocals",
+    "Record doubles and ad-libs",
+    "Complete vocal editing",
+    "Finish mixing",
+    "Complete mastering",
+    "Finalise cover artwork",
+    "Prepare title and credits",
+    "Check audio export quality",
+    "Prepare promotional content",
+    "Confirm distribution details",
+    "Schedule release"
+];
+
+let projects = loadProjects();
+let editingId = null;
+
+function loadProjects(){
+    try{
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    }catch(error){
+        return [];
+    }
+}
+
+function save(){
+    try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        $("status").textContent = "SAVED / " + new Date().toLocaleTimeString();
+        return true;
+    }catch(error){
+        notify("Storage full. Export a backup.");
+        return false;
+    }
+}
+
+function uid(){
+    return "release_" + Date.now() + "_" + Math.random().toString(36).slice(2,7);
+}
+
+function esc(value){
+    return String(value ?? "").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+}
+
+function notify(message){
+    $("toast").textContent = message;
+    $("toast").style.display = "block";
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(()=>$("toast").style.display="none",2500);
+}
+
+function dateValue(date){
+    if(!date) return "Not scheduled";
+    return new Date(date + "T00:00:00").toLocaleDateString(undefined,{
+        day:"numeric",month:"short",year:"numeric"
+    });
+}
+
+function daysUntil(date){
+    if(!date) return null;
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const target = new Date(date + "T00:00:00");
+    return Math.ceil((target-today)/86400000);
+}
+
+function completedTasks(project){
+    return (project.tasks || []).filter(task=>task.done).length;
+}
+
+function progress(project){
+    const tasks = project.tasks || [];
+    if(!tasks.length) return 0;
+    return Math.round(completedTasks(project)/tasks.length*100);
+}
+
+
+// =====================================
+// PROJECT MODAL
+// =====================================
+
+function openModal(project=null){
+
+    editingId = project?.id || null;
+
+    $("modalTitle").textContent = project ? "EDIT RELEASE" : "NEW RELEASE";
+
+    $("projectId").value = project?.id || "";
+    $("projectName").value = project?.name || "";
+    $("releaseType").value = project?.type || "Single";
+    $("stage").value = project?.stage || "IDEA";
+    $("releaseDate").value = project?.releaseDate || "";
+    $("projectBpm").value = project?.bpm || "";
+    $("projectKey").value = project?.key || "";
+    $("description").value = project?.description || "";
+    $("collaborators").value = project?.collaborators || "";
+    $("artwork").value = project?.artwork || "";
+    $("distribution").value = project?.distribution || "";
+    $("deadline").value = project?.deadline || "";
+    $("projectNotes").value = project?.notes || "";
+
+    $("deleteProject").style.display = project ? "inline-block" : "none";
+
+    const tasks = project?.tasks || DEFAULT_TASKS.map((label,index)=>({
+        id:"task_"+index,
+        label,
+        done:false
+    }));
+
+    $("projectChecklist").innerHTML = tasks.map(task=>`
+        <div class="task ${task.done?"done":""}">
+            <input type="checkbox" data-task="${esc(task.id)}" ${task.done?"checked":""}>
+            <span>${esc(task.label)}</span>
+        </div>
+    `).join("");
+
+    $("projectModal").style.display = "flex";
+}
+
+function closeModal(){
+    $("projectModal").style.display = "none";
+    editingId = null;
+}
+
+function readModalTasks(){
+    const oldProject = projects.find(p=>p.id===editingId);
+    const oldTasks = oldProject?.tasks || [];
+
+    return [...$("projectChecklist").querySelectorAll("[data-task]")].map(input=>{
+        const old = oldTasks.find(task=>task.id===input.dataset.task);
+        const label = input.parentElement.querySelector("span").textContent;
+
+        return {
+            id:input.dataset.task,
+            label,
+            done:input.checked
+        };
+    });
+}
+
+function saveProject(){
+
+    const name = $("projectName").value.trim();
+
+    if(!name){
+        notify("Enter a track name first.");
+        $("projectName").focus();
+        return;
+    }
+
+    const existing = projects.find(p=>p.id===editingId);
+
+    const project = {
+        id:editingId || uid(),
+        name,
+        type:$("releaseType").value,
+        stage:$("stage").value,
+        releaseDate:$("releaseDate").value,
+        bpm:$("projectBpm").value,
+        key:$("projectKey").value.trim(),
+        description:$("description").value.trim(),
+        collaborators:$("collaborators").value.trim(),
+        artwork:$("artwork").value.trim(),
+        distribution:$("distribution").value.trim(),
+        deadline:$("deadline").value,
+        tasks:readModalTasks(),
+        notes:$("projectNotes").value.trim(),
+        createdAt:existing?.createdAt || new Date().toISOString(),
+        updatedAt:new Date().toISOString()
+    };
+
+    if(existing){
+        projects = projects.map(p=>p.id===editingId ? project : p);
+    }else{
+        projects.unshift(project);
+    }
+
+    save();
+    render();
+    closeModal();
+    notify(existing ? "Release updated." : "Release created.");
+}
+
+
+// =====================================
+// RENDER PIPELINE
+// =====================================
+
+function renderPipeline(){
+
+    $("pipeline").innerHTML = STAGES.map(stage=>{
+        const count = projects.filter(p=>p.stage===stage).length;
+
+        return `
+            <div class="stage ${count?"active":""}">
+                <strong>${String(count).padStart(2,"0")}</strong>
+                <span>${stage}</span>
+            </div>
+        `;
+    }).join("");
+
+}
+
+
+// =====================================
+// RENDER ARCHIVE
+// =====================================
+
+function renderProjects(){
+
+    const search = $("searchInput").value.toLowerCase().trim();
+    const filter = $("filterStage").value;
+    const sort = $("sortBy").value;
+
+    let list = [...projects];
+
+    if(search){
+        list = list.filter(p=>
+            [p.name,p.type,p.stage,p.description,p.collaborators]
+            .join(" ").toLowerCase().includes(search)
+        );
+    }
+
+    if(filter!=="all"){
+        list = list.filter(p=>p.stage===filter);
+    }
+
+    if(sort==="updated"){
+        list.sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
+    }
+
+    if(sort==="date"){
+        list.sort((a,b)=>(a.releaseDate||"9999").localeCompare(b.releaseDate||"9999"));
+    }
+
+    if(sort==="name"){
+        list.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+
+    $("archiveCount").textContent = list.length + " PROJECTS";
+
+    if(!list.length){
+        $("releaseList").innerHTML = `
+            <div class="empty">
+                NO RELEASES FOUND.<br>
+                CREATE YOUR FIRST RELEASE PROJECT.
+            </div>
+        `;
+        return;
+    }
+
+    $("releaseList").innerHTML = list.map(p=>{
+
+        const pct = progress(p);
+        const days = daysUntil(p.releaseDate);
+
+        let countdown = "NO RELEASE DATE";
+        if(days!==null){
+            countdown = days===0 ? "RELEASE DAY" :
+                days>0 ? days+" DAYS TO RELEASE" :
+                Math.abs(days)+" DAYS PAST TARGET";
+        }
+
+        const stageClass = p.stage==="RELEASED" ? "green" :
+            p.stage==="READY" ? "gold" : "red";
+
+        return `
+            <article class="release-card">
+
+                <div class="release-top">
+                    <div>
+                        <h3 class="release-name">${esc(p.name)}</h3>
+                        <div class="muted">${esc(p.type)} · ${esc(p.key || "Key undecided")}${p.bpm?" · "+esc(p.bpm)+" BPM":""}</div>
+                    </div>
+                    <span class="badge ${stageClass}">${esc(p.stage)}</span>
+                </div>
+
+                <div class="card-meta">
+                    <span class="badge">${esc(countdown)}</span>
+                    <span class="badge">RELEASE: ${esc(dateValue(p.releaseDate))}</span>
+                    ${p.deadline?`<span class="badge">DEADLINE: ${esc(dateValue(p.deadline))}</span>`:""}
+                </div>
+
+                <div class="card-desc">${esc(p.description || "No project description added.")}</div>
+
+                <div class="progress"><span style="width:${pct}%"></span></div>
+                <div class="muted">${completedTasks(p)} / ${(p.tasks||[]).length} CHECKLIST ITEMS COMPLETED · ${pct}%</div>
+
+                <div class="card-actions">
+                    <button data-action="edit" data-id="${esc(p.id)}">OPEN PROJECT ↗</button>
+                    <button data-action="next" data-id="${esc(p.id)}">NEXT STAGE →</button>
+                    <button data-action="duplicate" data-id="${esc(p.id)}">DUPLICATE</button>
+                </div>
+
+            </article>
+        `;
+    }).join("");
+
+}
+
+
+// =====================================
+// DEADLINES
+// =====================================
+
+function renderDeadlines(){
+
+    const items = projects
+        .filter(p=>p.deadline && p.stage!=="RELEASED")
+        .sort((a,b)=>a.deadline.localeCompare(b.deadline));
+
+    if(!items.length){
+        $("deadlineList").innerHTML = `<p class="empty">NO UPCOMING DEADLINES.</p>`;
+        return;
+    }
+
+    $("deadlineList").innerHTML = items.slice(0,8).map(p=>{
+
+        const days = daysUntil(p.deadline);
+
+        return `
+            <div class="asset-row">
+                <strong>${esc(p.name)}</strong>
+                <div class="muted">${esc(dateValue(p.deadline))} · ${
+                    days<0 ? Math.abs(days)+" days overdue" :
+                    days===0 ? "Due today" : days+" days remaining"
+                }</div>
+            </div>
+        `;
+    }).join("");
+
+}
+
+
+// =====================================
+// NEXT RELEASE COUNTDOWN
+// =====================================
+
+function renderNextRelease(){
+
+    const upcoming = projects
+        .filter(p=>p.releaseDate && p.stage!=="RELEASED" && daysUntil(p.releaseDate)>=0)
+        .sort((a,b)=>a.releaseDate.localeCompare(b.releaseDate));
+
+    if(!upcoming.length){
+        $("nextRelease").innerHTML = `<p class="empty">NO UPCOMING RELEASES SCHEDULED.</p>`;
+        return;
+    }
+
+    const p = upcoming[0];
+    const days = daysUntil(p.releaseDate);
+
+    $("nextRelease").innerHTML = `
+        <div class="muted">NEXT SCHEDULED PROJECT</div>
+        <h3 class="release-name">${esc(p.name)}</h3>
+        <div class="countdown">${days===0?"TODAY":days+" DAYS"}</div>
+        <div class="countdown-label">UNTIL TARGET RELEASE</div>
+        <div class="card-meta">
+            <span class="badge red">${esc(p.stage)}</span>
+            <span class="badge">${esc(dateValue(p.releaseDate))}</span>
+        </div>
+        <button data-action="edit" data-id="${esc(p.id)}" style="margin-top:10px">OPEN PROJECT ↗</button>
+    `;
+
+}
+
+
+// =====================================
+// STANDARD CHECKLIST
+// =====================================
+
+function renderStandardChecklist(){
+
+    $("standardChecklist").innerHTML = DEFAULT_TASKS.map(task=>`
+        <div class="task">
+            <input type="checkbox" disabled>
+            <span>${esc(task)}</span>
+        </div>
+    `).join("");
+
+}
+
+
+// =====================================
+// STATS
+// =====================================
+
+function renderStats(){
+
+    $("totalCount").textContent = projects.length;
+
+    $("activeCount").textContent =
+        projects.filter(p=>!["READY","RELEASED"].includes(p.stage)).length;
+
+    $("readyCount").textContent =
+        projects.filter(p=>p.stage==="READY").length;
+
+    $("releasedCount").textContent =
+        projects.filter(p=>p.stage==="RELEASED").length;
+
+}
+
+
+// =====================================
+// ACTIONS
+// =====================================
+
+$("releaseList").addEventListener("click",event=>{
+
+    const button = event.target.closest("[data-action]");
+    if(!button) return;
+
+    const project = projects.find(p=>p.id===button.dataset.id);
+    if(!project) return;
+
+    const action = button.dataset.action;
+
+    if(action==="edit"){
+        openModal(project);
+    }
+
+    if(action==="next"){
+
+        const index = STAGES.indexOf(project.stage);
+
+        if(index<STAGES.length-1){
+            project.stage = STAGES[index+1];
+            project.updatedAt = new Date().toISOString();
+            save();
+            render();
+            notify("Moved to "+project.stage+".");
+        }else{
+            notify("Already released.");
+        }
+
+    }
+
+    if(action==="duplicate"){
+
+        const copy = JSON.parse(JSON.stringify(project));
+
+        copy.id = uid();
+        copy.name += " — COPY";
+        copy.stage = "IDEA";
+        copy.releaseDate = "";
+        copy.deadline = "";
+        copy.createdAt = new Date().toISOString();
+        copy.updatedAt = new Date().toISOString();
+
+        copy.tasks = copy.tasks.map(task=>({...task,done:false}));
+
+        projects.unshift(copy);
+
+        save();
+        render();
+        notify("Project duplicated.");
+
+    }
+
+});
+
+$("nextRelease").addEventListener("click",event=>{
+
+    const button = event.target.closest("[data-action='edit']");
+    if(!button) return;
+
+    const project = projects.find(p=>p.id===button.dataset.id);
+    if(project) openModal(project);
+
+});
+
+$("deleteProject").addEventListener("click",()=>{
+
+    if(!editingId) return;
+
+    if(!confirm("Delete this release project permanently?")) return;
+
+    projects = projects.filter(p=>p.id!==editingId);
+
+    save();
+    render();
+    closeModal();
+
+    notify("Project deleted.");
+
+});
+
+
+// =====================================
+// GLOBAL NOTES
+// =====================================
+
+$("globalNotes").value = localStorage.getItem("ishantReleaseGlobalNotes_v1") || "";
+
+$("saveGlobalNotes").addEventListener("click",()=>{
+
+    localStorage.setItem(
+        "ishantReleaseGlobalNotes_v1",
+        $("globalNotes").value
+    );
+
+    notify("Release notes saved.");
+
+});
+
+
+// =====================================
+// EXPORT / IMPORT
+// =====================================
+
+$("exportBtn").addEventListener("click",()=>{
+
+    const backup = {
+        app:"ISHANT RELEASE PLANNER",
+        version:1,
+        exportedAt:new Date().toISOString(),
+        projects,
+        globalNotes:$("globalNotes").value
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(backup,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "ishant-release-planner-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    notify("Backup exported.");
+
+});
+
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+
+$("importFile").addEventListener("change",async event=>{
+
+    const file = event.target.files[0];
+    if(!file) return;
+
+    try{
+
+        const data = JSON.parse(await file.text());
+
+        if(!Array.isArray(data.projects)){
+            throw new Error("Invalid backup.");
+        }
+
+        const ids = new Set(projects.map(p=>p.id));
+        let count = 0;
+
+        data.projects.forEach(p=>{
+
+            if(!p.name || !Array.isArray(p.tasks)) return;
+            if(p.id && ids.has(p.id)) return;
+
+            projects.push({
+                ...p,
+                id:p.id || uid()
+            });
+
+            count++;
+
+        });
+
+        if(typeof data.globalNotes==="string"){
+            $("globalNotes").value = data.globalNotes;
+            localStorage.setItem("ishantReleaseGlobalNotes_v1",data.globalNotes);
+        }
+
+        save();
+        render();
+
+        notify(count+" projects imported.");
+
+    }catch(error){
+
+        notify("Invalid backup file.");
+
+    }
+
+    event.target.value = "";
+
+});
+
+
+// =====================================
+// EVENT BINDINGS
+// =====================================
+
+$("newReleaseBtn").addEventListener("click",()=>openModal());
+
+$("saveProject").addEventListener("click",saveProject);
+
+$("closeModal").addEventListener("click",closeModal);
+
+$("projectModal").addEventListener("click",event=>{
+    if(event.target===$("projectModal")) closeModal();
+});
+
+$("searchInput").addEventListener("input",renderProjects);
+$("filterStage").addEventListener("change",renderProjects);
+$("sortBy").addEventListener("change",renderProjects);
+
+
+// =====================================
+// INITIALISE
+// =====================================
+
+function render(){
+
+    renderPipeline();
+    renderProjects();
+    renderDeadlines();
+    renderNextRelease();
+    renderStats();
+
+}
+
+render();
+renderStandardChecklist();
+
+</script>
+
+</body>
+</html>

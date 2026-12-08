@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYRICS LAB | ISHANT.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="lyrics.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">ISHANT<span>.</span></a>
+        <span class="nav-label">CREATIVE STUDIO / 001</span>
+        <a href="workspace.html" class="back-link">← BACK TO STUDIO</a>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">01 / THE WRITING ROOM</p>
+            <h1>LYRICS<br><span>LAB.</span></h1>
+            <p class="description">
+                Every line starts somewhere. Capture unfinished ideas,
+                experiment with words and turn thoughts into music.
+            </p>
+        </section>
+
+        <section class="editor-section">
+
+            <div class="section-heading">
+                <span>02 / NEW CREATION</span>
+                <span>YOUR WORDS. YOUR RULES.</span>
+            </div>
+
+            <div class="editor">
+
+                <input type="text" id="lyricTitle"
+                    placeholder="GIVE THIS PIECE A TITLE...">
+
+                <textarea id="lyricContent"
+                    placeholder="Start writing here...&#10;&#10;A verse. A hook. A thought."></textarea>
+
+                <div class="editor-bottom">
+                    <span id="wordCount">0 WORDS</span>
+                    <button id="saveButton">SAVE YOUR WORDS ↗</button>
+                </div>
+
+                <p id="message"></p>
+
+            </div>
+
+        </section>
+<section class="copilot-section">
+
+    <div class="section-heading">
+        <span>03 / CREATIVE CO-PILOT</span>
+        <span>YOUR WRITING ASSISTANT ✦</span>
+    </div>
+
+    <div class="copilot-box">
+
+        <div class="copilot-heading">
+            <span>✦</span>
+            <h2>LET'S CREATE SOMETHING.</h2>
+        </div>
+
+        <p>Choose a tool to develop your ideas and experiment with words.</p>
+
+        <div class="copilot-tools">
+
+            <button onclick="creativeTool('rhyme')">
+                RHYME FINDER ↗
+            </button>
+
+            <button onclick="creativeTool('words')">
+                WORD UPGRADE ↗
+            </button>
+
+            <button onclick="creativeTool('hook')">
+                HOOK GENERATOR ↗
+            </button>
+
+            <button onclick="creativeTool('spark')">
+                CREATIVE SPARK ↗
+            </button>
+<button onclick="creativeTool('vault')">
+    WORD VAULT ↗
+</button>
+        </div>
+
+        <div class="language-selector">
+    <label for="copilot-language">WRITING LANGUAGE</label>
+    <select id="copilot-language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="pa">Punjabi</option>
+        <option value="ur">Urdu</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+    </select>
+</div>
+        <div id="copilot-output">
+            YOUR CREATIVE SUGGESTIONS WILL APPEAR HERE.
+        </div>
+
+    </div>
+
+</section>
+        <section class="archive-section">
+
+            <div class="section-heading">
+                <span>03 / THE ARCHIVE</span>
+                <span>YOUR SAVED WRITING</span>
+            </div>
+
+            <div id="savedLyrics" class="saved-grid"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>ISHANT. — INDEPENDENT BY DESIGN.</span>
+        <span>KEEP CREATING.</span>
+    </footer>
+
+
+    <script>
+
+        const STORAGE_KEY = "ishantLyrics";
+
+        const titleInput = document.getElementById("lyricTitle");
+        const contentInput = document.getElementById("lyricContent");
+        const saveButton = document.getElementById("saveButton");
+        const wordCount = document.getElementById("wordCount");
+        const message = document.getElementById("message");
+        const savedLyrics = document.getElementById("savedLyrics");
+
+        let editingId = null;
+
+        function getLyrics() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function updateWordCount() {
+            const text = contentInput.value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            wordCount.textContent = count + " WORDS";
+        }
+
+        contentInput.addEventListener("input", updateWordCount);
+
+        function renderLyrics() {
+    const lyrics = getLyrics();
+    savedLyrics.innerHTML = "";
+
+    if (lyrics.length === 0) {
+        savedLyrics.textContent = "NOTHING HERE YET. START WRITING.";
+        return;
+    }
+
+    lyrics.forEach(lyric => {
+        const card = document.createElement("article");
+        card.className = "saved-card";
+
+        // Clickable project title
+        const title = document.createElement("h3");
+        title.className = "saved-title";
+        title.textContent = lyric.title;
+        title.onclick = () => editLyric(lyric.id);
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "EDIT";
+        editButton.onclick = () => editLyric(lyric.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "DELETE";
+        deleteButton.onclick = () => deleteLyric(lyric.id);
+
+        card.append(title, editButton, deleteButton);
+        savedLyrics.appendChild(card);
+    });
+}
+        function saveLyric() {
+
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+
+            if (!title || !content) {
+                message.textContent = "ADD A TITLE AND SOME WORDS FIRST.";
+                return;
+            }
+
+            const lyrics = getLyrics();
+
+            if (editingId) {
+
+                const index = lyrics.findIndex(item => item.id === editingId);
+
+                if (index !== -1) {
+                    lyrics[index].title = title;
+                    lyrics[index].content = content;
+                }
+
+                editingId = null;
+                saveButton.textContent = "SAVE YOUR WORDS ↗";
+
+            } else {
+
+                lyrics.unshift({
+                    id: Date.now().toString(),
+                    title,
+                    content
+                });
+
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lyrics));
+
+            titleInput.value = "";
+            contentInput.value = "";
+            updateWordCount();
+
+            message.textContent = "SAVED SUCCESSFULLY.";
+            renderLyrics();
+        }
+
+        function editLyric(id) {
+
+            const lyric = getLyrics().find(item => item.id === id);
+
+            if (!lyric) return;
+
+            titleInput.value = lyric.title;
+            contentInput.value = lyric.content;
+
+            editingId = id;
+
+            saveButton.textContent = "UPDATE YOUR WORDS ↗";
+            message.textContent = "EDITING: " + lyric.title;
+
+            updateWordCount();
+
+            window.scrollTo({
+                top: document.querySelector(".editor-section").offsetTop,
+                behavior: "smooth"
+            });
+        }
+
+        function deleteLyric(id) {
+
+            const updated = getLyrics().filter(item => item.id !== id);
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+
+            if (editingId === id) {
+                editingId = null;
+                titleInput.value = "";
+                contentInput.value = "";
+                saveButton.textContent = "SAVE YOUR WORDS ↗";
+                updateWordCount();
+            }
+
+            renderLyrics();
+        }
+
+        saveButton.addEventListener("click", saveLyric);
+
+        renderLyrics();
+        updateWordCount();
+// CREATIVE CO-PILOT
+
+// CREATIVE CO-PILOT
+
+const copilotOutput = document.getElementById("copilot-output");
+
+const copilotTools = {
+    rhyme: {
+        title: "RHYME FINDER",
+        description: "Find words that rhyme with your word.",
+        placeholder: "Enter a word..."
+    },
+
+    words: {
+        title: "WORD UPGRADE",
+        description: "Find stronger alternatives for your words.",
+        placeholder: "Enter a word..."
+    },
+
+    hook: {
+        title: "HOOK GENERATOR",
+        description: "Get ideas for your next song hook.",
+        placeholder: "Enter your song's theme..."
+    },
+
+    sspark: {
+    title: "CREATIVE SPARK",
+    description: "Get a fresh idea when you're stuck.",
+    placeholder: "What are you writing about?"
+},
+
+vault: {
+    title: "WORD VAULT",
+    description: "Discover rare, poetic and powerful vocabulary.",
+    placeholder: "Search for a word or its meaning..."
+}
+};
+
+function creativeTool(type) {
+    
+    const tool = copilotTools[type];
+
+    if (!tool) return;
+
+    copilotOutput.innerHTML = `
+        <h3>${tool.title}</h3>
+        <p>${tool.description}</p>
+
+        <input
+            type="text"
+            id="copilot-input"
+            placeholder="${tool.placeholder}"
+        >
+                ${type === "hook" ? `
+            <div class="hook-language">
+    <label for="hook-language">LYRIC LANGUAGE</label>
+    <select id="hook-language">
+    <option value="hi">HINDI + ENGLISH MIX (DEFAULT)</option>
+    <option value="hinglish">HINGLISH (ROMAN SCRIPT)</option>
+</select>
+</div>
+                <div class="hook-options">
+
+                <label for="hook-mood">CHOOSE THE MOOD</label>
+                <select id="hook-mood">
+                    <option value="romantic">ROMANTIC</option>
+                    <option value="dark">DARK</option>
+                    <option value="emotional">EMOTIONAL</option>
+                    <option value="aggressive">AGGRESSIVE</option>
+                    <option value="motivational">MOTIVATIONAL</option>
+                </select>
+
+                <label for="hook-format">CHOOSE THE FORMAT</label>
+                <select id="hook-format">
+                    <option value="one">ONE-LINER</option>
+                    <option value="two">2-LINE HOOK</option>
+                    <option value="four">4-LINE CHORUS</option>
+                </select>
+
+            </div>
+        ` : ""}
+
+        <button onclick="generateSuggestion('${type}')">
+            GENERATE
+        </button>
+
+        ${type === "vault" ? `
+    <div class="vault-category">
+        <label for="vault-category">EXPLORE A CATEGORY</label>
+        <select id="vault-category" onchange="showVaultCategory()">
+            <option value="all">ALL WORDS</option>
+            <option value="dark">DARK & MYSTERIOUS</option>
+            <option value="romantic">ROMANTIC</option>
+            <option value="emotional">EMOTIONAL</option>
+            <option value="philosophical">PHILOSOPHICAL</option>
+            <option value="ambitious">AMBITION & POWER</option>
+            <option value="literary">RARE & LITERARY</option>
+        </select>
+    </div>
+` : ""}
+        <div id="copilot-result"></div>
+    `;
+}
+
+async function translateText(text, targetLanguage, sourceLanguage = "en") {
+    if (targetLanguage === sourceLanguage) return text;
+
+    const params = new URLSearchParams({
+        q: text,
+        langpair: `${sourceLanguage}|${targetLanguage}`
+    });
+
+    const response = await fetch(
+        `https://api.mymemory.translated.net/get?${params}`
+    );
+
+    const data = await response.json();
+
+    if (data.responseStatus !== 200) {
+        throw new Error("Translation failed.");
+    }
+
+    return data.responseData.translatedText;
+}
+
+
+async function generateSuggestion(type) {
+    const input = document.getElementById("copilot-input");
+    const result = document.getElementById("copilot-result");
+    const language = document.getElementById("copilot-language").value;
+
+    const word = input.value.trim();
+
+    if (!word) {
+        result.textContent = "Please enter something first.";
+        return;
+    }
+
+    result.textContent = "Working...";
+
+    try {
+
+        // RHYME FINDER
+if (type === "rhyme") {
+
+    if (language !== "en") {
+        result.textContent =
+            "Rhyme Finder currently supports English only. Select English to find rhyming words.";
+        return;
+    }
+
+    // PERFECT RHYMES
+    const response = await fetch(
+        `https://api.datamuse.com/words?rel_rhy=${encodeURIComponent(word)}&max=50`
+    );
+
+    const data = await response.json();
+
+    // NEAR RHYMES
+    let nearData = [];
+
+    try {
+        const nearResponse = await fetch(
+            `https://api.datamuse.com/words?rel_nry=${encodeURIComponent(word)}&max=50`
+        );
+
+        if (nearResponse.ok) {
+            nearData = await nearResponse.json();
+        }
+    } catch (nearError) {
+        console.log("Near rhymes unavailable:", nearError);
+    }
+
+    // SOUND MATCHES
+    let soundData = [];
+
+    try {
+        const soundResponse = await fetch(
+            `https://api.datamuse.com/words?sl=${encodeURIComponent(word)}&max=100`
+        );
+
+        if (soundResponse.ok) {
+            soundData = await soundResponse.json();
+        }
+    } catch (soundError) {
+        console.log("Sound matches unavailable:", soundError);
+    }
+
+    // RHYMEBRAIN
+    let brainData = [];
+
+    try {
+        const brainResponse = await fetch(
+            `https://rhymebrain.com/talk?function=getRhymes&word=${encodeURIComponent(word)}&maxResults=100`
+        );
+
+        if (brainResponse.ok) {
+            brainData = await brainResponse.json();
+        }
+    } catch (brainError) {
+        console.log("RhymeBrain unavailable:", brainError);
+    }
+// REMOVE DUPLICATE WORDS
+const usedWords = new Set();
+
+function getUniqueWords(list) {
+    return list
+        .filter(item => {
+            const word = item.word.toLowerCase();
+
+            if (usedWords.has(word)) return false;
+
+            usedWords.add(word);
+            return true;
+        })
+        .map(item => item.word);
+}
+
+const perfectWords = getUniqueWords(data);
+const nearWords = getUniqueWords(nearData);
+const soundWords = getUniqueWords(soundData);
+const additionalWords = getUniqueWords(brainData);
+    // DISPLAY RESULTS
+result.innerHTML = `
+    <h3>PERFECT RHYMES</h3>
+    <p>${perfectWords.length
+        ? perfectWords.join(" • ")
+        : "No perfect rhymes found."}</p>
+
+    <h3>NEAR RHYMES</h3>
+    <p>${nearWords.length
+        ? nearWords.join(" • ")
+        : "No near rhymes found."}</p>
+
+    <h3>SOUND MATCHES</h3>
+    <p>${soundWords.length
+        ? soundWords.join(" • ")
+        : "No sound matches found."}</p>
+
+    <h3>ADDITIONAL RHYMES</h3>
+    <p>${additionalWords.length
+        ? additionalWords.join(" • ")
+        : "No additional rhymes found."}</p>
+`;
+}
+
+        // WORD UPGRADE
+        
+
+           else if (type === "words") {
+
+    const [synResponse, meaningResponse, relatedResponse] =
+        await Promise.all([
+            fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(word)}&max=30`),
+            fetch(`https://api.datamuse.com/words?ml=${encodeURIComponent(word)}&max=30`),
+            fetch(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(word)}&max=30`)
+        ]);
+
+    const [synData, meaningData, relatedData] =
+        await Promise.all([
+            synResponse.json(),
+            meaningResponse.json(),
+            relatedResponse.json()
+        ]);
+
+    const unique = (list) =>
+        [...new Set(list.map(item => item.word))];
+
+    let synonyms = unique(synData);
+    let expressive = unique(meaningData);
+    let related = unique(relatedData);
+
+    if (language !== "en") {
+        [synonyms, expressive, related] = await Promise.all([
+            Promise.all(synonyms.map(w => translateText(w, language))),
+            Promise.all(expressive.map(w => translateText(w, language))),
+            Promise.all(related.map(w => translateText(w, language)))
+        ]);
+    }
+
+    result.innerHTML = `
+        <h3>SYNONYMS</h3>
+        <p>${synonyms.length ? synonyms.join(" • ") : "No synonyms found."}</p>
+
+        <h3>EXPRESSIVE WORDS</h3>
+        <p>${expressive.length ? expressive.join(" • ") : "No suggestions found."}</p>
+
+        <h3>RELATED WORDS</h3>
+        <p>${related.length ? related.join(" • ") : "No related words found."}</p>
+    `;
+}
+
+        // HOOK GENERATOR
+else if (type === "hook") {
+
+    const mood = document.getElementById("hook-mood").value;
+    const format = document.getElementById("hook-format").value;
+    const hookLanguage = document.getElementById("hook-language").value;
+
+    const hindiHooks = {
+        romantic: [
+            `Teri baaton mein kuch toh baat hai,\nTu paas nahi, phir bhi mere saath hai.`,
+            `Tere bina bhi tera khayal aaye,\nHar naye din mein tera naam aaye.`,
+            `Tu meri story ka favourite part hai,\nBaaki sab kuch bas ek start hai.`
+        ],
+
+        dark: [
+            `Raat gehri, par main jaag raha,\nKhud se hi har roz bhaag raha.`,
+            `Chehre pe smile, andar sawaal hain,\nSab kuch paas, phir bhi malaal hain.`,
+            `Khamoshi mein chhupe mere raaz hain,\nAndheron se ab meri pehchaan hai.`
+        ],
+
+        emotional: [
+            `Kuch yaadein ab bhi saath chalti hain,\nKuch baatein dil mein reh jaati hain.`,
+            `Main hasta raha sabke saamne,\nKuch dard chhupa liye apne naam pe.`,
+            `Waqt badla, par ehsaas nahi,\nTu paas nahi, par tu door bhi nahi.`
+        ],
+
+        aggressive: [
+            `Ab rukna nahi, ab jhukna nahi,\nJo socha hai woh karke dikhana hai.`,
+            `Meri baari aayegi, yaad rakhna,\nMain khud likhunga apna kal ka.`,
+            `Na permission chahiye, na approval,\nMera game alag, mera level brutal.`
+        ],
+
+        motivational: [
+            `Sapne bade, toh raaste bhi bade,\nGir ke uthe hain, tabhi aage badhe.`,
+            `Kal ka wait nahi, aaj se shuruaat,\nKhud pe yakeen, bas itni si baat.`,
+            `Manzil door, par hausla high,\nMain rukne wala nahi, I was born to fly.`
+        ]
+    };
+
+    const hinglishHooks = {
+        romantic: [
+            `Teri vibe mein kuch toh magic hai,\nTu hi meri favourite habit hai.`,
+            `You got me thinking all night long,\nTere bina kuch feels wrong.`,
+            `Teri smile, meri favourite view,\nEvery little thing reminds me of you.`
+        ],
+
+        dark: [
+            `Dark nights, mere silent thoughts,\nLost in memories, fighting my odds.`,
+            `Face pe smile, but I'm not alright,\nKhud se hi ladta every night.`,
+            `No one knows what I hide inside,\nSilent battles, nowhere to hide.`
+        ],
+
+        emotional: [
+            `Kuch feelings words mein keh nahi paata,\nI smile, par sabko sach nahi batata.`,
+            `Old memories, new scars,\nKhud se door, chasing stars.`,
+            `Dil mein sawaal, mind mein noise,\nTrying to find my own voice.`
+        ],
+
+        aggressive: [
+            `No brakes, ab full speed,\nMere dreams, meri only need.`,
+            `They talk, I work, that's my reply,\nMera time aayega, watch me fly.`,
+            `No fear, no limits, no retreat,\nApni story, apni beat.`
+        ],
+
+        motivational: [
+            `Big dreams, aur focus tight,\nKal se better every night.`,
+            `Zero se start, but aiming high,\nApni mehnat, my only sky.`,
+            `No shortcuts, no disguise,\nKhud pe trust, that's my rise.`
+        ]
+    };
+
+    const hookLibrary =
+        hookLanguage === "hi" ? hindiHooks : hinglishHooks;
+
+    const variations = [...hookLibrary[mood]];
+
+    const selectedHooks = [];
+
+    while (selectedHooks.length < 3) {
+        const randomIndex = Math.floor(Math.random() * variations.length);
+        selectedHooks.push(variations.splice(randomIndex, 1)[0]);
+    }
+
+    const lineCounts = {
+        one: 1,
+        two: 2,
+        four: 4
+    };
+
+    result.innerHTML = `
+        <h3>YOUR HOOK VARIATIONS</h3>
+
+        ${selectedHooks.map((hook, index) => {
+            const lines = hook.split("\n");
+            const selectedLines = lines.slice(0, lineCounts[format]);
+
+            return `
+                <div class="hook-variation">
+                    <h4>VARIATION ${index + 1}</h4>
+                    <p>${selectedLines.join("<br>")}</p>
+                </div>
+            `;
+        }).join("")}
+    `;
+}
+
+        // CREATIVE SPARK
+        else if (type === "spark") {
+
+            const ideas = [
+                `Write about "${word}" from the perspective of someone who refuses to give up.`,
+                `Imagine "${word}" as a place. Describe what it looks, sounds and feels like.`,
+                `Write a conversation between your past self and your future self about "${word}".`,
+                `Turn "${word}" into a story with an unexpected ending.`
+            ];
+
+            const selectedIdea =
+                ideas[Math.floor(Math.random() * ideas.length)];
+
+            result.textContent = await translateText(selectedIdea, language);
+        }
+else if (type === "vault") {
+    const baseURL = "https://freedictionaryapi.com/api/v1";
+
+    const languageNames = {
+        en: "English",
+        hi: "Hindi",
+        pa: "Punjabi",
+        ur: "Urdu",
+        es: "Spanish",
+        fr: "French"
+    };
+
+    let dictionaryData;
+    let sourceURL = "";
+
+    if (language === "en") {
+        const response = await fetch(
+            `${baseURL}/entries/en/${encodeURIComponent(word)}`
+        );
+
+        if (!response.ok) {
+            result.textContent = "Word not found. Try another word.";
+            return;
+        }
+
+        dictionaryData = await response.json();
+        sourceURL = dictionaryData.source?.url || "";
+    }
+
+    else {
+        const languagesResponse = await fetch(`${baseURL}/languages`);
+        const availableLanguages = await languagesResponse.json();
+
+        if (!availableLanguages.some(item => item.code === language)) {
+            result.textContent = `${languageNames[language]} dictionary entries are not currently available.`;
+            return;
+        }
+
+        const englishResponse = await fetch(
+            `${baseURL}/entries/en/${encodeURIComponent(word)}?translations=true`
+        );
+
+        if (!englishResponse.ok) {
+            result.textContent = "English word not found.";
+            return;
+        }
+
+        const englishData = await englishResponse.json();
+
+        const translatedWords = [
+            ...new Set(
+                (englishData.entries || []).flatMap(entry =>
+                    (entry.senses || []).flatMap(sense =>
+                        (sense.translations || [])
+                            .filter(item => item.language.code === language)
+                            .map(item => item.word)
+                    )
+                )
+            )
+        ].slice(0, 3);
+
+        if (!translatedWords.length) {
+            result.textContent = `No ${languageNames[language]} translations were found for this word. Try another word.`;
+            return;
+        }
+
+        const results = await Promise.all(
+            translatedWords.map(async translatedWord => {
+                const response = await fetch(
+                    `${baseURL}/entries/${language}/${encodeURIComponent(translatedWord)}`
+                );
+
+                if (!response.ok) return null;
+
+                return await response.json();
+            })
+        );
+
+        dictionaryData = {
+            entries: results
+                .filter(item => item && item.entries)
+                .flatMap(item => item.entries)
+        };
+
+        sourceURL = englishData.source?.url || "";
+    }
+
+    if (!dictionaryData.entries || !dictionaryData.entries.length) {
+        result.textContent = "No dictionary definitions found for this word.";
+        return;
+    }
+
+    let output = "";
+
+    dictionaryData.entries.forEach(entry => {
+        output += `<h3>${entry.word}</h3>`;
+        output += `<p>${entry.partOfSpeech || ""}</p>`;
+
+        (entry.senses || []).slice(0, 3).forEach(sense => {
+            output += `<p><b>Meaning:</b> ${sense.definition}</p>`;
+
+            if (sense.examples?.length) {
+                output += `<p><i>Example:</i> ${sense.examples[0]}</p>`;
+            }
+
+            if (sense.synonyms?.length) {
+                output += `<p><b>Synonyms:</b> ${sense.synonyms.slice(0, 8).join(" • ")}</p>`;
+            }
+        });
+    });
+
+    output += `<p>Powered by <a href="https://freedictionaryapi.com/" target="_blank">FreeDictionaryAPI.com</a>`;
+
+    if (sourceURL) {
+        output += ` | <a href="${sourceURL}" target="_blank">Wiktionary source</a>`;
+    }
+
+    output += `</p>`;
+
+    result.innerHTML = output;
+}
+const vaultWords = {
+    dark: [
+        "Ethereal", "Eerie", "Melancholy", "Enigma",
+        "Oblivion", "Solitude", "Desolate", "Ominous"
+    ],
+
+    romantic: [
+        "Euphoria", "Adoration", "Yearning", "Devotion",
+        "Amour", "Enamored", "Beloved", "Eternity"
+    ],
+
+    emotional: [
+        "Nostalgia", "Bittersweet", "Resilience", "Vulnerable",
+        "Catharsis", "Longing", "Serenity", "Anguish"
+    ],
+
+    philosophical: [
+        "Existence", "Ephemeral", "Consciousness", "Paradox",
+        "Destiny", "Eternity", "Mortality", "Introspection"
+    ],
+
+    ambitious: [
+        "Tenacity", "Relentless", "Ascend", "Triumph",
+        "Perseverance", "Unyielding", "Legacy", "Conquer"
+    ],
+
+    literary: [
+        "Ineffable", "Petrichor", "Soliloquy", "Mellifluous",
+        "Halcyon", "Luminous", "Surreal", "Eloquent"
+    ]
+};
+
+function showVaultCategory() {
+    const category = document.getElementById("vault-category").value;
+    const result = document.getElementById("copilot-result");
+
+    let words = category === "all"
+        ? Object.values(vaultWords).flat()
+        : vaultWords[category];
+
+    result.innerHTML = `
+        <h3>EXPLORE YOUR VOCABULARY</h3>
+        <p>Select any word to explore its meaning.</p>
+        <div class="vault-words">
+            ${words.map(word => `
+                <button onclick="openVaultWord('${word}')">
+                    ${word} ↗
+                </button>
+            `).join("")}
+        </div>
+    `;
+}
+
+function openVaultWord(word) {
+    document.getElementById("copilot-input").value = word;
+    generateSuggestion("vault");
+}
+    }
+
+    catch (error) {
+        result.textContent =
+            "Something went wrong. Check your internet connection and try again.";
+
+        console.error(error);
+    }
+}
+</script>
+</body>
+</html>
+

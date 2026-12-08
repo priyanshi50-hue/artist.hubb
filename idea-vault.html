@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEA VAULT | ISHANT.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#090909;
+    --panel:#111;
+    --panel2:#171717;
+    --line:#292929;
+    --red:#c83b3b;
+    --red2:#e45a5a;
+    --text:#eee;
+    --muted:#858585;
+    --green:#9ac59d;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Space Grotesk",sans-serif;
+}
+
+button,input,textarea,select{font:inherit}
+
+button{cursor:pointer}
+
+.navbar{
+    height:72px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(9,9,9,.95);
+    backdrop-filter:blur(12px);
+    z-index:20;
+}
+
+.logo{
+    font:13px "DM Mono",monospace;
+    letter-spacing:4px;
+    color:#fff;
+    text-decoration:none;
+}
+
+.logo span{color:var(--red2)}
+
+.nav-label,.back{
+    font:10px "DM Mono",monospace;
+    letter-spacing:2px;
+    color:var(--muted);
+    text-decoration:none;
+}
+
+.back:hover{color:white}
+
+.hero{
+    padding:65px 7% 48px;
+    border-bottom:1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 85% 20%,rgba(160,30,40,.19),transparent 42%),
+        linear-gradient(120deg,#100d0d,#090909);
+}
+
+.eyebrow{
+    font:10px "DM Mono",monospace;
+    letter-spacing:4px;
+    color:var(--red2);
+}
+
+h1{
+    font:clamp(48px,8vw,88px)/.95 "Oswald",sans-serif;
+    margin:18px 0;
+    text-transform:uppercase;
+}
+
+h1 span{color:var(--red)}
+
+.hero p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+    max-width:570px;
+}
+
+.shell{
+    max-width:1450px;
+    margin:auto;
+    padding:30px 5% 70px;
+}
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+button{
+    border:1px solid #353535;
+    background:#191919;
+    color:#ddd;
+    padding:10px 13px;
+    font-size:9px;
+    letter-spacing:1.2px;
+    transition:.2s;
+}
+
+button:hover{
+    border-color:var(--red);
+    color:var(--red2);
+}
+
+button.primary{
+    background:var(--red);
+    border-color:var(--red);
+    color:white;
+}
+
+button.primary:hover{
+    background:#a92c2c;
+}
+
+button.danger{
+    color:#d77;
+    border-color:#633;
+}
+
+button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.status{
+    font:10px "DM Mono",monospace;
+    color:var(--green);
+    margin:8px 0 20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);
+    gap:18px;
+    align-items:start;
+}
+
+.panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:20px;
+    margin-bottom:17px;
+    min-width:0;
+}
+
+.panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:17px;
+}
+
+.panel-head h2{
+    font:16px "Oswald",sans-serif;
+    letter-spacing:2px;
+    margin:0;
+}
+
+.panel-head small{
+    color:var(--red2);
+    font:9px "DM Mono",monospace;
+    letter-spacing:1px;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+label{
+    display:block;
+    font:9px "DM Mono",monospace;
+    letter-spacing:1.6px;
+    color:var(--muted);
+    margin:13px 0 7px;
+}
+
+input,textarea,select{
+    width:100%;
+    background:#090909;
+    color:#eee;
+    border:1px solid #303030;
+    padding:12px;
+    outline:none;
+    border-radius:0;
+}
+
+input:focus,textarea:focus,select:focus{
+    border-color:var(--red);
+}
+
+input::placeholder,textarea::placeholder{color:#555}
+
+textarea{
+    resize:vertical;
+    line-height:1.8;
+}
+
+.two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.capture-actions{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:9px;
+    margin-bottom:18px;
+}
+
+.stat{
+    background:#171717;
+    border:1px solid #303030;
+    padding:13px;
+}
+
+.stat strong{
+    font:24px "DM Mono",monospace;
+}
+
+.stat span{
+    display:block;
+    color:var(--muted);
+    font:8px "DM Mono",monospace;
+    letter-spacing:1px;
+    margin-top:5px;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:9px;
+    margin:15px 0;
+}
+
+.idea-card{
+    background:#151515;
+    border:1px solid #303030;
+    padding:16px;
+    margin:11px 0;
+    transition:.2s;
+    min-width:0;
+}
+
+.idea-card:hover{border-color:#654040}
+
+.idea-card.pinned{
+    border-left:3px solid var(--red);
+}
+
+.idea-title{
+    font:19px "Oswald",sans-serif;
+    letter-spacing:1px;
+    margin:0 0 10px;
+    overflow-wrap:anywhere;
+}
+
+.idea-content{
+    font-size:12px;
+    line-height:1.9;
+    color:#bbb;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    margin:13px 0;
+}
+
+.meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:9px 0;
+}
+
+.tag{
+    display:inline-block;
+    border:1px solid #393939;
+    background:#202020;
+    color:#aaa;
+    padding:5px 8px;
+    font:8px "DM Mono",monospace;
+    letter-spacing:.5px;
+}
+
+.idea-date{
+    color:#777;
+    font:9px "DM Mono",monospace;
+}
+
+.idea-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:13px;
+}
+
+.idea-actions button{
+    padding:7px 9px;
+    font-size:8px;
+}
+
+.empty{
+    text-align:center;
+    padding:30px 12px;
+    color:#777;
+    border:1px dashed #333;
+    font-size:11px;
+    line-height:1.9;
+}
+
+.discovery{
+    padding:17px;
+    background:linear-gradient(110deg,#211010,#141414);
+    border:1px solid #543030;
+    margin:15px 0;
+}
+
+.discovery small{
+    color:var(--red2);
+    font:9px "DM Mono",monospace;
+    letter-spacing:1.5px;
+}
+
+.discovery p{
+    color:#ddd;
+    font-size:12px;
+    line-height:1.8;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.collision-result{
+    background:#0c0c0c;
+    border:1px solid #543030;
+    padding:15px;
+    margin-top:13px;
+    min-height:70px;
+    font-size:12px;
+    line-height:1.9;
+    color:#ddd;
+    white-space:pre-wrap;
+}
+
+.modal-bg{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000d;
+    z-index:50;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal{
+    width:min(550px,100%);
+    max-height:85vh;
+    overflow:auto;
+    background:#141414;
+    border:1px solid #444;
+    padding:22px;
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.modal-head h2{
+    font:20px "Oswald",sans-serif;
+    letter-spacing:2px;
+}
+
+.footer{
+    padding:30px;
+    text-align:center;
+    color:#555;
+    font:9px "DM Mono",monospace;
+    letter-spacing:3px;
+}
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#181818;
+    border:1px solid #444;
+    padding:13px 17px;
+    font:10px "DM Mono",monospace;
+    z-index:100;
+    display:none;
+    max-width:90vw;
+}
+
+@media(max-width:900px){
+    .grid{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+    .navbar{padding:0 4%}
+    .nav-label{display:none}
+    .hero{padding:45px 6%}
+    .shell{padding:20px 4%}
+    .panel{padding:14px}
+    .controls{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:420px){
+    .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="workspace.html">ISHANT<span>.</span></a>
+    <span class="nav-label">CREATIVE ARCHIVE / 07</span>
+    <a class="back" href="workspace.html">← BACK TO STUDIO</a>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">07 / THE IDEA ARCHIVE</div>
+    <h1>IDEA<br><span>VAULT.</span></h1>
+    <p>
+        A place for unfinished thoughts, forgotten lines, strange concepts
+        and ideas that might become something bigger.
+        Capture everything. Develop what matters.
+    </p>
+</section>
+
+<main class="shell">
+
+    <div class="toolbar">
+        <div class="group">
+            <button class="primary" id="newIdeaBtn">+ NEW IDEA</button>
+            <button id="exportBtn">EXPORT VAULT ↓</button>
+        </div>
+
+        <div class="group">
+            <button id="importBtn">IMPORT JSON ↑</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+    </div>
+
+    <div class="status" id="status">READY / LOCAL STORAGE ENABLED</div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>TOTAL IDEAS</span>
+        </div>
+
+        <div class="stat">
+            <strong id="pinnedCount">0</strong>
+            <span>PINNED</span>
+        </div>
+
+        <div class="stat">
+            <strong id="developedCount">0</strong>
+            <span>DEVELOPED</span>
+        </div>
+
+        <div class="stat">
+            <strong id="categoryCount">0</strong>
+            <span>CATEGORIES USED</span>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div>
+
+            <!-- IDEA CAPTURE -->
+
+            <section class="panel" id="capturePanel">
+
+                <div class="panel-head">
+                    <h2>CAPTURE A THOUGHT</h2>
+                    <small>01 / CREATE</small>
+                </div>
+
+                <label>IDEA TITLE</label>
+                <input id="ideaTitle" maxlength="100"
+                       placeholder="Give this thought a name...">
+
+                <label>YOUR IDEA</label>
+                <textarea id="ideaText" rows="5"
+                          placeholder="A lyric, a hook, a story, a melody, a random thought..."></textarea>
+
+                <div class="two">
+
+                    <div>
+                        <label>IDEA TYPE</label>
+                        <select id="ideaType">
+                            <option>Song Concept</option>
+                            <option>Lyric / Punchline</option>
+                            <option>Hook Idea</option>
+                            <option>Song Title</option>
+                            <option>Story / Narrative</option>
+                            <option>Poetry</option>
+                            <option>Melody / Flow</option>
+                            <option>Beat Idea</option>
+                            <option>Random Thought</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>MOOD</label>
+                        <select id="ideaMood">
+                            <option>Dark</option>
+                            <option>Nostalgic</option>
+                            <option>Emotional</option>
+                            <option>Confident</option>
+                            <option>Dreamy</option>
+                            <option>Hopeful</option>
+                            <option>Restless</option>
+                            <option>Melancholic</option>
+                            <option>Experimental</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <label>CUSTOM TAGS</label>
+                <input id="ideaTags"
+                       placeholder="midnight, storytelling, rain...">
+
+                <div class="capture-actions">
+                    <button class="primary" id="saveIdeaBtn">SAVE IDEA ↗</button>
+                    <button id="clearFormBtn">CLEAR FORM</button>
+                </div>
+
+            </section>
+
+            <!-- COLLECTION -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <h2>YOUR COLLECTION</h2>
+                    <small id="collectionCount">0 ENTRIES</small>
+                </div>
+
+                <div class="controls">
+
+                    <input id="searchInput"
+                           placeholder="SEARCH YOUR ARCHIVE...">
+
+                    <select id="filterType">
+                        <option value="all">ALL TYPES</option>
+                        <option>Song Concept</option>
+                        <option>Lyric / Punchline</option>
+                        <option>Hook Idea</option>
+                        <option>Song Title</option>
+                        <option>Story / Narrative</option>
+                        <option>Poetry</option>
+                        <option>Melody / Flow</option>
+                        <option>Beat Idea</option>
+                        <option>Random Thought</option>
+                    </select>
+
+                    <select id="sortBy">
+                        <option value="newest">NEWEST FIRST</option>
+                        <option value="oldest">OLDEST FIRST</option>
+                        <option value="pinned">PINNED FIRST</option>
+                        <option value="developed">DEVELOPED FIRST</option>
+                    </select>
+
+                </div>
+
+                <div id="ideaList">
+                    <div class="empty">
+                        YOUR ARCHIVE IS EMPTY.<br>
+                        START COLLECTING YOUR IDEAS.
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <aside>
+
+            <!-- RANDOM DISCOVERY -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <h2>RANDOM DISCOVERY</h2>
+                    <small>02 / REDISCOVER</small>
+                </div>
+
+                <p class="muted">
+                    Sometimes an old idea deserves another look.
+                </p>
+
+                <div class="discovery">
+                    <small>ARCHIVE SIGNAL</small>
+                    <p id="randomResult">
+                        Your next idea might already be waiting here.
+                    </p>
+                    <button class="primary" id="randomBtn">SURPRISE ME ↗</button>
+                </div>
+
+            </section>
+
+            <!-- CREATIVE COLLISION -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <h2>CREATIVE COLLISION</h2>
+                    <small>03 / EXPERIMENT</small>
+                </div>
+
+                <p class="muted">
+                    Combine two unrelated ideas. Find a new direction
+                    hidden between them.
+                </p>
+
+                <button class="primary" id="collisionBtn">
+                    COLLIDE TWO IDEAS ↗
+                </button>
+
+                <div class="collision-result" id="collisionResult">
+                    Your creative collision will appear here.
+                </div>
+
+                <button id="saveCollisionBtn" style="margin-top:10px" disabled>
+                    SAVE THIS NEW IDEA
+                </button>
+
+            </section>
+
+            <!-- ARCHIVE NOTES -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <h2>ARCHIVE NOTES</h2>
+                    <small>04 / SYSTEM</small>
+                </div>
+
+                <p class="muted">
+                    Ideas are saved locally in this browser.
+                    Keep an exported JSON backup if you change computers
+                    or browsers.
+                </p>
+
+                <p class="muted">
+                    Developed ideas remain in your archive.
+                    They are never automatically deleted.
+                </p>
+
+                <div class="meta">
+                    <span class="tag">LOCAL STORAGE</span>
+                    <span class="tag">PRIVATE TO THIS BROWSER</span>
+                    <span class="tag">NO API REQUIRED</span>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    ISHANT. — INDEPENDENT BY DESIGN.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="editModal">
+
+    <div class="modal">
+
+        <div class="modal-head">
+            <h2>EDIT IDEA</h2>
+            <button id="closeEditBtn">CLOSE ×</button>
+        </div>
+
+        <input id="editId" type="hidden">
+
+        <label>TITLE</label>
+        <input id="editTitle" maxlength="100">
+
+        <label>CONTENT</label>
+        <textarea id="editText" rows="6"></textarea>
+
+        <div class="two">
+            <div>
+                <label>TYPE</label>
+                <select id="editType">
+                    <option>Song Concept</option>
+                    <option>Lyric / Punchline</option>
+                    <option>Hook Idea</option>
+                    <option>Song Title</option>
+                    <option>Story / Narrative</option>
+                    <option>Poetry</option>
+                    <option>Melody / Flow</option>
+                    <option>Beat Idea</option>
+                    <option>Random Thought</option>
+                </select>
+            </div>
+
+            <div>
+                <label>MOOD</label>
+                <select id="editMood">
+                    <option>Dark</option>
+                    <option>Nostalgic</option>
+                    <option>Emotional</option>
+                    <option>Confident</option>
+                    <option>Dreamy</option>
+                    <option>Hopeful</option>
+                    <option>Restless</option>
+                    <option>Melancholic</option>
+                    <option>Experimental</option>
+                </select>
+            </div>
+        </div>
+
+        <label>TAGS</label>
+        <input id="editTags">
+
+        <button class="primary" id="updateIdeaBtn" style="margin-top:15px">
+            SAVE CHANGES
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "ishantIdeaVault_v1";
+
+let ideas = readStorage();
+let editingCollision = null;
+let editingIdeaId = null;
+
+function readStorage(){
+
+    try{
+
+        const data = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    }catch(error){
+
+        return [];
+
+    }
+
+}
+
+function saveStorage(){
+
+    try{
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(ideas)
+        );
+
+        $("status").textContent =
+            "SAVED / " + new Date().toLocaleTimeString();
+
+        return true;
+
+    }catch(error){
+
+        notify("Storage full. Export your archive and clear space.");
+
+        return false;
+
+    }
+
+}
+
+function makeId(){
+
+    return "idea_" +
+        Date.now() + "_" +
+        Math.random().toString(36).slice(2,8);
+
+}
+
+function escapeHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,character => ({
+
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+
+    })[character]);
+
+}
+
+function notify(message){
+
+    const toast = $("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(notify.timer);
+
+    notify.timer = setTimeout(() => {
+
+        toast.style.display = "none";
+
+    },2500);
+
+}
+
+
+// =====================================
+// CREATE IDEA
+// =====================================
+
+function addIdea(data){
+
+    const idea = {
+
+        id:makeId(),
+
+        title:data.title || "Untitled Idea",
+
+        text:data.text,
+
+        type:data.type || "Random Thought",
+
+        mood:data.mood || "Experimental",
+
+        tags:data.tags || [],
+
+        pinned:false,
+
+        developed:false,
+
+        createdAt:new Date().toISOString(),
+
+        updatedAt:new Date().toISOString()
+
+    };
+
+    ideas.unshift(idea);
+
+    saveStorage();
+    renderIdeas();
+
+    return idea;
+
+}
+
+
+function saveNewIdea(){
+
+    const title = $("ideaTitle").value.trim();
+    const text = $("ideaText").value.trim();
+
+    if(!text){
+
+        notify("Write an idea before saving.");
+        $("ideaText").focus();
+
+        return;
+
+    }
+
+    const tags = $("ideaTags").value
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(Boolean);
+
+    addIdea({
+
+        title:title || "Untitled Idea",
+
+        text,
+
+        type:$("ideaType").value,
+
+        mood:$("ideaMood").value,
+
+        tags
+
+    });
+
+    clearForm();
+
+    notify("Idea added to the vault.");
+
+}
+
+
+function clearForm(){
+
+    $("ideaTitle").value = "";
+    $("ideaText").value = "";
+    $("ideaTags").value = "";
+
+}
+
+
+// =====================================
+// RENDER IDEAS
+// =====================================
+
+function renderIdeas(){
+
+    const search = $("searchInput").value
+        .toLowerCase().trim();
+
+    const type = $("filterType").value;
+    const sort = $("sortBy").value;
+
+    let results = [...ideas];
+
+    if(search){
+
+        results = results.filter(idea => {
+
+            const searchable = [
+
+                idea.title,
+                idea.text,
+                idea.type,
+                idea.mood,
+                ...(idea.tags || [])
+
+            ].join(" ").toLowerCase();
+
+            return searchable.includes(search);
+
+        });
+
+    }
+
+    if(type !== "all"){
+
+        results = results.filter(
+            idea => idea.type === type
+        );
+
+    }
+
+    if(sort === "newest"){
+
+        results.sort(
+            (a,b) => new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+    }
+
+    if(sort === "oldest"){
+
+        results.sort(
+            (a,b) => new Date(a.createdAt) - new Date(b.createdAt)
+        );
+
+    }
+
+    if(sort === "pinned"){
+
+        results.sort(
+            (a,b) => Number(b.pinned) - Number(a.pinned)
+        );
+
+    }
+
+    if(sort === "developed"){
+
+        results.sort(
+            (a,b) => Number(b.developed) - Number(a.developed)
+        );
+
+    }
+
+    updateStats();
+
+    $("collectionCount").textContent =
+        results.length + " ENTRIES";
+
+    if(!results.length){
+
+        $("ideaList").innerHTML = `
+            <div class="empty">
+                NO MATCHING IDEAS FOUND.<br>
+                TRY ANOTHER SEARCH OR FILTER.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    $("ideaList").innerHTML = results.map(idea => `
+
+        <article class="idea-card ${idea.pinned ? "pinned" : ""}">
+
+            <h3 class="idea-title">
+                ${escapeHTML(idea.title)}
+            </h3>
+
+            <div class="meta">
+
+                <span class="tag">${escapeHTML(idea.type)}</span>
+
+                <span class="tag">${escapeHTML(idea.mood)}</span>
+
+                ${idea.pinned
+                    ? '<span class="tag">★ PINNED</span>'
+                    : ""}
+
+                ${idea.developed
+                    ? '<span class="tag" style="color:#9ac59d">✓ DEVELOPED</span>'
+                    : ""}
+
+            </div>
+
+            <div class="idea-content">${escapeHTML(idea.text)}</div>
+
+            <div class="meta">
+
+                ${(idea.tags || []).map(tag => `
+                    <span class="tag">#${escapeHTML(tag)}</span>
+                `).join("")}
+
+            </div>
+
+            <div class="idea-date">
+                CREATED ${new Date(idea.createdAt).toLocaleDateString()}
+                · UPDATED ${new Date(idea.updatedAt || idea.createdAt).toLocaleDateString()}
+            </div>
+
+            <div class="idea-actions">
+
+                <button data-action="develop" data-id="${escapeHTML(idea.id)}">
+                    ${idea.developed ? "UNMARK DEVELOPED" : "MARK DEVELOPED"}
+                </button>
+
+                <button data-action="copy" data-id="${escapeHTML(idea.id)}">
+                    COPY
+                </button>
+
+                <button data-action="pin" data-id="${escapeHTML(idea.id)}">
+                    ${idea.pinned ? "UNPIN" : "PIN ★"}
+                </button>
+
+                <button data-action="edit" data-id="${escapeHTML(idea.id)}">
+                    EDIT
+                </button>
+
+                <button class="danger" data-action="delete" data-id="${escapeHTML(idea.id)}">
+                    DELETE
+                </button>
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+}
+
+
+function updateStats(){
+
+    $("totalCount").textContent = ideas.length;
+
+    $("pinnedCount").textContent =
+        ideas.filter(idea => idea.pinned).length;
+
+    $("developedCount").textContent =
+        ideas.filter(idea => idea.developed).length;
+
+    $("categoryCount").textContent =
+        new Set(ideas.map(idea => idea.type)).size;
+
+}
+
+
+// =====================================
+// IDEA ACTIONS
+// =====================================
+
+$("ideaList").addEventListener("click",async event => {
+
+    const button = event.target.closest("[data-action]");
+
+    if(!button) return;
+
+    const idea = ideas.find(
+        item => item.id === button.dataset.id
+    );
+
+    if(!idea) return;
+
+    const action = button.dataset.action;
+
+    if(action === "pin"){
+
+        idea.pinned = !idea.pinned;
+
+        saveStorage();
+        renderIdeas();
+
+        notify(idea.pinned ? "Idea pinned." : "Idea unpinned.");
+
+    }
+
+    else if(action === "develop"){
+
+        idea.developed = !idea.developed;
+
+        saveStorage();
+        renderIdeas();
+
+        notify("Idea status updated.");
+
+    }
+
+    else if(action === "copy"){
+
+        try{
+
+            await navigator.clipboard.writeText(
+                idea.title + "\n\n" + idea.text
+            );
+
+            notify("Idea copied.");
+
+        }catch(error){
+
+            notify("Clipboard unavailable.");
+
+        }
+
+    }
+
+    else if(action === "edit"){
+
+        openEditModal(idea);
+
+    }
+
+    else if(action === "delete"){
+
+        if(!confirm("Permanently delete this idea?")) return;
+
+        ideas = ideas.filter(item => item.id !== idea.id);
+
+        saveStorage();
+        renderIdeas();
+
+        notify("Idea deleted.");
+
+    }
+
+});
+
+
+// =====================================
+// EDIT MODAL
+// =====================================
+
+function openEditModal(idea){
+
+    editingIdeaId = idea.id;
+
+    $("editTitle").value = idea.title;
+    $("editText").value = idea.text;
+    $("editType").value = idea.type;
+    $("editMood").value = idea.mood;
+    $("editTags").value = (idea.tags || []).join(", ");
+
+    $("editModal").style.display = "flex";
+
+}
+
+function closeEditModal(){
+
+    $("editModal").style.display = "none";
+
+    editingIdeaId = null;
+
+}
+
+$("updateIdeaBtn").addEventListener("click",()=>{
+
+    const idea = ideas.find(
+        item => item.id === editingIdeaId
+    );
+
+    if(!idea) return;
+
+    const text = $("editText").value.trim();
+
+    if(!text){
+
+        notify("Idea content cannot be empty.");
+        return;
+
+    }
+
+    idea.title = $("editTitle").value.trim() || "Untitled Idea";
+    idea.text = text;
+    idea.type = $("editType").value;
+    idea.mood = $("editMood").value;
+
+    idea.tags = $("editTags").value
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(Boolean);
+
+    idea.updatedAt = new Date().toISOString();
+
+    saveStorage();
+    renderIdeas();
+
+    closeEditModal();
+
+    notify("Changes saved.");
+
+});
+
+$("closeEditBtn").addEventListener("click",closeEditModal);
+
+$("editModal").addEventListener("click",event=>{
+
+    if(event.target === $("editModal")) closeEditModal();
+
+});
+
+
+// =====================================
+// RANDOM DISCOVERY
+// =====================================
+
+$("randomBtn").addEventListener("click",()=>{
+
+    if(!ideas.length){
+
+        $("randomResult").textContent =
+            "Your archive is empty. Save an idea first.";
+
+        return;
+
+    }
+
+    const idea = ideas[
+        Math.floor(Math.random() * ideas.length)
+    ];
+
+    $("randomResult").textContent =
+        idea.title + "\n\n" + idea.text;
+
+});
+
+
+// =====================================
+// CREATIVE COLLISION
+// =====================================
+
+$("collisionBtn").addEventListener("click",()=>{
+
+    if(ideas.length < 2){
+
+        notify("Save at least two ideas first.");
+        return;
+
+    }
+
+    const firstIndex = Math.floor(Math.random() * ideas.length);
+
+    let secondIndex = Math.floor(Math.random() * ideas.length);
+
+    while(secondIndex === firstIndex){
+
+        secondIndex = Math.floor(Math.random() * ideas.length);
+
+    }
+
+    const first = ideas[firstIndex];
+    const second = ideas[secondIndex];
+
+    editingCollision = {
+
+        title:first.title + " × " + second.title,
+
+        text:
+            "IDEA 01: " + first.title + "\n" +
+            first.text + "\n\n" +
+
+            "IDEA 02: " + second.title + "\n" +
+            second.text + "\n\n" +
+
+            "CREATIVE DIRECTION:\n" +
+            "Find a shared emotion, contrast or story between these two ideas. " +
+            "What happens if both concepts exist in the same song?",
+
+        type:"Song Concept",
+
+        mood:"Experimental",
+
+        tags:["creative collision"]
+
+    };
+
+    $("collisionResult").textContent =
+        editingCollision.title + "\n\n" +
+        editingCollision.text;
+
+    $("saveCollisionBtn").disabled = false;
+
+});
+
+$("saveCollisionBtn").addEventListener("click",()=>{
+
+    if(!editingCollision) return;
+
+    addIdea(editingCollision);
+
+    editingCollision = null;
+
+    $("collisionResult").textContent =
+        "New idea saved. Create another collision whenever you want.";
+
+    $("saveCollisionBtn").disabled = true;
+
+    notify("Creative collision archived.");
+
+});
+
+
+// =====================================
+// EXPORT JSON
+// =====================================
+
+$("exportBtn").addEventListener("click",()=>{
+
+    const backup = {
+
+        app:"ISHANT IDEA VAULT",
+
+        version:1,
+
+        exportedAt:new Date().toISOString(),
+
+        ideas
+
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(backup,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "ishant-idea-vault-backup.json";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    notify("Vault backup exported.");
+
+});
+
+
+// =====================================
+// IMPORT JSON
+// =====================================
+
+$("importBtn").addEventListener("click",()=>{
+
+    $("importFile").click();
+
+});
+
+$("importFile").addEventListener("change",async event=>{
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    try{
+
+        const data = JSON.parse(await file.text());
+
+        const incoming = Array.isArray(data)
+            ? data
+            : data.ideas;
+
+        if(!Array.isArray(incoming)){
+
+            throw new Error("Invalid vault file.");
+
+        }
+
+        let imported = 0;
+
+        const existingIds = new Set(
+            ideas.map(idea => idea.id)
+        );
+
+        incoming.forEach(item=>{
+
+            if(!item.text) return;
+
+            if(item.id && existingIds.has(item.id)) return;
+
+            ideas.push({
+
+                id:item.id || makeId(),
+
+                title:item.title || "Imported Idea",
+
+                text:item.text,
+
+                type:item.type || "Random Thought",
+
+                mood:item.mood || "Experimental",
+
+                tags:Array.isArray(item.tags) ? item.tags : [],
+
+                pinned:Boolean(item.pinned),
+
+                developed:Boolean(item.developed),
+
+                createdAt:item.createdAt || new Date().toISOString(),
+
+                updatedAt:item.updatedAt || new Date().toISOString()
+
+            });
+
+            imported++;
+
+        });
+
+        saveStorage();
+        renderIdeas();
+
+        notify(imported + " ideas imported.");
+
+    }catch(error){
+
+        notify("Could not import this JSON file.");
+
+    }
+
+    event.target.value = "";
+
+});
+
+
+// =====================================
+// IMPORT OLD SONGWRITING IDEAS
+// =====================================
+
+function migrateOldIdeas(){
+
+    let oldLibrary = [];
+
+    try{
+
+        oldLibrary = JSON.parse(
+            localStorage.getItem("ishantSongwritingStudio_v2") || "[]"
+        );
+
+    }catch(error){
+
+        oldLibrary = [];
+
+    }
+
+    let oldDraft = null;
+
+    try{
+
+        oldDraft = JSON.parse(
+            localStorage.getItem("ishantSongwritingDraft_v2") || "null"
+        );
+
+    }catch(error){
+
+        oldDraft = null;
+
+    }
+
+    const existingTexts = new Set(
+        ideas.map(idea => idea.text.trim())
+    );
+
+    let imported = 0;
+
+    function importSongIdeas(song){
+
+        if(!song || !Array.isArray(song.ideas)) return;
+
+        song.ideas.forEach(old=>{
+
+            if(!old.text) return;
+
+            if(existingTexts.has(old.text.trim())) return;
+
+            ideas.push({
+
+                id:makeId(),
+
+                title:"Imported Songwriting Idea",
+
+                text:old.text,
+
+                type:"Song Concept",
+
+                mood:"Experimental",
+
+                tags:["legacy import"],
+
+                pinned:false,
+
+                developed:false,
+
+                createdAt:old.date || new Date().toISOString(),
+
+                updatedAt:new Date().toISOString()
+
+            });
+
+            existingTexts.add(old.text.trim());
+
+            imported++;
+
+        });
+
+    }
+
+    oldLibrary.forEach(importSongIdeas);
+
+    importSongIdeas(oldDraft);
+
+    if(imported){
+
+        saveStorage();
+
+        notify(imported + " previous ideas imported.");
+
+    }
+
+}
+
+
+// =====================================
+// EVENT BINDINGS
+// =====================================
+
+$("saveIdeaBtn").addEventListener("click",saveNewIdea);
+
+$("clearFormBtn").addEventListener("click",clearForm);
+
+$("newIdeaBtn").addEventListener("click",()=>{
+
+    $("capturePanel").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+    $("ideaTitle").focus();
+
+});
+
+$("searchInput").addEventListener("input",renderIdeas);
+
+$("filterType").addEventListener("change",renderIdeas);
+
+$("sortBy").addEventListener("change",renderIdeas);
+
+
+// =====================================
+// INITIALISE
+// =====================================
+
+migrateOldIdeas();
+
+renderIdeas();
+
+</script>
+
+</body>
+</html>

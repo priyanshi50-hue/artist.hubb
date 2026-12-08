@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poetry Room | Ishant</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #09090c;
+    --panel: #111116;
+    --panel2: #17171e;
+    --border: #292932;
+    --red: #d83c4c;
+    --red2: #ff6876;
+    --text: #f1edf0;
+    --muted: #92909b;
+    --gold: #d5b47a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.topbar {
+    min-height: 75px;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,9,12,.95);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.brand span { color: var(--red2); }
+
+.topbar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.topbar a:hover { color: white; }
+
+.hero {
+    padding: 65px 6% 40px;
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(143,25,43,.2), transparent 45%),
+        linear-gradient(120deg,#100d12,#09090c 65%);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--red2);
+    letter-spacing: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px,6vw,68px);
+    font-weight: 500;
+    margin: 15px 0 8px;
+}
+
+.hero h1 em {
+    color: var(--red2);
+    font-weight: 400;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px minmax(300px,1fr) 310px;
+    gap: 18px;
+    padding: 25px 4%;
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+    margin-bottom: 17px;
+}
+
+.panel h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin: 0 0 16px;
+    text-transform: uppercase;
+}
+
+.small-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    display: block;
+    margin: 13px 0 7px;
+    text-transform: uppercase;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #0b0b10;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 11px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--red);
+}
+
+select option { background: #111116; }
+
+button {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    transition: .2s;
+}
+
+button:hover {
+    border-color: var(--red);
+    color: var(--red2);
+}
+
+.primary {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.primary:hover {
+    background: #b92d3d;
+    color: white;
+}
+
+.full { width: 100%; }
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.poem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 2px;
+}
+
+#poemText {
+    min-height: 440px;
+    resize: vertical;
+    line-height: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    padding: 20px;
+    background:
+        linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px);
+    background-size: 100% 36px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.status {
+    color: #8ed5a3;
+    font-size: 11px;
+}
+
+.collection-item {
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.collection-item:hover {
+    border-color: var(--red);
+}
+
+.collection-item strong {
+    display: block;
+    font-family: 'Playfair Display',serif;
+    font-size: 14px;
+}
+
+.collection-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.word-chip {
+    border: 1px solid #37303a;
+    background: #19141a;
+    color: #e8c6c8;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.word-chip:hover {
+    background: #382027;
+    border-color: var(--red);
+}
+
+.result-box {
+    background: #0b0b10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    color: #c9c5ce;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.result-box strong { color: var(--red2); }
+
+.tool-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tool-result span {
+    background: #20151a;
+    color: #edc5c9;
+    border: 1px solid #48252d;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 11px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 17px 0;
+}
+
+.prompt-text {
+    font-family: 'Playfair Display',serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e8d6d7;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #65616d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media(max-width:1050px) {
+    .layout { grid-template-columns: 210px 1fr; }
+    .right-column { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+}
+
+@media(max-width:700px) {
+    .layout { grid-template-columns: 1fr; }
+    .right-column { grid-column: auto; display: block; }
+    .hero { padding: 40px 6%; }
+    #poemText { min-height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">ISHANT<span>.</span></div>
+    <a href="index.html">← BACK TO DASHBOARD</a>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">THE ART OF WORDS · EST. 2026</div>
+    <h1>The <em>Poetry</em> Room.</h1>
+    <p>
+        A space for unfinished thoughts, impossible metaphors,
+        beautiful words and stories that deserve to be written.
+        Hindi, English, French and Spanish.
+    </p>
+</section>
+
+<main class="layout">
+
+<!-- LEFT COLUMN -->
+<aside>
+    <section class="panel">
+        <h3>Your collection</h3>
+        <button class="primary full" onclick="newPoem()">+ NEW POEM</button>
+        <div id="collectionList"></div>
+    </section>
+
+    <section class="panel">
+        <h3>Writing details</h3>
+
+        <label class="small-label">Language</label>
+        <select id="language">
+            <option value="Mixed">Multilingual</option>
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+            <option value="French">French</option>
+            <option value="Spanish">Spanish</option>
+        </select>
+
+        <label class="small-label">Theme</label>
+        <select id="theme">
+            <option>Unfiltered thoughts</option>
+            <option>Love</option>
+            <option>Heartbreak</option>
+            <option>Existence</option>
+            <option>Nature</option>
+            <option>Dreams</option>
+            <option>Loneliness</option>
+            <option>Hope</option>
+            <option>Freedom</option>
+            <option>Darkness</option>
+        </select>
+
+        <label class="small-label">Mood</label>
+        <select id="mood">
+            <option>Melancholic</option>
+            <option>Peaceful</option>
+            <option>Intense</option>
+            <option>Nostalgic</option>
+            <option>Romantic</option>
+            <option>Philosophical</option>
+            <option>Rebellious</option>
+        </select>
+    </section>
+
+    <section class="panel">
+        <h3>Writing prompts</h3>
+        <div class="prompt-text" id="promptText">
+            Write about a memory that feels like a place you can never return to.
+        </div>
+        <button class="full" onclick="newPrompt()">GENERATE PROMPT ↻</button>
+    </section>
+</aside>
+
+<!-- CENTRE COLUMN -->
+<section>
+    <section class="panel">
+        <h3>Composition desk</h3>
+
+        <input id="poemTitle" class="poem-title"
+               placeholder="Give your poem a name..." maxlength="100">
+
+        <label class="small-label">Your words</label>
+        <textarea id="poemText"
+                  placeholder="कुछ बातें लफ़्ज़ों में उतरने के लिए होती हैं...
+
+Begin writing here."></textarea>
+
+        <div class="stats">
+            <span id="wordCount">0 words</span>
+            <span id="lineCount">0 lines</span>
+            <span id="charCount">0 characters</span>
+        </div>
+
+        <div class="stats">
+            <span id="saveStatus" class="status">Draft ready</span>
+            <span id="currentPoemLabel">Untitled draft</span>
+        </div>
+
+        <div class="button-row">
+            <button class="primary" onclick="savePoem()">SAVE POEM</button>
+            <button onclick="downloadPoem()">EXPORT .TXT</button>
+            <button onclick="clearEditor()">CLEAR</button>
+            <button onclick="copyPoem()">COPY TEXT</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h3>Line laboratory</h3>
+        <p style="font-size:12px;color:var(--muted)">
+            Select a line from your poem to explore its language.
+        </p>
+
+        <label class="small-label">Select line</label>
+        <select id="lineSelect">
+            <option value="">Write something first...</option>
+        </select>
+
+        <label class="small-label">What do you want to explore?</label>
+        <select id="lineAction">
+            <option value="imagery">Imagery suggestions</option>
+            <option value="metaphor">Metaphor ideas</option>
+            <option value="simile">Simile ideas</option>
+            <option value="alliteration">Alliteration ideas</option>
+            <option value="translation">Translate line</option>
+        </select>
+
+        <div id="lineTranslationOptions" style="display:none">
+            <label class="small-label">Translate into</label>
+            <select id="lineTarget">
+                <option value="hi">Hindi</option>
+                <option value="en">English</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+            </select>
+        </div>
+
+        <button class="primary full" onclick="runLineLab()">EXPLORE LINE</button>
+        <div id="lineResult"></div>
+    </section>
+
+    <section class="panel">
+        <h3>Creative devices</h3>
+        <p style="color:var(--muted);font-size:12px">
+            Generate a starting point for a poetic technique.
+        </p>
+        <div class="button-row">
+            <button onclick="generateDevice('metaphor')">Metaphor</button>
+            <button onclick="generateDevice('simile')">Simile</button>
+            <button onclick="generateDevice('imagery')">Imagery</button>
+            <button onclick="generateDevice('personification')">Personification</button>
+            <button onclick="generateDevice('alliteration')">Alliteration</button>
+        </div>
+        <div id="deviceResult"></div>
+    </section>
+</section>
+
+<!-- RIGHT COLUMN -->
+<aside class="right-column">
+
+    <section class="panel">
+        <h3>Word explorer</h3>
+
+        <input id="wordInput" placeholder="Enter a word...">
+
+        <label class="small-label">Language</label>
+        <select id="wordLanguage">
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <div class="button-row">
+            <button class="primary" onclick="exploreWord()">EXPLORE</button>
+            <button onclick="findRhymes()">FIND RHYMES</button>
+        </div>
+
+        <div id="wordResult"></div>
+        <div id="rhymeResult"></div>
+    </section>
+
+    <section class="panel">
+        <h3>Hindi word vault</h3>
+        <p style="font-size:11px;color:var(--muted)">
+            Words with depth, emotion and meaning.
+        </p>
+
+        <select id="hindiCategory" onchange="showHindiWords()">
+            <option value="all">All categories</option>
+            <option value="emotion">Emotions</option>
+            <option value="love">Love & longing</option>
+            <option value="nature">Nature</option>
+            <option value="night">Night & time</option>
+            <option value="life">Life & philosophy</option>
+        </select>
+
+        <div class="word-chips" id="hindiWords"></div>
+    </section>
+
+    <section class="panel">
+        <h3>Multilingual vault</h3>
+        <label class="small-label">Choose language</label>
+        <select id="vaultLanguage" onchange="showVault()">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+        <div class="word-chips" id="otherWords"></div>
+    </section>
+
+    <section class="panel">
+        <h3>Translation studio</h3>
+        <textarea id="translateInput" rows="4"
+                  placeholder="Enter a word, phrase or line..."></textarea>
+
+        <label class="small-label">From</label>
+        <select id="translateFrom">
+            <option value="auto">Auto detect</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <label class="small-label">To</label>
+        <select id="translateTo">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <button class="primary full" onclick="translateText()">TRANSLATE</button>
+        <div id="translationResult"></div>
+    </section>
+
+</aside>
+</main>
+
+<footer>POETRY ROOM · EVERY WORD HAS A WORLD INSIDE IT.</footer>
+
+<script>
+/* ======================================
+   STORAGE AND EDITOR
+====================================== */
+
+const STORAGE_KEY = "ishantPoetryCollection_v1";
+const DRAFT_KEY = "ishantPoetryDraft_v1";
+
+let poems = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let currentPoemId = null;
+let autosaveTimer;
+
+const titleInput = document.getElementById("poemTitle");
+const poemInput = document.getElementById("poemText");
+
+function getEditorData() {
+    return {
+        title: titleInput.value.trim(),
+        text: poemInput.value,
+        language: document.getElementById("language").value,
+        theme: document.getElementById("theme").value,
+        mood: document.getElementById("mood").value
+    };
+}
+
+function setEditorData(data) {
+    titleInput.value = data.title || "";
+    poemInput.value = data.text || "";
+    document.getElementById("language").value = data.language || "Mixed";
+    document.getElementById("theme").value = data.theme || "Unfiltered thoughts";
+    document.getElementById("mood").value = data.mood || "Melancholic";
+    updateStats();
+    updateLineSelector();
+}
+
+function saveDraft() {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        id: currentPoemId,
+        ...getEditorData()
+    }));
+    document.getElementById("saveStatus").textContent = "Draft autosaved";
+}
+
+function scheduleAutosave() {
+    document.getElementById("saveStatus").textContent = "Saving...";
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(saveDraft, 500);
+}
+
+function savePoem() {
+    const data = getEditorData();
+
+    if (!data.title && !data.text.trim()) {
+        alert("Write something before saving.");
+        return;
+    }
+
+    if (currentPoemId) {
+        const index = poems.findIndex(p => p.id === currentPoemId);
+        if (index !== -1) {
+            poems[index] = {
+                ...poems[index],
+                ...data,
+                updated: new Date().toISOString()
+            };
+        } else {
+            currentPoemId = null;
+        }
+    }
+
+    if (!currentPoemId) {
+        currentPoemId = "poem_" + Date.now();
+        poems.unshift({
+            id: currentPoemId,
+            ...data,
+            created: new Date().toISOString(),
+            updated: new Date().toISOString()
+        });
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));
+    saveDraft();
+    renderCollection();
+
+    document.getElementById("saveStatus").textContent = "Saved successfully";
+    document.getElementById("currentPoemLabel").textContent = data.title || "Untitled poem";
+}
+
+function newPoem() {
+    if ((poemInput.value.trim() || titleInput.value.trim()) &&
+        !confirm("Start a new poem? Your current draft is autosaved.")) return;
+
+    saveDraft();
+    currentPoemId = null;
+    setEditorData({
+        title: "",
+        text: "",
+        language: "Mixed",
+        theme: "Unfiltered thoughts",
+        mood: "Melancholic"
+    });
+
+    document.getElementById("currentPoemLabel").textContent = "New draft";
+    document.getElementById("saveStatus").textContent = "New draft";
+}
+
+function openPoem(id) {
+    const poem = poems.find(p => p.id === id);
+    if (!poem) return;
+
+    saveDraft();
+    currentPoemId = id;
+    setEditorData(poem);
+
+    document.getElementById("currentPoemLabel").textContent =
+        poem.title || "Untitled poem";
+
+    document.getElementById("saveStatus").textContent = "Saved poem";
+}
+
+function deletePoem(id) {
+    if (!confirm("Delete this poem permanently?")) return;
+
+    poems = poems.filter(p => p.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));
+
+    if (currentPoemId === id) {
+        currentPoemId = null;
+        setEditorData({title:"",text:""});
+    }
+
+    renderCollection();
+}
+
+function renderCollection() {
+    const list = document.getElementById("collectionList");
+    list.innerHTML = "";
+
+    if (!poems.length) {
+        list.innerHTML = '<p style="color:#777;font-size:11px">No saved poems yet.</p>';
+        return;
+    }
+
+    poems.forEach(poem => {
+        const item = document.createElement("div");
+        item.className = "collection-item";
+
+        const name = document.createElement("strong");
+        name.textContent = poem.title || "Untitled poem";
+
+        const details = document.createElement("small");
+        details.textContent = `${poem.language || "Mixed"} · ${poem.theme || "No theme"}`;
+
+        const open = document.createElement("button");
+        open.textContent = "OPEN";
+        open.style.marginTop = "8px";
+        open.onclick = () => openPoem(poem.id);
+
+        const del = document.createElement("button");
+        del.textContent = "DELETE";
+        del.style.marginTop = "8px";
+        del.style.marginLeft = "5px";
+        del.onclick = () => deletePoem(poem.id);
+
+        item.append(name, details, open, del);
+        list.appendChild(item);
+    });
+}
+
+function updateStats() {
+    const text = poemInput.value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const lines = text ? text.split("\n").length : 0;
+
+    document.getElementById("wordCount").textContent = words + " words";
+    document.getElementById("lineCount").textContent = lines + " lines";
+    document.getElementById("charCount").textContent = text.length + " characters";
+    updateLineSelector();
+}
+
+function updateLineSelector() {
+    const select = document.getElementById("lineSelect");
+    const lines = poemInput.value.split("\n").filter(x => x.trim());
+
+    select.innerHTML = "";
+
+    if (!lines.length) {
+        select.innerHTML = '<option value="">Write something first...</option>';
+        return;
+    }
+
+    lines.forEach((line, index) => {
+        const option = document.createElement("option");
+        option.value = line;
+        option.textContent = `${index + 1}. ${line.slice(0, 55)}`;
+        select.appendChild(option);
+    });
+}
+
+function clearEditor() {
+    if (!confirm("Clear the editor? Your saved poems will remain untouched.")) return;
+    currentPoemId = null;
+    setEditorData({title:"",text:""});
+    document.getElementById("currentPoemLabel").textContent = "New draft";
+}
+
+function downloadPoem() {
+    const data = getEditorData();
+    const content =
+`${data.title || "Untitled poem"}
+
+Language: ${data.language}
+Theme: ${data.theme}
+Mood: ${data.mood}
+
+${data.text}`;
+
+    const blob = new Blob([content], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = (data.title || "poem").replace(/[^\w\-]+/g,"_") + ".txt";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+async function copyPoem() {
+    try {
+        await navigator.clipboard.writeText(poemInput.value);
+        document.getElementById("saveStatus").textContent = "Copied to clipboard";
+    } catch {
+        alert("Clipboard access is unavailable in this browser.");
+    }
+}
+
+poemInput.addEventListener("input", () => {
+    updateStats();
+    scheduleAutosave();
+});
+
+titleInput.addEventListener("input", scheduleAutosave);
+
+["language","theme","mood"].forEach(id => {
+    document.getElementById(id).addEventListener("change", scheduleAutosave);
+});
+
+
+/* ======================================
+   HINDI WORD VAULT
+====================================== */
+
+const hindiWords = [
+    {w:"एहसास",t:"ehsaas",m:"Feeling; a deep emotional sensation.",c:"emotion"},
+    {w:"ख़ामोशी",t:"khamoshi",m:"Silence; an absence of words.",c:"emotion"},
+    {w:"तन्हाई",t:"tanhai",m:"Solitude; the state of being alone.",c:"emotion"},
+    {w:"सुकून",t:"sukoon",m:"Peace; a feeling of inner calm.",c:"emotion"},
+    {w:"बेचैनी",t:"bechaini",m:"Restlessness; unease.",c:"emotion"},
+    {w:"उम्मीद",t:"ummeed",m:"Hope; expectation of something good.",c:"emotion"},
+    {w:"आरज़ू",t:"aarzoo",m:"A deep desire or longing.",c:"love"},
+    {w:"इंतज़ार",t:"intezaar",m:"Waiting; anticipation.",c:"love"},
+    {w:"मोहब्बत",t:"mohabbat",m:"Love; deep affection.",c:"love"},
+    {w:"विरह",t:"virah",m:"The ache of separation.",c:"love"},
+    {w:"हिज्र",t:"hijr",m:"Separation from someone beloved.",c:"love"},
+    {w:"वस्ल",t:"vasl",m:"Union or reunion of lovers.",c:"love"},
+    {w:"फ़ासला",t:"faasla",m:"Distance; a gap between people.",c:"love"},
+    {w:"रूह",t:"rooh",m:"Soul; the spiritual essence.",c:"life"},
+    {w:"ख़्वाब",t:"khwaab",m:"Dream; an imagined possibility.",c:"life"},
+    {w:"मुक़द्दर",t:"muqaddar",m:"Destiny or fate.",c:"life"},
+    {w:"फ़ना",t:"fanaa",m:"Dissolution; fading away.",c:"life"},
+    {w:"अस्तित्व",t:"astitva",m:"Existence; the state of being.",c:"life"},
+    {w:"चाँदनी",t:"chaandni",m:"Moonlight.",c:"night"},
+    {w:"सहर",t:"sahar",m:"Dawn; the early morning.",c:"night"},
+    {w:"शाम",t:"shaam",m:"Evening; twilight.",c:"night"},
+    {w:"परछाईं",t:"parchhaai",m:"Shadow; a silhouette.",c:"night"},
+    {w:"रौशनी",t:"roshni",m:"Light; brightness.",c:"night"},
+    {w:"ख़ुशबू",t:"khushboo",m:"Fragrance; a pleasant scent.",c:"nature"},
+    {w:"बारिश",t:"baarish",m:"Rain; falling water from the sky.",c:"nature"},
+    {w:"समंदर",t:"samandar",m:"Ocean; a vast sea.",c:"nature"},
+    {w:"लहर",t:"lehar",m:"Wave; a moving swell of water.",c:"nature"},
+    {w:"पतझड़",t:"patjhad",m:"Autumn; the season of falling leaves.",c:"nature"},
+    {w:"ओस",t:"os",m:"Dew; tiny drops of water.",c:"nature"},
+    {w:"फ़िज़ा",t:"fiza",m:"Atmosphere; the surrounding air.",c:"nature"}
+];
+
+function showHindiWords() {
+    const category = document.getElementById("hindiCategory").value;
+    const box = document.getElementById("hindiWords");
+    box.innerHTML = "";
+
+    hindiWords
+        .filter(x => category === "all" || x.c === category)
+        .forEach(item => {
+            const button = document.createElement("button");
+            button.className = "word-chip";
+            button.textContent = item.w;
+            button.title = item.t + " — " + item.m;
+            button.onclick = () => {
+                document.getElementById("wordInput").value = item.w;
+                document.getElementById("wordLanguage").value = "hi";
+                showWordDetails(item);
+            };
+            box.appendChild(button);
+        });
+}
+
+
+/* ======================================
+   MULTILINGUAL WORD VAULT
+====================================== */
+
+const vocab = {
+    en: [
+        ["Solace","Comfort during sadness."],
+        ["Longing","A deep desire for someone or something."],
+        ["Ethereal","Extremely delicate or otherworldly."],
+        ["Afterglow","A lingering feeling after an experience."],
+        ["Wistful","Having a quiet, thoughtful sadness."],
+        ["Ember","A small glowing piece of dying fire."],
+        ["Reverie","A pleasant state of daydreaming."],
+        ["Yearning","An intense feeling of desire."],
+        ["Euphoria","A feeling of intense happiness."],
+        ["Hush","A quiet or silence."],
+        ["Dusk","The darker stage of evening."],
+        ["Luminous","Giving off or reflecting light."]
+    ],
+    fr: [
+        ["Âme","Soul."],
+        ["Silence","Silence."],
+        ["Rêve","Dream."],
+        ["Lumière","Light."],
+        ["Nuit","Night."],
+        ["Étoile","Star."],
+        ["Pluie","Rain."],
+        ["Souvenir","Memory."],
+        ["Cœur","Heart."],
+        ["Éternité","Eternity."],
+        ["Solitude","Solitude."],
+        ["Espoir","Hope."]
+    ],
+    es: [
+        ["Alma","Soul."],
+        ["Silencio","Silence."],
+        ["Sueño","Dream."],
+        ["Luz","Light."],
+        ["Noche","Night."],
+        ["Estrella","Star."],
+        ["Lluvia","Rain."],
+        ["Recuerdo","Memory."],
+        ["Corazón","Heart."],
+        ["Eternidad","Eternity."],
+        ["Soledad","Solitude."],
+        ["Esperanza","Hope."]
+    ]
+};
+
+function showVault() {
+    const language = document.getElementById("vaultLanguage").value;
+    const box = document.getElementById("otherWords");
+    box.innerHTML = "";
+
+    vocab[language].forEach(([word,meaning]) => {
+        const button = document.createElement("button");
+        button.className = "word-chip";
+        button.textContent = word;
+        button.title = meaning;
+        button.onclick = () => {
+            document.getElementById("wordInput").value = word;
+            document.getElementById("wordLanguage").value = language;
+            showWordDetails({
+                w:word,
+                m:meaning,
+                t:language.toUpperCase()
+            });
+        };
+        box.appendChild(button);
+    });
+}
+
+
+/* ======================================
+   WORD EXPLORER
+====================================== */
+
+function showWordDetails(item) {
+    document.getElementById("wordResult").innerHTML = `
+        <div class="result-box">
+            <strong style="font-size:20px">${escapeHTML(item.w)}</strong>
+            <p>${escapeHTML(item.t || "")}</p>
+            <p>${escapeHTML(item.m || "")}</p>
+        </div>`;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+async function exploreWord() {
+    const word = document.getElementById("wordInput").value.trim();
+    const lang = document.getElementById("wordLanguage").value;
+    const result = document.getElementById("wordResult");
+
+    if (!word) {
+        result.innerHTML = '<div class="result-box">Enter a word first.</div>';
+        return;
+    }
+
+    const localHindi = hindiWords.find(x => x.w === word || x.t.toLowerCase() === word.toLowerCase());
+
+    const localOther = Object.values(vocab).flat().find(x =>
+        x[0].toLowerCase() === word.toLowerCase()
+    );
+
+    if (localHindi) {
+        showWordDetails(localHindi);
+        return;
+    }
+
+    if (localOther) {
+        showWordDetails({w:localOther[0],m:localOther[1],t:"Vocabulary"});
+        return;
+    }
+
+    result.innerHTML = '<div class="result-box">Searching dictionary...</div>';
+
+    if (lang !== "en") {
+        result.innerHTML = `
+            <div class="result-box">
+                No local entry found for this word. Try the translation studio
+                or explore the English dictionary for English words.
+            </div>`;
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word)
+        );
+
+        if (!response.ok) throw new Error("Not found");
+
+        const data = await response.json();
+        const meanings = data[0].meanings || [];
+        const definitions = meanings.slice(0,3).map(m =>
+            `<p><strong>${escapeHTML(m.partOfSpeech)}</strong><br>${
+                escapeHTML(m.definitions[0]?.definition || "")
+            }</p>`
+        ).join("");
+
+        result.innerHTML = `
+            <div class="result-box">
+                <strong style="font-size:20px">${escapeHTML(data[0].word)}</strong>
+                ${definitions}
+            </div>`;
+    } catch {
+        result.innerHTML = `
+            <div class="result-box">
+                Couldn't find a definition. Check the spelling or try another word.
+            </div>`;
+    }
+}
+
+
+/* ======================================
+   RHYME FINDER
+====================================== */
+
+async function findRhymes() {
+    const word = document.getElementById("wordInput").value.trim();
+    const language = document.getElementById("wordLanguage").value;
+    const box = document.getElementById("rhymeResult");
+
+    if (!word) {
+        box.innerHTML = '<div class="result-box">Enter a word first.</div>';
+        return;
+    }
+
+    if (language !== "en") {
+        box.innerHTML = `
+            <div class="result-box">
+                Online rhyme search is currently available for English words.
+                For Hindi, French and Spanish, use sound patterns and your own
+                pronunciation as a starting point.
+            </div>`;
+        return;
+    }
+
+    box.innerHTML = '<div class="result-box">Finding rhymes...</div>';
+
+    try {
+        const [perfect, near] = await Promise.all([
+            fetch("https://api.datamuse.com/words?rel_rhy=" + encodeURIComponent(word) + "&max=15"),
+            fetch("https://api.datamuse.com/words?rel_nry=" + encodeURIComponent(word) + "&max=15")
+        ]);
+
+        const perfectData = await perfect.json();
+        const nearData = await near.json();
+
+        box.innerHTML = `
+            <div class="result-box">
+                <strong>Perfect rhymes</strong>
+                <div class="tool-result">
+                    ${perfectData.length
+                        ? perfectData.map(x => `<span>${escapeHTML(x.word)}</span>`).join("")
+                        : "No results"}
+                </div>
+                <hr class="divider">
+                <strong>Near rhymes</strong>
+                <div class="tool-result">
+                    ${nearData.length
+                        ? nearData.map(x => `<span>${escapeHTML(x.word)}</span>`).join("")
+                        : "No results"}
+                </div>
+            </div>`;
+    } catch {
+        box.innerHTML = '<div class="result-box">Rhyme service unavailable. Try again later.</div>';
+    }
+}
+
+
+/* ======================================
+   LINE LAB
+====================================== */
+
+async function runLineLab() {
+    const line = document.getElementById("lineSelect").value;
+    const action = document.getElementById("lineAction").value;
+    const box = document.getElementById("lineResult");
+
+    if (!line) {
+        box.innerHTML = '<div class="result-box">Write a line first.</div>';
+        return;
+    }
+
+    if (action === "translation") {
+        const target = document.getElementById("lineTarget").value;
+        box.innerHTML = '<div class="result-box">Translating...</div>';
+
+        try {
+            const translated = await getTranslation(line, "auto", target);
+            box.innerHTML = `<div class="result-box"><strong>Translation</strong><p>${escapeHTML(translated)}</p></div>`;
+        } catch {
+            box.innerHTML = '<div class="result-box">Translation service unavailable.</div>';
+        }
+        return;
+    }
+
+    const ideas = {
+        imagery: [
+            "What would this line look like if it were a painting?",
+            "Add one sensory detail: a sound, scent, texture or colour.",
+            "Replace an abstract feeling with a concrete image.",
+            "Describe the atmosphere surrounding this moment."
+        ],
+        metaphor: [
+            "Compare the central emotion to an abandoned house.",
+            "Turn the main feeling into a season.",
+            "Imagine the emotion as an ocean, storm or flame.",
+            "Compare the memory to an object that has outlived its purpose."
+        ],
+        simile: [
+            "Try comparing the feeling to a fading photograph.",
+            "Explore a comparison with rain against a window.",
+            "Compare the silence to an empty railway station.",
+            "Use a natural image: like a leaf, river or distant star."
+        ],
+        alliteration: [
+            "Repeat a consonant sound to create rhythm.",
+            "Try soft sounds such as S, M and L for a quieter mood.",
+            "Try hard sounds such as K, T and G for a sharper mood.",
+            "Experiment with repeated starting sounds."
+        ]
+    };
+
+    const suggestions = ideas[action];
+    box.innerHTML = `
+        <div class="result-box">
+            <strong>${action.toUpperCase()} IDEAS</strong>
+            <p>Original line: ${escapeHTML(line)}</p>
+            ${suggestions.map(x => `<p>• ${escapeHTML(x)}</p>`).join("")}
+        </div>`;
+}
+
+
+/* ======================================
+   CREATIVE DEVICES
+====================================== */
+
+const devices = {
+    metaphor: [
+        "My memories are rooms with no doors.",
+        "The night is a book that refuses to end.",
+        "Silence is the language of forgotten things.",
+        "Time is a river carrying unnamed faces."
+    ],
+    simile: [
+        "The memory stayed like perfume on an old coat.",
+        "The sky faded like ink in water.",
+        "His thoughts wandered like birds without a destination.",
+        "The silence fell like snow over an empty street."
+    ],
+    imagery: [
+        "A cold window, a distant train, and the smell of rain.",
+        "Golden sunlight resting on an abandoned staircase.",
+        "A streetlight flickering over an empty road.",
+        "The smell of old books in a room full of afternoon light."
+    ],
+    personification: [
+        "The city refused to fall asleep.",
+        "The wind carried secrets through the trees.",
+        "The clock watched the room grow older.",
+        "The rain knocked gently on every window."
+    ],
+    alliteration: [
+        "Silver skies slowly surrender to sunset.",
+        "Broken bridges bury beautiful beginnings.",
+        "Silent streets swallow scattered stories.",
+        "Midnight memories move beneath my mind."
+    ]
+};
+
+function generateDevice(type) {
+    const list = devices[type];
+    const idea = list[Math.floor(Math.random() * list.length)];
+
+    document.getElementById("deviceResult").innerHTML = `
+        <div class="result-box">
+            <strong>${type.toUpperCase()}</strong>
+            <p class="prompt-text">${escapeHTML(idea)}</p>
+            <button onclick="insertIntoPoem('${escapeHTML(idea).replace(/'/g,"\\'")}')">
+                ADD TO POEM
+            </button>
+        </div>`;
+}
+
+function insertIntoPoem(text) {
+    poemInput.value += (poemInput.value ? "\n" : "") + text;
+    updateStats();
+    scheduleAutosave();
+}
+
+
+/* ======================================
+   PROMPT GENERATOR
+====================================== */
+
+const prompts = [
+    "Write about a memory that feels like a place you can never return to.",
+    "What would the moon say if it could remember every person who looked at it?",
+    "Write a conversation between your past self and your future self.",
+    "Describe a goodbye without using the words goodbye or leaving.",
+    "Write about someone who exists only in your memories.",
+    "If silence had a colour, what would it look like?",
+    "Describe a city through the eyes of someone who misses home.",
+    "Write about a dream that felt more real than waking life.",
+    "Turn an ordinary rainy evening into a philosophical reflection.",
+    "Write about the distance between two people who never stopped caring."
+];
+
+function newPrompt() {
+    const prompt = prompts[Math.floor(Math.random() * prompts.length)];
+    document.getElementById("promptText").textContent = prompt;
+}
+
+
+/* ======================================
+   TRANSLATION
+====================================== */
+
+async function getTranslation(text, from, to) {
+    let pair = from === "auto" ? "en|" + to : from + "|" + to;
+
+    const url = "https://api.mymemory.translated.net/get?q=" +
+        encodeURIComponent(text) +
+        "&langpair=" + encodeURIComponent(pair);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Translation unavailable");
+
+    const data = await response.json();
+
+    if (!data.responseData?.translatedText) {
+        throw new Error("No translation returned");
+    }
+
+    return data.responseData.translatedText;
+}
+
+async function translateText() {
+    const text = document.getElementById("translateInput").value.trim();
+    const from = document.getElementById("translateFrom").value;
+    const to = document.getElementById("translateTo").value;
+    const box = document.getElementById("translationResult");
+
+    if (!text) {
+        box.innerHTML = '<div class="result-box">Enter something to translate.</div>';
+        return;
+    }
+
+    if (from === to) {
+        box.innerHTML = '<div class="result-box">Choose two different languages.</div>';
+        return;
+    }
+
+    box.innerHTML = '<div class="result-box">Translating...</div>';
+
+    try {
+        const result = await getTranslation(text, from, to);
+        box.innerHTML = `
+            <div class="result-box">
+                <strong>TRANSLATION</strong>
+                <p>${escapeHTML(result)}</p>
+                <small style="color:#777">
+                    Machine translation can miss poetic nuance. Review the wording.
+                </small>
+            </div>`;
+    } catch {
+        box.innerHTML = `
+            <div class="result-box">
+                Translation failed. Check your internet connection or try again later.
+            </div>`;
+    }
+}
+
+
+/* ======================================
+   INITIALISE
+====================================== */
+
+function restoreDraft() {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+
+    if (draft) {
+        currentPoemId = draft.id || null;
+        setEditorData(draft);
+        document.getElementById("currentPoemLabel").textContent =
+            draft.title || "Restored draft";
+        return;
+    }
+
+    setEditorData({title:"",text:""});
+}
+
+document.getElementById("lineAction").addEventListener("change", function() {
+    document.getElementById("lineTranslationOptions").style.display =
+        this.value === "translation" ? "block" : "none";
+});
+
+renderCollection();
+restoreDraft();
+showHindiWords();
+showVault();
+</script>
+
+</body>
+</html>

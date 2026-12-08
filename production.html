@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODUCTION STUDIO | ISHANT.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--red:#c83b3b;--red2:#e45a5a;--text:#eee;--muted:#858585;--green:#9ac59d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.navbar{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,9,9,.95);backdrop-filter:blur(12px);z-index:20}.logo{font:13px "DM Mono",monospace;letter-spacing:4px;color:#fff;text-decoration:none}.logo span,.red{color:var(--red2)}.nav-label,.back{font:9px "DM Mono",monospace;letter-spacing:2px;color:var(--muted);text-decoration:none}.back:hover{color:#fff}.hero{padding:54px 7% 42px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 84% 20%,rgba(160,30,40,.17),transparent 42%),linear-gradient(120deg,#100d0d,#090909)}.eyebrow{font:10px "DM Mono",monospace;letter-spacing:4px;color:var(--red2)}h1{font:clamp(42px,7vw,74px)/.98 "Oswald",sans-serif;text-transform:uppercase;margin:17px 0}h1 span{color:var(--red)}.hero p{font-size:13px;line-height:1.8;color:var(--muted);max-width:680px}.shell{max-width:1500px;margin:auto;padding:24px 5% 60px}.toolbar,.group,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar{justify-content:space-between;margin-bottom:16px}button,.btn{border:1px solid #353535;background:#191919;color:#ddd;padding:10px 13px;font-size:9px;letter-spacing:1.2px;transition:.18s}button:hover,.btn:hover{border-color:var(--red);color:var(--red2)}button.primary{background:var(--red);border-color:var(--red);color:#fff}button.primary:hover{background:#a92c2c;color:#fff}button.danger{color:#d77;border-color:#633}.status{font:10px "DM Mono",monospace;color:var(--green);margin:8px 0 18px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}.side{position:sticky;top:90px;background:var(--panel);border:1px solid var(--line);padding:12px}.side button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #242424;padding:13px 10px;color:var(--muted)}.side button.active{color:#fff;border-left:2px solid var(--red);background:#171313}.side small{display:block;font:8px "DM Mono",monospace;color:#666;margin-bottom:4px}.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);padding:19px;margin-bottom:16px;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.head h2{font:16px "Oswald",sans-serif;letter-spacing:2px;margin:0}.head small{font:9px "DM Mono",monospace;color:var(--red2);letter-spacing:1px}.muted{color:var(--muted);font-size:11px;line-height:1.7}label{display:block;font:9px "DM Mono",monospace;letter-spacing:1.5px;color:var(--muted);margin:12px 0 7px}input,textarea,select{width:100%;background:#090909;color:#eee;border:1px solid #303030;padding:11px;outline:none;border-radius:0}input:focus,textarea:focus,select:focus{border-color:var(--red)}input::placeholder,textarea::placeholder{color:#555}textarea{resize:vertical;line-height:1.8}.title{font:24px "Oswald",sans-serif;letter-spacing:1px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.source-card{background:#151515;border:1px solid #303030;padding:15px;min-width:0}.source-card.connected{border-color:#754040;background:#191313}.source-card h3{font:15px "Oswald",sans-serif;letter-spacing:1.3px;margin:0 0 8px}.source-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:35px}.source-card .tag{font:8px "DM Mono",monospace;color:var(--red2);letter-spacing:1px}.source-card button{width:100%;margin-top:9px}.source-list{margin-top:12px}.source-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2a2a2a;font-size:12px}.source-row:last-child{border:0}.source-row small{display:block;color:var(--muted);font:9px "DM Mono",monospace;margin-top:4px}.empty{color:var(--muted);font-size:11px;line-height:1.7;padding:8px 0}.pill{display:inline-block;border:1px solid #3a3a3a;color:var(--muted);padding:4px 7px;font:8px "DM Mono",monospace;letter-spacing:1px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stat{background:#171717;border:1px solid #303030;padding:10px 13px;flex:1;min-width:100px}.stat strong{font:20px "DM Mono",monospace}.stat span{display:block;font:8px "DM Mono",monospace;letter-spacing:1.4px;color:var(--muted);margin-top:4px}.timeline-wrap{overflow-x:auto;border:1px solid #303030;background:#0d0d0d;padding:12px}.ruler{display:flex;justify-content:space-between;color:#666;font:8px "DM Mono",monospace;border-bottom:1px solid #303030;padding:0 0 9px;margin-bottom:10px;min-width:650px}.lane{display:grid;grid-template-columns:90px minmax(560px,1fr);gap:10px;align-items:stretch;margin:9px 0;min-width:660px}.lane-name{font:9px "DM Mono",monospace;color:var(--muted);padding:12px 4px}.lane-track{position:relative;min-height:42px;background:repeating-linear-gradient(90deg,#151515 0,#151515 59px,#222 60px);border:1px solid #292929}.beat-bar{height:100%;background:linear-gradient(90deg,#542020,#8c3030);opacity:.8;display:flex;align-items:center;padding:0 12px;font:9px "DM Mono",monospace;color:#fff;min-height:40px}.section-blocks{display:flex;gap:4px;min-height:42px}.section-block{position:relative;min-width:70px;flex:1;background:#262020;border:1px solid #6e3838;padding:7px 8px;overflow:hidden}.section-block strong{font:10px "Oswald",sans-serif;letter-spacing:1px;display:block;color:#f0b0b0}.section-block small{font:8px "DM Mono",monospace;color:#aaa}.lyric-now{white-space:pre-wrap;background:#0b0b0b;border:1px solid #303030;padding:18px;min-height:110px;font-size:14px;line-height:1.9}.lyric-now .current{color:#fff;background:#4a1d1d}.section-editor{border:1px solid #303030;margin:10px 0;background:#141414}.section-editor-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #303030}.section-editor-head strong{font:12px "Oswald",sans-serif;letter-spacing:1.2px;color:#e58b8b}.section-editor-body{padding:10px}.section-editor-body textarea{min-height:95px}.mix-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:center;border-bottom:1px solid #292929;padding:10px 0}.mix-row:last-child{border:0}.checklist label{display:flex;align-items:center;gap:9px;font:11px "Space Grotesk",sans-serif;letter-spacing:0;color:#bbb;margin:12px 0}.checklist input{width:auto;margin:0;accent-color:var(--red)}.modal-bg{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:20px}.modal{width:min(700px,100%);max-height:85vh;overflow:auto;background:#141414;border:1px solid #444;padding:22px}.modal h2{font:20px "Oswald",sans-serif;letter-spacing:2px;margin:0 0 8px}.modal-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #303030}.modal-item strong{font-size:12px}.modal-item small{display:block;color:var(--muted);font:9px "DM Mono",monospace;margin-top:4px}.toast{position:fixed;bottom:20px;right:20px;background:#181818;border:1px solid #444;padding:12px 16px;font:10px "DM Mono",monospace;z-index:80;display:none;max-width:90vw}.footer{padding:30px;text-align:center;color:#555;font:9px "DM Mono",monospace;letter-spacing:3px}.hidden{display:none!important}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.side button{min-width:145px;border-bottom:0;border-right:1px solid #292929}.source-grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.navbar{padding:0 4%}.nav-label{display:none}.hero{padding:38px 6%}.shell{padding:16px 4%}.panel{padding:14px}.two,.three,.four{grid-template-columns:1fr}.toolbar{align-items:flex-start}.mix-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="workspace.html">ISHANT<span>.</span></a>
+  <span class="nav-label">CREATIVE STUDIO / 04</span>
+  <a class="back" href="workspace.html">← BACK TO STUDIO</a>
+</header>
+<section class="hero">
+  <div class="eyebrow">04 / THE FINAL ASSEMBLY ROOM</div>
+  <h1>PRODUCTION<br><span>STUDIO.</span></h1>
+  <p>Bring the beat, lyrics and songwriting project into one place. Build the arrangement, preview the song, plan vocals and prepare a clean handoff to FL Studio.</p>
+</section>
+<main class="shell">
+  <div class="toolbar">
+    <div class="group">
+      <button class="primary" id="newBtn">+ NEW PRODUCTION</button>
+      <button id="saveBtn">SAVE PROJECT ↗</button>
+      <button id="projectsBtn">PROJECT LIBRARY</button>
+    </div>
+    <div class="group">
+      <button id="exportJsonBtn">EXPORT PROJECT ↓</button>
+      <button id="exportTxtBtn">FL STUDIO HANDOFF ↓</button>
+      <button id="importJsonBtn">IMPORT BACKUP ↑</button>
+      <input id="jsonFile" type="file" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+  <div class="status" id="status">READY / LOCAL PROJECT STORAGE</div>
+
+  <div class="layout">
+    <nav class="side">
+      <button class="active" data-page="connect"><small>01 / SOURCES</small>CONNECT YOUR WORK</button>
+      <button data-page="timeline"><small>02 / ASSEMBLY</small>SONG TIMELINE</button>
+      <button data-page="layers"><small>03 / ARRANGEMENT</small>TRACK PLANNER</button>
+      <button data-page="sound"><small>04 / TEXTURE</small>SOUND DESIGN</button>
+      <button data-page="mix"><small>05 / FINISHING</small>VOCALS & MIX</button>
+      <button data-page="handoff"><small>06 / DELIVERY</small>FL STUDIO HANDOFF</button>
+    </nav>
+
+    <div>
+      <section class="page active" id="connect">
+        <div class="panel">
+          <div class="head"><h2>PRODUCTION IDENTITY</h2><small>PROJECT SETTINGS</small></div>
+          <input id="projectTitle" class="title" maxlength="100" placeholder="UNTITLED PRODUCTION">
+          <div class="four">
+            <div><label>GENRE</label><select id="genre"><option>Hip-Hop</option><option>Rap</option><option>Trap</option><option>R&B</option><option>Pop</option><option>Alternative</option><option>Lo-fi</option><option>Other</option></select></div>
+            <div><label>BPM</label><input id="bpm" type="number" min="40" max="240" value="100"></div>
+            <div><label>KEY</label><input id="key" placeholder="e.g. A minor"></div>
+            <div><label>TIME SIGNATURE</label><select id="signature"><option>4/4</option><option>3/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></div>
+          </div>
+          <label>PRODUCTION DIRECTION</label><textarea id="direction" rows="2" placeholder="What should the finished record feel and sound like?"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="head"><h2>CONNECT YOUR WORK</h2><small>DIRECT LOCAL PROJECT IMPORT</small></div>
+          <p class="muted">Choose saved work from the other studio pages. The connector reads their browser storage on this device; it does not require copying text manually. Connect as a live reference or import a snapshot.</p>
+          <div class="source-grid">
+            <article class="source-card" id="beatCard">
+              <div class="tag">SOURCE 01</div><h3>BEAT SPACE</h3><p id="beatSummary">No beat connected yet.</p>
+              <button data-connect="beat">BROWSE SAVED BEATS ↗</button>
+            </article>
+            <article class="source-card" id="lyricCard">
+              <div class="tag">SOURCE 02</div><h3>LYRICS LAB</h3><p id="lyricSummary">No lyric document connected yet.</p>
+              <button data-connect="lyrics">BROWSE SAVED LYRICS ↗</button>
+            </article>
+            <article class="source-card" id="songCard">
+              <div class="tag">SOURCE 03</div><h3>SONGWRITING STUDIO</h3><p id="songSummary">No songwriting project connected yet.</p>
+              <button data-connect="song">BROWSE SAVED SONGS ↗</button>
+            </article>
+          </div>
+          <div class="source-list" id="connectedList"><div class="empty">Your connected files will appear here.</div></div>
+          <div class="two" style="margin-top:14px">
+            <div><label>CONNECTION MODE</label><select id="connectionMode"><option value="linked">LIVE LINK — refresh from original when available</option><option value="snapshot">SNAPSHOT — keep this imported version</option></select></div>
+            <div><label>BEAT AUDIO FILE (OPTIONAL)</label><input id="audioFile" type="file" accept="audio/*"></div>
+          </div>
+          <p class="muted">Beat Space project data can be connected directly. If its project does not contain an exported audio file, upload the beat audio here to enable playback. The project data and audio file are stored separately in this browser.</p>
+          <div id="audioStatus" class="muted">No audio file attached.</div>
+          <audio id="audioPlayer" controls style="width:100%;margin-top:12px;display:none"></audio>
+        </div>
+
+        <div class="panel">
+          <div class="head"><h2>CONNECTED MATERIAL</h2><small>WHAT WILL BE ASSEMBLED</small></div>
+          <div class="stats">
+            <div class="stat"><strong id="beatStat">—</strong><span>BEAT</span></div>
+            <div class="stat"><strong id="lyricStat">—</strong><span>LYRIC SOURCE</span></div>
+            <div class="stat"><strong id="sectionStat">0</strong><span>SONG SECTIONS</span></div>
+            <div class="stat"><strong id="wordStat">0</strong><span>LYRIC WORDS</span></div>
+          </div>
+          <div class="actions"><button class="primary" id="buildBtn">BUILD / REFRESH SONG TIMELINE ↗</button><button id="refreshBtn">REFRESH LIVE LINKS</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="timeline">
+        <div class="panel">
+          <div class="head"><h2>SONG ASSEMBLY</h2><small>BEAT + LYRICS + STRUCTURE</small></div>
+          <div class="two">
+            <div><label>PLAYBACK POSITION (SECONDS)</label><input id="manualTime" type="number" min="0" value="0"></div>
+            <div><label>TIMELINE LENGTH (MINUTES)</label><input id="duration" type="number" min="1" max="20" value="3"></div>
+          </div>
+          <div class="actions" style="margin:12px 0"><button class="primary" id="playBtn">PLAY PREVIEW</button><button id="stopBtn">STOP</button><button id="jumpBtn">GO TO CURRENT SECTION</button></div>
+          <div class="timeline-wrap">
+            <div class="ruler"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:00</span><span>02:30</span><span>03:00</span><span>03:30</span></div>
+            <div class="lane"><div class="lane-name">INSTRUMENTAL</div><div class="lane-track"><div class="beat-bar" id="beatLane" style="width:100%">BEAT / CONNECT OR UPLOAD AUDIO</div></div></div>
+            <div class="lane"><div class="lane-name">SONG SECTIONS</div><div class="lane-track"><div class="section-blocks" id="sectionLane"></div></div></div>
+            <div class="lane"><div class="lane-name">VOCAL LAYERS</div><div class="lane-track"><div class="section-blocks" id="vocalLane"></div></div></div>
+          </div>
+          <p class="muted" style="margin-top:12px">Set section start times and lengths below. Playback follows the attached instrumental when available and highlights the active lyric section. Without audio, the preview clock still runs for timing and arrangement planning.</p>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>LYRICS AT PLAYBACK</h2><small id="currentSectionLabel">WAITING FOR PLAYBACK</small></div>
+          <div id="liveLyrics" class="lyric-now">Connect a Lyrics Lab document or Songwriting Studio project, then build the timeline.</div>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>SECTION TIMING</h2><small>EDIT START / LENGTH</small></div>
+          <div id="timingEditor"><div class="empty">Build the timeline to create section timing controls.</div></div>
+          <button class="primary" id="addTimelineSection">+ ADD SECTION</button>
+        </div>
+      </section>
+
+      <section class="page" id="layers">
+        <div class="panel">
+          <div class="head"><h2>TRACK PLANNER</h2><small>ARRANGEMENT MAP</small></div>
+          <p class="muted">Plan the layers that make up the record. This is a production map, not an audio mixer.</p>
+          <div id="trackRows"></div>
+          <div class="actions"><button class="primary" id="addTrack">+ ADD TRACK</button><button id="defaultTracks">LOAD STARTER LAYERS</button></div>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>ARRANGEMENT NOTES</h2><small>ENERGY / TRANSITIONS</small></div>
+          <textarea id="arrangementNotes" rows="5" placeholder="Example: strip drums before the hook; add a riser into verse two; drop the bass for the bridge..."></textarea>
+        </div>
+      </section>
+
+      <section class="page" id="sound">
+        <div class="panel">
+          <div class="head"><h2>SOUND DESIGN</h2><small>TEXTURE / INSTRUMENTS / FX</small></div>
+          <div class="three">
+            <div><label>DRUM PALETTE</label><textarea id="drums" rows="4" placeholder="Kick, snare, hats, percussion..."></textarea></div>
+            <div><label>BASS / LOW END</label><textarea id="bass" rows="4" placeholder="808, sub, bass movement..."></textarea></div>
+            <div><label>MELODIC ELEMENTS</label><textarea id="melody" rows="4" placeholder="Keys, guitar, synth, samples..."></textarea></div>
+          </div>
+          <div class="two">
+            <div><label>TEXTURES / ATMOSPHERE</label><textarea id="textures" rows="4" placeholder="Pads, ambience, vinyl, field recordings..."></textarea></div>
+            <div><label>EFFECTS / AUTOMATION</label><textarea id="effects" rows="4" placeholder="Filters, risers, delays, transitions..."></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="mix">
+        <div class="panel">
+          <div class="head"><h2>VOCAL PRODUCTION</h2><small>PERFORMANCE LAYERS</small></div>
+          <div class="three">
+            <div><label>LEAD VOCAL</label><textarea id="lead" rows="4" placeholder="Main take, delivery, tone..."></textarea></div>
+            <div><label>DOUBLES / HARMONIES</label><textarea id="doubles" rows="4" placeholder="Which lines need doubles or harmonies?"></textarea></div>
+            <div><label>AD-LIBS / BACKING</label><textarea id="adlibs" rows="4" placeholder="Ad-lib placements, responses, backing phrases..."></textarea></div>
+          </div>
+          <label>RECORDING NOTES</label><textarea id="recording" rows="3" placeholder="Mic distance, takes to capture, comping notes..."></textarea>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>MIXING NOTES</h2><small>PLAN YOUR PROCESSING</small></div>
+          <div class="mix-row"><strong>EQ / CLEANUP</strong><input id="eq" placeholder="High-pass, remove mud, tonal balance..."><span class="pill">FREQUENCY</span></div>
+          <div class="mix-row"><strong>COMPRESSION</strong><input id="compression" placeholder="Control dynamics / vocal consistency..."><span class="pill">DYNAMICS</span></div>
+          <div class="mix-row"><strong>REVERB</strong><input id="reverb" placeholder="Room, plate, hall, send amount..."><span class="pill">SPACE</span></div>
+          <div class="mix-row"><strong>DELAY</strong><input id="delay" placeholder="Slap, quarter, dotted eighth, throws..."><span class="pill">ECHO</span></div>
+          <div class="mix-row"><strong>PANNING / WIDTH</strong><input id="panning" placeholder="Doubles, ad-libs, stereo placement..."><span class="pill">STEREO</span></div>
+          <div class="mix-row"><strong>MASTER BUS</strong><input id="masterBus" placeholder="Headroom, reference track, loudness target..."><span class="pill">OUTPUT</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="handoff">
+        <div class="panel">
+          <div class="head"><h2>FL STUDIO HANDOFF</h2><small>SESSION PREPARATION</small></div>
+          <div class="four">
+            <div><label>SESSION BPM</label><input id="handoffBpm" type="number" min="40" max="240" value="100"></div>
+            <div><label>KEY</label><input id="handoffKey" placeholder="Not decided"></div>
+            <div><label>TIME SIGNATURE</label><input id="handoffSignature" value="4/4"></div>
+            <div><label>PROJECT FILE / FOLDER</label><input id="flpPath" placeholder="Optional FLP path / filename"></div>
+          </div>
+          <label>SESSION SETUP NOTES</label><textarea id="sessionNotes" rows="4" placeholder="Track naming, colour groups, routing, sample rate, recording setup..."></textarea>
+          <div class="head" style="margin-top:22px"><h2>FINAL CHECKLIST</h2><small>BEFORE EXPORT</small></div>
+          <div class="checklist" id="checklist"></div>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>PROJECT SNAPSHOT</h2><small>HANDOFF SUMMARY</small></div>
+          <div id="snapshot" class="muted">Connect your sources and build the timeline to create a handoff summary.</div>
+          <div class="actions" style="margin-top:14px"><button class="primary" id="downloadHandoff">DOWNLOAD HANDOFF FILE ↗</button><button id="copyHandoff">COPY SUMMARY</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="sourceModal"><div class="modal"><div class="head"><h2 id="modalTitle">CHOOSE A SOURCE</h2><button id="closeSource">CLOSE ×</button></div><p class="muted" id="modalHint"></p><div id="sourceItems"></div></div></div>
+<div class="modal-bg" id="projectModal"><div class="modal"><div class="head"><h2>PRODUCTION LIBRARY</h2><button id="closeProjects">CLOSE ×</button></div><div id="projectItems"></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="footer">ISHANT. — INDEPENDENT BY DESIGN.</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const PRODUCTION_KEY = "ishantProductionStudio_v1";
+const SONG_LIBRARY_KEY = "ishantSongwritingStudio_v2";
+const SONG_DRAFT_KEY = "ishantSongwritingDraft_v2";
+const LYRICS_KEY = "ishantLyrics";
+const BEAT_KEYS = ["beatmakerProjects","beatmakerProject"];
+const CHECKS = [
+ "Beat audio attached and checked","BPM / key / time signature confirmed",
+ "Song sections and transitions arranged","Lead vocal takes recorded",
+ "Doubles / harmonies / ad-libs captured","Mix reference checked",
+ "Headroom and export settings checked","Final bounce listened through"
+];
+let project = blankProject();
+let currentId = null, activeSourceType = "beat", timer = null, previewSeconds = 0, audioObjectUrl = null, audioDb = null;
+let pendingAudioId = null;
+
+function blankProject(){
+ return {id:null,title:"",genre:"Hip-Hop",bpm:100,key:"",signature:"4/4",direction:"",
+  sources:{beat:null,lyrics:null,song:null},sections:[],tracks:[],notes:{},audioId:null,audioName:"",
+  checklist:{},updated:new Date().toISOString()};
+}
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch{return fallback}}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function notify(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(notify.t);notify.t=setTimeout(()=>$("toast").style.display="none",2600)}
+function status(msg){$("status").textContent=msg}
+function saveLibrary(){
+ try{
+  const lib=safeRead(PRODUCTION_KEY,[]);
+  const i=lib.findIndex(x=>x.id===project.id);
+  project.updated=new Date().toISOString();
+  if(i>=0)lib[i]=structuredClone(project);else lib.unshift(structuredClone(project));
+  localStorage.setItem(PRODUCTION_KEY,JSON.stringify(lib));
+  localStorage.setItem(PRODUCTION_KEY+"_current",project.id);
+  status("SAVED / "+(project.title||"UNTITLED PRODUCTION"));
+  return true;
+ }catch(e){status("SAVE FAILED / BROWSER STORAGE FULL");notify("Could not save. Export a backup and check browser storage.");return false}
+}
+function loadProject(p){project=structuredClone(p);currentId=p.id;writeForm();status("OPENED / "+(p.title||"UNTITLED"));closeModal("projectModal");loadAudio()}
+function makeId(){return "p_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
+function readForm(){
+ project.title=$("projectTitle").value.trim();project.genre=$("genre").value;
+ project.bpm=Number($("bpm").value)||100;project.key=$("key").value.trim();
+ project.signature=$("signature").value;project.direction=$("direction").value;
+ ["arrangementNotes","drums","bass","melody","textures","effects","lead","doubles","adlibs","recording","eq","compression","reverb","delay","panning","masterBus","handoffBpm","handoffKey","handoffSignature","flpPath","sessionNotes"].forEach(k=>project.notes[k]=$(k)?.value||"");
+}
+function writeForm(){
+ $("projectTitle").value=project.title||"";$("genre").value=project.genre||"Hip-Hop";
+ $("bpm").value=project.bpm||100;$("key").value=project.key||"";$("signature").value=project.signature||"4/4";
+ $("direction").value=project.direction||"";
+ const defaults={handoffBpm:project.bpm||100,handoffKey:project.key||"",handoffSignature:project.signature||"4/4"};
+ Object.keys(project.notes||{}).forEach(k=>{if($(k))$(k).value=project.notes[k]});
+ Object.entries(defaults).forEach(([k,v])=>{if(!project.notes?.[k]&&$(k))$(k).value=v});
+ renderConnections();renderSections();renderTracks();renderChecklist();renderSnapshot();loadAudio();
+}
+function currentSources(type){
+ if(type==="lyrics"){
+  const arr=safeRead(LYRICS_KEY,[]);
+  return Array.isArray(arr)?arr.map(x=>({id:String(x.id??x.title),title:x.title||"Untitled lyric",subtitle:"Lyrics Lab · "+(x.content||"").trim().split(/\s+/).filter(Boolean).length+" words",data:x})):[]; 
+ }
+ if(type==="song"){
+  const arr=safeRead(SONG_LIBRARY_KEY,[]);
+  return Array.isArray(arr)?arr.map(x=>({id:String(x.id??x.title),title:x.title||"Untitled song",subtitle:"Songwriting Studio · "+(x.sections||[]).length+" sections",data:x})):[]; 
+ }
+ if(type==="beat"){
+  let all=[];
+  BEAT_KEYS.forEach(key=>{
+   const raw=safeRead(key,null);
+   if(!raw)return;
+   if(Array.isArray(raw)) all.push(...raw.map((x,i)=>({...x,_sourceKey:key,_sourceIndex:i})));
+   else if(Array.isArray(raw.projects)) all.push(...raw.projects.map((x,i)=>({...x,_sourceKey:key,_sourceIndex:i})));
+   else if(raw && typeof raw==="object") all.push({...raw,_sourceKey:key,_sourceIndex:0});
+  });
+  const seen=new Set();
+  return all.filter(x=>{const k=String(x.id??x.projectId??x.name??x._sourceIndex);if(seen.has(k))return false;seen.add(k);return true})
+   .map(x=>({id:String(x.id??x.projectId??x.name??x._sourceIndex),title:x.name||x.title||"Untitled beat",subtitle:"Beat Space · "+(x.bpm||120)+" BPM · "+(x.timeSignature||"4/4"),data:x}));
+ }
+ return [];
+}
+function sourceSnapshot(type,data){
+ if(type==="lyrics")return {id:String(data.id??data.title),title:data.title||"Untitled lyric",content:data.content||"",language:data.language||"",source:"Lyrics Lab"};
+ if(type==="song")return {id:String(data.id??data.title),title:data.title||"Untitled song",genre:data.genre||"",language:data.language||"",bpm:data.bpm||"",key:data.key||"",sections:(data.sections||[]).map(s=>({id:s.id,name:s.name||"SECTION",text:s.text||""})),hooks:data.hooks||[],adlibs:data.adlibs||[],deliveries:data.deliveries||[],notes:data.notes||"",source:"Songwriting Studio"};
+ return {id:String(data.id??data.projectId??data.name),title:data.name||data.title||"Untitled beat",bpm:data.bpm||120,timeSignature:data.timeSignature||"4/4",tracks:data.tracks||[],source:"Beat Space",raw:data};
+}
+function connectSource(type,id){
+ const item=currentSources(type).find(x=>x.id===id);
+ if(!item){notify("That saved project is no longer available.");return}
+ if (type === "beat") {
+    attachLatestBeatAudio();
+}
+ const mode=$("connectionMode").value;
+ project.sources[type]={type,id:item.id,title:item.title,mode,snapshot:sourceSnapshot(type,item.data),sourceKey:item.data._sourceKey||null,connectedAt:new Date().toISOString()};
+ if(type==="beat"){
+  project.bpm=Number(item.data.bpm)||project.bpm;
+  project.signature=item.data.timeSignature||project.signature;
+  if(item.data.name&&!project.title)project.title=item.data.name+" — Production";
+ }
+ if(type==="song"){
+  const s=project.sources.song.snapshot;
+  if(!project.title&&s.title)project.title=s.title+" — Production";
+  if(s.bpm)project.bpm=Number(s.bpm)||project.bpm;
+  if(s.key)project.key=s.key;
+ }
+ if(type==="lyrics"&&!project.title)project.title=item.title+" — Production";
+ $("projectTitle").value=project.title;$("bpm").value=project.bpm;$("signature").value=project.signature;$("key").value=project.key;
+ closeModal("sourceModal");renderConnections();renderSnapshot();saveLibrary();
+ notify(item.title+" connected.");
+}
+function refreshLinked(){
+ let refreshed=0;
+ ["beat","lyrics","song"].forEach(type=>{
+  const ref=project.sources[type];if(!ref||ref.mode!=="linked")return;
+  const item=currentSources(type).find(x=>x.id===String(ref.id));
+  if(item){ref.snapshot=sourceSnapshot(type,item.data);ref.title=item.title;refreshed++}
+ });
+ renderConnections();buildTimeline(false);saveLibrary();
+ notify(refreshed?refreshed+" live source(s) refreshed.":"No linked sources changed.");
+}
+function openSourceModal(type){
+ activeSourceType=type;
+ const labels={beat:"BEAT SPACE PROJECTS",lyrics:"LYRICS LAB DOCUMENTS",song:"SONGWRITING STUDIO PROJECTS"};
+ $("modalTitle").textContent=labels[type];
+ $("modalHint").textContent="Select a saved item to connect it to this production. Choose live link or snapshot mode in the connection settings.";
+ const items=currentSources(type);
+ $("sourceItems").innerHTML=items.length?items.map(x=>`<div class="modal-item"><div><strong>${esc(x.title)}</strong><small>${esc(x.subtitle)}</small></div><button data-pick="${esc(x.id)}">CONNECT ↗</button></div>`).join(""):'<div class="empty">No saved projects found. Save a project in the source page first, then return here. All pages must be opened from the same browser and local site origin.</div>';
+ $("sourceItems").querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>connectSource(type,b.dataset.pick)));
+ $("sourceModal").style.display="flex";
+}
+function renderConnections(){
+ const labels={beat:"BEAT SPACE",lyrics:"LYRICS LAB",song:"SONGWRITING STUDIO"};
+ ["beat","lyrics","song"].forEach(type=>{
+  const ref=project.sources[type],card=$(type==="beat"?"beatCard":type==="lyrics"?"lyricCard":"songCard");
+  card.classList.toggle("connected",!!ref);
+  $(type+"Summary").textContent=ref?ref.title+" · "+(ref.mode==="linked"?"LIVE LINK":"SNAPSHOT"):"No "+labels[type].toLowerCase()+" connected yet.";
+ });
+ const refs=Object.entries(project.sources).filter(([,v])=>v);
+ $("connectedList").innerHTML=refs.length?refs.map(([type,ref])=>`<div class="source-row"><div><strong>${labels[type]} / ${esc(ref.title)}</strong><small>${ref.mode==="linked"?"LIVE LINK":"IMPORTED SNAPSHOT"} · CONNECTED ${new Date(ref.connectedAt).toLocaleDateString()}</small></div><div class="actions"><button data-open-source="${type}">REPLACE</button><button class="danger" data-remove-source="${type}">DISCONNECT</button></div></div>`).join(""):'<div class="empty">Your connected files will appear here.</div>';
+ $("connectedList").querySelectorAll("[data-open-source]").forEach(b=>b.addEventListener("click",()=>openSourceModal(b.dataset.openSource)));
+ $("connectedList").querySelectorAll("[data-remove-source]").forEach(b=>b.addEventListener("click",()=>{delete project.sources[b.dataset.removeSource];renderConnections();buildTimeline(false);saveLibrary()}));
+ $("beatStat").textContent=project.sources.beat?"CONNECTED":"—";
+ $("lyricStat").textContent=project.sources.lyrics||project.sources.song?"CONNECTED":"—";
+ const allText=collectLyrics();$("wordStat").textContent=allText.trim()?allText.trim().split(/\s+/).length:0;
+ $("sectionStat").textContent=project.sections.length;
+}
+function collectLyrics(){
+ const song=project.sources.song?.snapshot;
+ if(song?.sections?.length)return song.sections.map(s=>"["+s.name+"]\n"+s.text).join("\n\n");
+ return project.sources.lyrics?.snapshot?.content||"";
+}
+function buildTimeline(announce=true){
+ const song=project.sources.song?.snapshot;
+ let incoming=[];
+ if(song?.sections?.length) incoming=song.sections.map((s,i)=>({id:String(s.id??i),name:s.name||"SECTION "+(i+1),text:s.text||"",start:i*30,length:30}));
+ else{
+  const raw=project.sources.lyrics?.snapshot?.content||"";
+  if(raw.trim()){
+   const chunks=raw.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
+   incoming=(chunks.length?chunks:[raw]).map((t,i)=>({id:"ly_"+i,name:["VERSE 1","HOOK","VERSE 2","BRIDGE","OUTRO"][i]||"SECTION "+(i+1),text:t,start:i*30,length:30}));
+  }
+ }
+ if(incoming.length){
+  const old=new Map(project.sections.map(s=>[String(s.id),s]));
+  project.sections=incoming.map((s,i)=>({...s,...(old.get(String(s.id))||{}),id:s.id,name:s.name,text:s.text}));
+ }
+ if(!project.sections.length)project.sections=[{id:"sec_1",name:"INTRO",text:"",start:0,length:15},{id:"sec_2",name:"VERSE 1",text:"",start:15,length:30},{id:"sec_3",name:"HOOK",text:"",start:45,length:30}];
+ renderSections();renderConnections();renderSnapshot();
+ if(announce)notify("Song timeline built from connected material.");
+}
+function renderSections(){
+ $("sectionLane").innerHTML=project.sections.map(s=>`<div class="section-block" title="${esc(s.name)}"><strong>${esc(s.name)}</strong><small>${formatTime(s.start||0)} · ${Number(s.length)||0}s</small></div>`).join("");
+ $("timingEditor").innerHTML=project.sections.map(s=>`<div class="section-editor"><div class="section-editor-head"><strong>${esc(s.name)}</strong><button class="danger" data-del-section="${esc(s.id)}">REMOVE</button></div><div class="section-editor-body"><div class="two"><div><label>SECTION NAME</label><input data-section-name="${esc(s.id)}" value="${esc(s.name)}"></div><div class="two"><div><label>START (SEC)</label><input type="number" min="0" data-section-start="${esc(s.id)}" value="${Number(s.start)||0}"></div><div><label>LENGTH (SEC)</label><input type="number" min="1" data-section-length="${esc(s.id)}" value="${Number(s.length)||30}"></div></div></div><label>LYRICS</label><textarea data-section-text="${esc(s.id)}">${esc(s.text||"")}</textarea></div></div>`).join("");
+ $("sectionStat").textContent=project.sections.length;
+ renderVocalLane();
+}
+function renderVocalLane(){
+ const count=Math.max(project.sections.length,1);
+ $("vocalLane").innerHTML=project.sections.map(s=>`<div class="section-block"><strong>VOCALS</strong><small>${esc(s.name)}</small></div>`).join("");
+}
+function formatTime(n){n=Math.max(0,Math.floor(Number(n)||0));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function activeSection(t){return project.sections.find(s=>t>=Number(s.start||0)&&t<Number(s.start||0)+Number(s.length||30))}
+function showPlayback(t){
+ $("manualTime").value=Math.floor(t);
+ const s=activeSection(t);
+ $("currentSectionLabel").textContent=s?s.name+" / "+formatTime(t):"NO ACTIVE SECTION";
+ $("liveLyrics").textContent=s?(s.text||"No lyrics assigned to this section."):"No section at this timestamp.";
+ if(s){
+  $("sectionLane").querySelectorAll(".section-block").forEach((el,i)=>el.style.borderColor=project.sections[i]===s?"#e45a5a":"#6e3838");
+ }
+}
+function stopPreview(){clearInterval(timer);timer=null;$("playBtn").textContent="PLAY PREVIEW";if($("audioPlayer").src)$("audioPlayer").pause()}
+function startPreview(){
+ if(timer){stopPreview();return}
+ previewSeconds=Number($("manualTime").value)||0;
+ if($("audioPlayer").src){$("audioPlayer").currentTime=previewSeconds;$("audioPlayer").play().catch(()=>notify("Audio could not play. Check the uploaded file."))}
+ $("playBtn").textContent="PAUSE PREVIEW";
+ timer=setInterval(()=>{
+  if($("audioPlayer").src)previewSeconds=$("audioPlayer").currentTime;
+  else previewSeconds+=0.25;
+  showPlayback(previewSeconds);
+ },250);
+}
+function renderTracks(){
+ $("trackRows").innerHTML=project.tracks.length?project.tracks.map((t,i)=>`<div class="mix-row"><div><input data-track-name="${i}" value="${esc(t.name)}" aria-label="Track name"></div><div><select data-track-type="${i}"><option ${t.type==="Instrument"?"selected":""}>Instrument</option><option ${t.type==="Drums"?"selected":""}>Drums</option><option ${t.type==="Bass"?"selected":""}>Bass</option><option ${t.type==="Vocal"?"selected":""}>Vocal</option><option ${t.type==="FX"?"selected":""}>FX</option><option ${t.type==="Atmosphere"?"selected":""}>Atmosphere</option></select></div><div class="actions"><input data-track-notes="${i}" value="${esc(t.notes||"")}" placeholder="Notes"><button class="danger" data-track-del="${i}">×</button></div></div>`).join(""):'<div class="empty">No layers planned. Add tracks for drums, bass, melody, vocals and effects.</div>';
+}
+function renderChecklist(){
+ $("checklist").innerHTML=CHECKS.map((x,i)=>`<label><input type="checkbox" data-check="${i}" ${project.checklist[i]?"checked":""}>${x}</label>`).join("");
+ $("checklist").querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{project.checklist[el.dataset.check]=el.checked;saveLibrary()}));
+}
+function renderSnapshot(){
+ const s=project.sources.song?.snapshot,l=project.sources.lyrics?.snapshot,b=project.sources.beat?.snapshot;
+ $("snapshot").innerHTML=`<b>${esc(project.title||"UNTITLED PRODUCTION")}</b><br>${esc(project.genre)} · ${esc(project.bpm)} BPM · ${esc(project.key||"KEY TBD")} · ${esc(project.signature)}<br><br><b>BEAT</b><br>${esc(b?.title||"Not connected")}<br><br><b>LYRICS</b><br>${esc(l?.title||"Not connected")}<br><br><b>SONGWRITING</b><br>${esc(s?.title||"Not connected")}<br><br><b>SECTIONS</b><br>${project.sections.length} planned · ${project.sections.map(x=>esc(x.name)).join(" → ")}`;
+}
+function openModal(id){$(id).style.display="flex"}function closeModal(id){$(id).style.display="none"}
+function renderProjectLibrary(){
+ const lib=safeRead(PRODUCTION_KEY,[]);
+ $("projectItems").innerHTML=lib.length?lib.map(p=>`<div class="modal-item"><div><strong>${esc(p.title||"UNTITLED PRODUCTION")}</strong><small>${new Date(p.updated||Date.now()).toLocaleString()} · ${p.sections?.length||0} sections</small></div><div class="actions"><button data-load="${esc(p.id)}">OPEN</button><button data-dup="${esc(p.id)}">DUPLICATE</button><button class="danger" data-delete="${esc(p.id)}">DELETE</button></div></div>`).join(""):'<div class="empty">No saved production projects yet.</div>';
+ $("projectItems").querySelectorAll("[data-load]").forEach(b=>b.addEventListener("click",()=>{const p=lib.find(x=>x.id===b.dataset.load);if(p)loadProject(p)}));
+ $("projectItems").querySelectorAll("[data-dup]").forEach(b=>b.addEventListener("click",()=>{const p=lib.find(x=>x.id===b.dataset.dup);if(p){project=structuredClone(p);project.id=makeId();project.title=(project.title||"Production")+" — COPY";currentId=project.id;saveLibrary();renderProjectLibrary();notify("Project duplicated.")}}));
+ $("projectItems").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{if(!confirm("Delete this production project?"))return;localStorage.setItem(PRODUCTION_KEY,JSON.stringify(lib.filter(x=>x.id!==b.dataset.delete)));renderProjectLibrary();notify("Production project deleted.")}));
+ openModal("projectModal");
+}
+function download(name,content,type){const blob=new Blob([content],{type:type||"text/plain"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportJSON(){readForm();download((project.title||"production").replace(/[^\w-]+/g,"_")+".json",JSON.stringify(project,null,2),"application/json");notify("Production backup exported.")}
+function handoffText(){
+ readForm();
+ return `ISHANT. — PRODUCTION HANDOFF\n${project.title||"UNTITLED"}\n\nGENRE: ${project.genre}\nBPM: ${project.bpm}\nKEY: ${project.key||"TBD"}\nTIME SIGNATURE: ${project.signature}\n\nCONNECTED SOURCES\nBeat: ${project.sources.beat?.title||"Not connected"}\nLyrics: ${project.sources.lyrics?.title||"Not connected"}\nSongwriting: ${project.sources.song?.title||"Not connected"}\n\nSONG ARRANGEMENT\n${project.sections.map(s=>`${formatTime(s.start)}–${formatTime(Number(s.start||0)+Number(s.length||0))} | ${s.name}\n${s.text||""}`).join("\n\n")}\n\nTRACK PLAN\n${project.tracks.map(t=>`${t.type}: ${t.name} — ${t.notes||""}`).join("\n")}\n\nSOUND DESIGN\nDrums: ${project.notes.drums||""}\nBass: ${project.notes.bass||""}\nMelody: ${project.notes.melody||""}\nTextures: ${project.notes.textures||""}\nEffects: ${project.notes.effects||""}\n\nVOCALS\nLead: ${project.notes.lead||""}\nDoubles / harmonies: ${project.notes.doubles||""}\nAd-libs: ${project.notes.adlibs||""}\nRecording: ${project.notes.recording||""}\n\nMIX NOTES\nEQ: ${project.notes.eq||""}\nCompression: ${project.notes.compression||""}\nReverb: ${project.notes.reverb||""}\nDelay: ${project.notes.delay||""}\nPanning: ${project.notes.panning||""}\nMaster bus: ${project.notes.masterBus||""}\n\nARRANGEMENT NOTES\n${project.notes.arrangementNotes||""}\n\nSESSION NOTES\n${project.notes.sessionNotes||""}\nFLP: ${project.notes.flpPath||""}\n\nCHECKLIST\n${CHECKS.map((x,i)=>(project.checklist[i]?"[x] ":"[ ] ")+x).join("\n")}\n\nNOTE: This is a production planning handoff. Audio editing, recording and mixing are performed in FL Studio or another DAW.`;
+}
+function renderPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+ document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+}
+function initAudioDB(){
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){resolve(null);return}
+  const req=indexedDB.open("ishantProductionAudioDB",1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("audio"))db.createObjectStore("audio")};
+  req.onsuccess=()=>{audioDb=req.result;resolve(audioDb)};
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function saveAudioFile(file){
+ if(!audioDb)await initAudioDB();
+ if(!audioDb){notify("This browser does not support local audio storage.");return}
+ const id="audio_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+ await new Promise((resolve,reject)=>{const tx=audioDb.transaction("audio","readwrite");tx.objectStore("audio").put(file,id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+ project.audioId=id;project.audioName=file.name;await loadAudio();saveLibrary();notify("Audio attached to this production.");
+}
+async function loadAudio(){
+ if(audioObjectUrl){URL.revokeObjectURL(audioObjectUrl);audioObjectUrl=null}
+ if(!project.audioId){$("audioPlayer").style.display="none";$("audioPlayer").removeAttribute("src");$("audioStatus").textContent="No audio file attached.";return}
+ if(!audioDb)await initAudioDB();
+ if(!audioDb)return;
+ const file=await new Promise((resolve,reject)=>{const tx=audioDb.transaction("audio","readonly");const req=tx.objectStore("audio").get(project.audioId);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+ if(file){audioObjectUrl=URL.createObjectURL(file);$("audioPlayer").src=audioObjectUrl;$("audioPlayer").style.display="block";$("audioStatus").textContent="ATTACHED / "+(project.audioName||file.name||"Audio file");}
+ else{$("audioStatus").textContent="Audio reference exists, but the file is missing. Upload it again."}
+}
+// ============================================
+// AUTOMATIC BEAT SPACE AUDIO IMPORT
+// ============================================
+
+async function attachLatestBeatAudio() {
+
+    const raw = localStorage.getItem("ishantBeatAudioLatest");
+
+    if (!raw) {
+        notify("No exported Beat Space audio found.");
+        return;
+    }
+
+    try {
+
+        const metadata = JSON.parse(raw);
+
+        if (!audioDb) {
+            await initAudioDB();
+        }
+
+        const blob = await new Promise((resolve, reject) => {
+
+            const tx = audioDb.transaction("audio", "readonly");
+
+            const request = tx
+                .objectStore("audio")
+                .get(metadata.id);
+
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+
+        });
+
+        if (!blob) {
+            notify("Exported beat audio could not be found.");
+            return;
+        }
+
+        const file = new File(
+            [blob],
+            metadata.name + ".webm",
+            { type: metadata.mimeType || blob.type }
+        );
+
+        await saveAudioFile(file);
+
+        $("audioStatus").textContent =
+            "BEAT SPACE AUDIO CONNECTED / " + metadata.name;
+
+        notify("Beat audio successfully attached.");
+
+    } catch (error) {
+
+        console.error("Beat audio import failed:", error);
+
+        notify("Could not attach Beat Space audio.");
+
+    }
+}
+function newProject(){
+ if(project.id&&confirm("Save the current production before starting a new one?")){readForm();saveLibrary()}
+ stopPreview();project=blankProject();project.id=makeId();currentId=project.id;writeForm();renderPage("connect");status("NEW PRODUCTION / READY");saveLibrary();
+}
+function importBackup(file){
+ const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=="object"||!data.sources||!Array.isArray(data.sections))throw new Error("Not a Production Studio backup");project={...blankProject(),...data,id:makeId()};project.title=(data.title||"Imported production")+" — IMPORT";currentId=project.id;writeForm();saveLibrary();notify("Production backup imported.")}catch(e){notify("That JSON file is not a valid Production Studio backup.")}};reader.readAsText(file);
+}
+function bindEvents(){
+ document.querySelectorAll(".side button").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.page)));
+ document.querySelectorAll("[data-connect]").forEach(b=>b.addEventListener("click",()=>openSourceModal(b.dataset.connect)));
+ ["projectTitle","genre","bpm","key","signature","direction"].forEach(k=>$(k).addEventListener("input",()=>{readForm();status("UNSAVED CHANGES")}));
+ document.querySelectorAll(".page input:not([type=file]),.page textarea,.page select").forEach(el=>el.addEventListener("input",()=>{if(el.id){readForm();status("UNSAVED CHANGES")}}));
+ $("newBtn").addEventListener("click",newProject);$("saveBtn").addEventListener("click",()=>{readForm();if(!project.id)project.id=makeId();saveLibrary();notify("Production saved.")});
+ $("projectsBtn").addEventListener("click",renderProjectLibrary);$("exportJsonBtn").addEventListener("click",exportJSON);
+ $("exportTxtBtn").addEventListener("click",()=>download((project.title||"production")+"_FL_Studio_Handoff.txt",handoffText()));
+ $("importJsonBtn").addEventListener("click",()=>$("jsonFile").click());$("jsonFile").addEventListener("change",e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=""});
+ $("buildBtn").addEventListener("click",()=>buildTimeline(true));$("refreshBtn").addEventListener("click",refreshLinked);
+ $("audioFile").addEventListener("change",e=>{if(e.target.files[0])saveAudioFile(e.target.files[0]).catch(()=>notify("Could not store this audio file."));e.target.value=""});
+ $("playBtn").addEventListener("click",startPreview);$("stopBtn").addEventListener("click",()=>{stopPreview();previewSeconds=0;showPlayback(0)});$("manualTime").addEventListener("change",()=>{previewSeconds=Number($("manualTime").value)||0;if($("audioPlayer").src)$("audioPlayer").currentTime=previewSeconds;showPlayback(previewSeconds)});
+ $("audioPlayer").addEventListener("timeupdate",()=>{if(timer){previewSeconds=$("audioPlayer").currentTime;showPlayback(previewSeconds)}});
+ $("audioPlayer").addEventListener("ended",stopPreview);
+ $("jumpBtn").addEventListener("click",()=>{const s=activeSection(previewSeconds);if(s){$("timingEditor").querySelector(`[data-section-start="${CSS.escape(String(s.id))}"]`)?.scrollIntoView({behavior:"smooth",block:"center"})}});
+ $("timingEditor").addEventListener("input",e=>{
+  const id=e.target.dataset.sectionName||e.target.dataset.sectionStart||e.target.dataset.sectionLength||e.target.dataset.sectionText;if(id===undefined)return;
+  const s=project.sections.find(x=>String(x.id)===String(id));if(!s)return;
+  if(e.target.dataset.sectionName!==undefined)s.name=e.target.value;
+  if(e.target.dataset.sectionStart!==undefined)s.start=Math.max(0,Number(e.target.value)||0);
+  if(e.target.dataset.sectionLength!==undefined)s.length=Math.max(1,Number(e.target.value)||1);
+  if(e.target.dataset.sectionText!==undefined)s.text=e.target.value;
+  renderConnections();renderSnapshot();renderSections();
+  // Keep the editor stable after text edits; redraw timing controls only when values other than lyric text change.
+  if(e.target.dataset.sectionText!==undefined){const live=$("timingEditor").querySelector(`[data-section-text="${CSS.escape(String(id))}"]`);if(live){live.value=s.text;live.focus();live.setSelectionRange(s.text.length,s.text.length)}}
+  status("TIMELINE UPDATED");
+ });
+ $("timingEditor").addEventListener("click",e=>{const id=e.target.dataset.delSection;if(id){project.sections=project.sections.filter(s=>String(s.id)!==String(id));renderSections();saveLibrary()}});
+ $("addTimelineSection").addEventListener("click",()=>{project.sections.push({id:makeId(),name:"NEW SECTION",text:"",start:project.sections.length*30,length:30});renderSections();saveLibrary()});
+ $("addTrack").addEventListener("click",()=>{project.tracks.push({name:"New layer",type:"Instrument",notes:""});renderTracks();saveLibrary()});
+ $("defaultTracks").addEventListener("click",()=>{project.tracks=[{name:"Drums",type:"Drums",notes:"Kick / snare / hats"},{name:"808 / Bass",type:"Bass",notes:"Low-end movement"},{name:"Main melody",type:"Instrument",notes:"Lead motif"},{name:"Lead vocal",type:"Vocal",notes:"Main performance"},{name:"Doubles & harmonies",type:"Vocal",notes:"Selected lines"},{name:"Ad-libs",type:"Vocal",notes:"Responses / accents"},{name:"FX & transitions",type:"FX",notes:"Risers / impacts"}];renderTracks();saveLibrary()});
+ $("trackRows").addEventListener("input",e=>{const i=Number(e.target.dataset.trackName??e.target.dataset.trackType??e.target.dataset.trackNotes);if(!Number.isInteger(i)||!project.tracks[i])return;if(e.target.dataset.trackName!==undefined)project.tracks[i].name=e.target.value;if(e.target.dataset.trackType!==undefined)project.tracks[i].type=e.target.value;if(e.target.dataset.trackNotes!==undefined)project.tracks[i].notes=e.target.value;});
+ $("trackRows").addEventListener("click",e=>{if(e.target.dataset.trackDel!==undefined){project.tracks.splice(Number(e.target.dataset.trackDel),1);renderTracks();saveLibrary()}});
+ $("closeSource").addEventListener("click",()=>closeModal("sourceModal"));$("closeProjects").addEventListener("click",()=>closeModal("projectModal"));
+ ["sourceModal","projectModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id)}));
+ $("downloadHandoff").addEventListener("click",()=>download((project.title||"production")+"_handoff.txt",handoffText()));
+ $("copyHandoff").addEventListener("click",()=>navigator.clipboard?.writeText(handoffText()).then(()=>notify("Handoff copied.")).catch(()=>notify("Clipboard unavailable.")));
+}
+function start(){
+ bindEvents();initAudioDB().catch(()=>{});
+ const lib=safeRead(PRODUCTION_KEY,[]),savedId=localStorage.getItem(PRODUCTION_KEY+"_current");
+ const found=lib.find(x=>x.id===savedId);
+ if(found)project=structuredClone(found);else{project=blankProject();project.id=makeId()}
+ currentId=project.id;writeForm();renderPage("connect");status("READY / "+(project.title||"NEW PRODUCTION"));
+}
+start();
+})();
+</script>
+</body>
+</html>

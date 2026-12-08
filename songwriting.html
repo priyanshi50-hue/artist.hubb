@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONGWRITING STUDIO | ISHANT.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--red:#c83b3b;--red2:#e45a5a;--text:#eee;--muted:#858585;--gold:#d8b36c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.navbar{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);z-index:20}.logo{font:13px "DM Mono",monospace;letter-spacing:4px;color:#fff;text-decoration:none}.logo span,.red{color:var(--red2)}.nav-label,.back{font:10px "DM Mono",monospace;letter-spacing:2px;color:var(--muted);text-decoration:none}.back:hover{color:#fff}.hero{padding:58px 7% 45px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 84% 20%,rgba(160,30,40,.17),transparent 42%),linear-gradient(120deg,#100d0d,#090909)}.eyebrow{font:10px "DM Mono",monospace;letter-spacing:4px;color:var(--red2)}h1{font:clamp(42px,7vw,76px)/.98 "Oswald",sans-serif;text-transform:uppercase;margin:17px 0}h1 span{color:var(--red)}.hero p{font-size:13px;line-height:1.8;color:var(--muted);max-width:600px}.shell{max-width:1500px;margin:auto;padding:24px 5% 60px}.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}.group{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid #353535;background:#191919;color:#ddd;padding:10px 13px;font-size:9px;letter-spacing:1.3px;transition:.18s}button:hover{border-color:var(--red);color:var(--red2)}button.primary{background:var(--red);border-color:var(--red);color:white}button.primary:hover{background:#a92c2c;color:#fff}.status{font:10px "DM Mono",monospace;color:#9ac59d;margin:8px 0 18px}.tabs{display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:0}.tab{white-space:nowrap;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:13px 15px}.tab.active{color:#fff;border-bottom-color:var(--red)}.workspace{display:none}.workspace.active{display:block}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin-bottom:16px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font:16px "Oswald",sans-serif;letter-spacing:2px;margin:0}.panel-head small{font:9px "DM Mono",monospace;color:var(--red2);letter-spacing:1px}.muted{color:var(--muted);font-size:11px;line-height:1.7}label{display:block;font:9px "DM Mono",monospace;letter-spacing:1.8px;color:var(--muted);margin:12px 0 7px}input,textarea,select{width:100%;background:#090909;color:#eee;border:1px solid #303030;padding:11px;outline:none;border-radius:0}input:focus,textarea:focus,select:focus{border-color:var(--red)}input::placeholder,textarea::placeholder{color:#555}textarea{resize:vertical;line-height:1.8}.title-input{font:24px "Oswald",sans-serif;letter-spacing:1px}.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.section-card{background:#141414;border:1px solid #303030;margin:12px 0}.section-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid #303030}.section-name{font:13px "Oswald",sans-serif;letter-spacing:1.5px;color:var(--red2)}.section-actions{display:flex;gap:4px;flex-wrap:wrap}.section-actions button{padding:6px 8px;font-size:8px}.section-card textarea{border:0;background:#101010;margin:0;min-height:125px;padding:14px}.section-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;color:var(--muted);font:9px "DM Mono",monospace}.section-foot button{padding:6px 8px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.stat{background:#171717;border:1px solid #303030;padding:11px 14px;min-width:90px;flex:1}.stat strong{font:20px "DM Mono",monospace}.stat span{display:block;font:8px "DM Mono",monospace;letter-spacing:1.5px;color:var(--muted);margin-top:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:#171717;border:1px solid #303030;padding:12px;margin-top:9px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{padding:7px 9px;border:1px solid #373737;background:#151515;color:#ccc;font:10px "DM Mono",monospace;cursor:pointer}.chip:hover{border-color:var(--red);color:#fff}.list-item{padding:11px 0;border-bottom:1px solid #2b2b2b;font-size:12px;line-height:1.6}.list-item:last-child{border-bottom:0}.list-item small{display:block;color:var(--muted);font:9px "DM Mono",monospace;margin-top:4px}.list-item button{padding:6px 8px;margin:6px 4px 0 0}.archive-card{border:1px solid #303030;background:#151515;padding:12px;margin:8px 0}.archive-card strong{font:14px "Oswald",sans-serif;letter-spacing:1px}.archive-card small{display:block;color:var(--muted);font-size:9px;margin:5px 0 9px}.empty{color:var(--muted);font-size:11px;line-height:1.7}.meter{height:5px;background:#292929;margin-top:9px}.meter span{display:block;height:100%;background:var(--red);width:0}.pill{display:inline-block;border:1px solid #3a3a3a;color:var(--muted);padding:4px 7px;font:8px "DM Mono",monospace;letter-spacing:1px}.section-anchor{scroll-margin-top:90px}.footer{padding:30px;text-align:center;color:#555;font:9px "DM Mono",monospace;letter-spacing:3px}.toast{position:fixed;bottom:20px;right:20px;background:#181818;border:1px solid #444;padding:12px 16px;font:10px "DM Mono",monospace;z-index:40;display:none;max-width:90vw}.inline-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.danger{color:#d77;border-color:#633}.mono{font-family:"DM Mono",monospace}.modal-bg{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:20px}.modal{width:min(460px,100%);max-height:80vh;overflow:auto;background:#141414;border:1px solid #444;padding:22px}.modal h2{font:20px "Oswald",sans-serif;letter-spacing:2px}.modal-row{padding:10px 0;border-bottom:1px solid #303030}.modal-row button{margin:5px 5px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.meta{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.navbar{padding:0 4%}.nav-label{display:none}.shell{padding:18px 4%}.panel{padding:14px}.meta,.two{grid-template-columns:1fr 1fr}.hero{padding:40px 6%}.section-top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="workspace.html">ISHANT<span>.</span></a>
+  <span class="nav-label">CREATIVE STUDIO / 02</span>
+  <a class="back" href="workspace.html">← BACK TO STUDIO</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">02 / THE COMPOSITION ROOM</div>
+  <h1>SONGWRITING<br><span>STUDIO.</span></h1>
+  <p>From the first line to the final take. Shape lyrics, test your flow, build hooks and prepare every song for production.</p>
+</section>
+
+<main class="shell">
+  <div class="toolbar">
+    <div class="group">
+      <button class="primary" id="newSongBtn">+ NEW SONG</button>
+      <button id="saveSongBtn">SAVE SONG ↗</button>
+      <button id="exportBtn">EXPORT SONG ↓</button>
+    </div>
+    <div class="group">
+      <button id="archiveBtn">SONG ARCHIVE</button>
+      <button id="versionBtn">SAVE VERSION</button>
+    </div>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite">READY / LOCAL AUTOSAVE ENABLED</div>
+
+  <nav class="tabs" aria-label="Songwriting workspaces">
+    <button class="tab active" data-tab="editor">01 / SONG EDITOR</button>
+    <button class="tab" data-tab="intelligence">02 / LYRIC INTELLIGENCE</button>
+    <button class="tab" data-tab="hooks">03 / HOOK LAB</button>
+    <button class="tab" data-tab="flow">04 / FLOW & DELIVERY</button>
+    <button class="tab" data-tab="inspiration">05 / INSPIRATION</button>
+    <button class="tab" data-tab="production">06 / PRODUCTION</button>
+  </nav>
+
+  <!-- 01 SONG EDITOR -->
+  <section class="workspace active" id="editor">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>SONG IDENTITY</h2><small>01 / DEFINE</small></div>
+          <input id="songTitle" class="title-input" maxlength="100" placeholder="UNTITLED COMPOSITION">
+          <div class="meta">
+            <div><label>GENRE</label><select id="genre"><option>Hip-Hop</option><option>Rap</option><option>Trap</option><option>R&B</option><option>Pop</option><option>Alternative</option><option>Indie</option><option>Lo-fi</option><option>Other</option></select></div>
+            <div><label>LANGUAGE</label><select id="language"><option>Hindi</option><option>Hinglish</option><option>English</option><option>Urdu</option><option>Spanish</option><option>French</option><option>Mixed</option></select></div>
+            <div><label>BPM</label><input id="bpm" type="number" min="40" max="240" value="100"></div>
+            <div><label>KEY</label><select id="key"><option>Not decided</option><option>C Major</option><option>A Minor</option><option>D Minor</option><option>G Major</option><option>E Minor</option><option>F Major</option><option>B Minor</option><option>C Minor</option><option>D Major</option></select></div>
+          </div>
+          <label>CORE CONCEPT</label><textarea id="concept" rows="3" placeholder="What is this song really about?"></textarea>
+          <label>MOOD</label><select id="mood"><option>Dark / Atmospheric</option><option>Confident</option><option>Introspective</option><option>Nostalgic</option><option>Melancholic</option><option>Energetic</option><option>Dreamy</option><option>Aggressive</option><option>Hopeful</option></select>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>LYRIC ARRANGEMENT</h2><small id="sectionCount">0 SECTIONS</small></div>
+          <div class="stats"><div class="stat"><strong id="wordCount">0</strong><span>WORDS</span></div><div class="stat"><strong id="lineCount">0</strong><span>LINES</span></div><div class="stat"><strong id="charCount">0</strong><span>CHARACTERS</span></div></div>
+          <div id="sections"></div>
+          <div class="inline-actions"><button class="primary" id="addSectionBtn">+ ADD SECTION</button><button id="standardBtn">INSERT STANDARD STRUCTURE</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>SONG NOTES</h2><small>PRIVATE WORKING NOTES</small></div>
+          <textarea id="songNotes" rows="5" placeholder="References, story details, unfinished thoughts..."></textarea>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>SONG ARCHIVE</h2><small id="archiveCount">0 SAVED</small></div>
+          <input id="archiveSearch" placeholder="SEARCH YOUR SONGS...">
+          <div id="archiveList"><p class="empty">Saved compositions will appear here.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>VERSION HISTORY</h2><small>REVISION CONTROL</small></div>
+          <button id="saveVersionBtn">SAVE CURRENT VERSION</button>
+          <div id="versionsList"><p class="empty">Save a version before making major changes.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>QUICK STRUCTURE</h2><small>REFERENCE</small></div>
+          <p class="muted">INTRO → VERSE 1 → PRE-CHORUS → HOOK → VERSE 2 → BRIDGE → FINAL HOOK → OUTRO</p>
+          <p class="muted">Structure is a tool, not a rule. Change it to serve the song.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 LYRIC INTELLIGENCE -->
+  <section class="workspace" id="intelligence">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>WORD EXPLORER</h2><small>MEANING / ALTERNATIVES</small></div>
+          <p class="muted">Explore curated Hindi, Urdu, English, French and Spanish vocabulary. Select a word to copy it into your writing.</p>
+          <div class="two"><div><label>WORD</label><input id="wordInput" placeholder="e.g. तन्हाई / longing / alma"></div><div><label>LANGUAGE</label><select id="wordLang"><option value="all">Auto / All</option><option>Hindi</option><option>Urdu</option><option>English</option><option>French</option><option>Spanish</option></select></div></div>
+          <button class="primary" id="exploreWordBtn">EXPLORE WORD ↗</button>
+          <div id="wordResult" class="result muted">Definitions, transliteration and poetic associations appear here.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>RHYME ARCHITECT</h2><small>ENGLISH RHYME LOOKUP</small></div>
+          <label>END WORD</label><input id="rhymeInput" placeholder="e.g. fire, night, alone">
+          <div class="two"><div><label>RHYME TYPE</label><select id="rhymeType"><option value="rel_rhy">Perfect rhyme</option><option value="rel_nry">Near rhyme</option><option value="rel_syn">Synonyms / related</option></select></div><div><label>RESULT LIMIT</label><select id="rhymeLimit"><option>12</option><option>20</option><option>30</option></select></div></div>
+          <button class="primary" id="rhymeBtn">FIND RHYMES</button>
+          <div id="rhymeResult" class="result muted">English rhyme suggestions use the Datamuse public API when online.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>LINE BREAKDOWN</h2><small>CRAFT CHECK</small></div>
+          <label>PASTE OR SELECT A LINE</label><textarea id="analysisLine" rows="3" placeholder="Paste a line to inspect its craft..."></textarea>
+          <div class="inline-actions"><button class="primary" id="analyseLineBtn">ANALYSE LINE</button><button id="useSelectedBtn">USE SELECTED LYRIC LINE</button></div>
+          <div id="lineResult" class="result muted">Checks syllable estimate, word count, repeated words and possible craft improvements. It is a heuristic, not an AI judgement.</div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>HINDI & URDU VAULT</h2><small>WORD BANK</small></div>
+          <div id="vocabCategories" class="chips"></div>
+          <div id="vocabResults" class="result"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>MULTILINGUAL VAULT</h2><small>LANGUAGE NOTES</small></div>
+          <div class="chips" id="languageChips"><button class="chip" data-vocab="English">EN</button><button class="chip" data-vocab="French">FR</button><button class="chip" data-vocab="Spanish">ES</button><button class="chip" data-vocab="Hindi">HI</button><button class="chip" data-vocab="Urdu">UR</button></div>
+          <div id="multiVocab" class="result muted">Choose a language to explore poetic vocabulary.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>TRANSLATION DESK</h2><small>CONTEXT CHECK</small></div>
+          <textarea id="translateInput" rows="3" placeholder="Enter a word or short phrase..."></textarea>
+          <div class="two"><div><label>FROM</label><select id="fromLang"><option value="hi">Hindi</option><option value="en">English</option><option value="ur">Urdu</option><option value="fr">French</option><option value="es">Spanish</option></select></div><div><label>TO</label><select id="toLang"><option value="en">English</option><option value="hi">Hindi</option><option value="fr">French</option><option value="es">Spanish</option></select></div></div>
+          <button id="translateBtn" class="primary">TRANSLATE ↗</button>
+          <div id="translateResult" class="result muted">Translation uses a public service and may be unavailable or imperfect. Verify poetic nuance.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 HOOK LAB -->
+  <section class="workspace" id="hooks">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>HOOK WORKBENCH</h2><small>CHORUS DEVELOPMENT</small></div>
+          <label>HOOK NAME</label><input id="hookName" placeholder="Main hook / alternate chorus">
+          <label>HOOK DRAFT</label><textarea id="hookText" rows="7" placeholder="Write the chorus here. Try to give it one memorable central idea..."></textarea>
+          <div class="inline-actions"><button class="primary" id="saveHookBtn">SAVE HOOK VERSION</button><button id="clearHookBtn">CLEAR DRAFT</button></div>
+          <p class="muted">Saved hooks stay attached to this song. Compare versions instead of overwriting a line you may want later.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>HOOK VARIATIONS</h2><small>COMPARE / SELECT</small></div>
+          <div id="hookList"><p class="empty">No hook versions saved yet.</p></div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>HOOK CHECKLIST</h2><small>EDITORIAL PROMPTS</small></div>
+          <ul class="muted" style="padding-left:17px;line-height:2.1">
+            <li>Can the central phrase be remembered?</li>
+            <li>Does the hook express the song's main idea?</li>
+            <li>Can it be delivered naturally?</li>
+            <li>Does repetition add impact rather than filler?</li>
+            <li>Does the melody have room to breathe?</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>PINNED LINES</h2><small>FROM SONG EDITOR</small></div>
+          <div id="hookPins"><p class="empty">Pin strong lines from your verses in the editor.</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 04 FLOW & DELIVERY -->
+  <section class="workspace" id="flow">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>FLOW MAP</h2><small>BAR / SYLLABLE ESTIMATES</small></div>
+          <p class="muted">Paste bars one per line. English syllable counts are approximate; Hindi and multilingual pronunciation can vary, so treat the counts as prompts for listening, not absolute rules.</p>
+          <textarea id="flowText" rows="9" placeholder="One bar per line..."></textarea>
+          <div class="inline-actions"><button class="primary" id="mapFlowBtn">MAP MY FLOW</button><button id="loadVerseBtn">LOAD A VERSE</button></div>
+          <div id="flowResult"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>DELIVERY & BREATH MARKERS</h2><small>PERFORMANCE NOTES</small></div>
+          <label>SELECT BAR / LINE</label><input id="deliveryLine" placeholder="e.g. Verse 1 — line 04">
+          <div class="two"><div><label>DELIVERY</label><select id="deliveryStyle"><option>Conversational</option><option>Melodic</option><option>Aggressive</option><option>Whispered</option><option>Laid-back</option><option>Double-time</option><option>Half-time</option><option>Emotional</option></select></div><div><label>EMPHASIS</label><select id="emphasis"><option>Natural</option><option>First word</option><option>Last word</option><option>Key phrase</option><option>Build to final word</option></select></div></div>
+          <label>BREATH / PAUSE / AD-LIB NOTE</label><textarea id="deliveryNote" rows="3" placeholder="Mark pauses with /, emphasis with CAPS, ad-libs in (parentheses)..."></textarea>
+          <button class="primary" id="saveDeliveryBtn">SAVE PERFORMANCE NOTE</button>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>PERFORMANCE NOTES</h2><small>TAKE PLANNING</small></div>
+          <div id="deliveryList"><p class="empty">No delivery notes yet.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>AD-LIB PLANNER</h2><small>BACKGROUND VOCALS</small></div>
+          <label>AD-LIB / RESPONSE</label><input id="adlibText" placeholder="e.g. (yeah), (wait), (oh)">
+          <label>PLACEMENT</label><input id="adlibPlace" placeholder="After verse 1, bar 4">
+          <button id="addAdlibBtn">ADD AD-LIB</button>
+          <div id="adlibList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 05 INSPIRATION -->
+  <section class="workspace" id="inspiration">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>IDEA GENERATOR</h2><small>STARTING POINTS</small></div>
+          <div class="two"><div><label>MOOD</label><select id="promptMood"><option>Dark</option><option>Nostalgic</option><option>Hopeful</option><option>Confident</option><option>Romantic</option><option>Restless</option><option>Reflective</option></select></div><div><label>STYLE</label><select id="promptStyle"><option>Storytelling rap</option><option>Melodic hook</option><option>Freestyle</option><option>Poetic verse</option><option>Concept song</option></select></div></div>
+          <button class="primary" id="generatePromptBtn">GENERATE A SPARK ↗</button>
+          <div id="promptResult" class="result muted">A writing prompt will appear here. Use it as a starting point, not a finished lyric.</div>
+          <div class="inline-actions"><button id="usePromptBtn">ADD TO SONG CONCEPT</button><button id="savePromptBtn">SAVE TO IDEA VAULT</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>IMAGE & METAPHOR DECK</h2><small>DETAIL / CONTRAST</small></div>
+          <button class="primary" id="generateImageBtn">DRAW THREE IMAGES</button>
+          <div id="imageResult" class="result muted">Generate unexpected sensory images and contrasts to spark a line.</div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>IDEA VAULT</h2><small>SAVED SPARKS</small></div>
+          <div id="ideaList"><p class="empty">Save prompts here to revisit later.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>WRITER'S RESET</h2><small>WHEN STUCK</small></div>
+          <p class="muted">Try one constraint:</p>
+          <div id="constraintText" class="result">Write a verse without using the word “I”.</div>
+          <button id="newConstraintBtn">ANOTHER CONSTRAINT</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 06 PRODUCTION -->
+  <section class="workspace" id="production">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>PRODUCTION HANDOFF</h2><small>FL STUDIO PREP</small></div>
+          <p class="muted">Keep the musical and recording decisions attached to the song. This is a handoff sheet, not a direct FL Studio integration.</p>
+          <label>BEAT / INSTRUMENTAL REFERENCE</label><input id="beatRef" placeholder="Beat name, file name or reference link">
+          <div class="two"><div><label>PRODUCER / SOURCE</label><input id="producer" placeholder="Name / self-produced"></div><div><label>TIME SIGNATURE</label><select id="timeSignature"><option>4/4</option><option>3/4</option><option>6/8</option><option>Other</option></select></div></div>
+          <label>ARRANGEMENT NOTES</label><textarea id="arrangementNotes" rows="4" placeholder="Where drums enter, where the beat drops, transitions, instrumental breaks..."></textarea>
+          <label>VOCAL LAYERS</label><textarea id="vocalLayers" rows="4" placeholder="Lead, doubles, harmonies, ad-libs, panning ideas..."></textarea>
+          <label>RECORDING / MIX NOTES</label><textarea id="recordNotes" rows="4" placeholder="Mic distance, delivery reminders, takes to redo, mix references..."></textarea>
+          <button class="primary" id="saveProductionBtn">SAVE PRODUCTION NOTES</button>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <div class="panel-head"><h2>RECORDING CHECKLIST</h2><small>SESSION READY</small></div>
+          <div id="checklist"></div>
+          <p class="muted">Checklist state is saved with this song.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>SESSION SNAPSHOT</h2><small>QUICK REFERENCE</small></div>
+          <div id="snapshot" class="muted">Set a title, BPM and key in Song Editor.</div>
+          <button id="exportHandoffBtn" style="margin-top:12px">EXPORT HANDOFF .TXT</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="footer">ISHANT. — INDEPENDENT BY DESIGN.</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-bg" id="archiveModal"><div class="modal"><div class="panel-head"><h2>SONG ARCHIVE</h2><button id="closeArchiveBtn">CLOSE ×</button></div><div id="modalArchive"></div></div></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE="ishantSongwritingStudio_v2";
+const DRAFT="ishantSongwritingDraft_v2";
+let library=read(STORE,[]);
+let song=blankSong();
+let selectedLine="";
+let selectedTextArea=null;
+let autosaveTimer=null;
+let currentPrompt="";
+let lastFlow=[];
+const standard=["INTRO","VERSE 1","PRE-CHORUS","CHORUS / HOOK","VERSE 2","BRIDGE","FINAL CHORUS","OUTRO"];
+const vocab={
+ Hindi:[
+  ["भावनाएँ","एहसास","ehsaas","feeling; sensation"],["भावनाएँ","तन्हाई","tanhaai","solitude; being alone"],["भावनाएँ","सुकून","sukoon","peace; calm"],["भावनाएँ","आरज़ू","aarzoo","deep desire; longing"],["भावनाएँ","उम्मीद","ummeed","hope"],["भावनाएँ","धड़कन","dhadkan","heartbeat"],["भावनाएँ","ख़ामोशी","khamoshi","silence"],["यादें","याद","yaad","memory; remembrance"],["यादें","इंतज़ार","intezaar","waiting; anticipation"],["यादें","फ़ासला","faasla","distance; separation"],["यादें","मुलाक़ात","mulaqaat","meeting"],["रात","चाँदनी","chaandni","moonlight"],["रात","सहर","sahar","dawn"],["रात","शाम","shaam","evening"],["प्रकृति","बारिश","baarish","rain"],["प्रकृति","ख़ुशबू","khushboo","fragrance"],["प्रकृति","समंदर","samandar","ocean"],["प्रकृति","लहर","lehar","wave"],["प्रेम","मोहब्बत","mohabbat","love"],["प्रेम","वफ़ा","wafa","loyalty; faithfulness"],["विरह","हिज्र","hijr","separation from a beloved"],["मिलन","वस्ल","vasl","union; meeting"],["दर्शन","फ़ना","fanaa","passing away; dissolution"],["दर्शन","तसव्वुर","tasavvur","imagination; conception"]
+ ],
+ Urdu:[
+  ["भावनाएँ","क़रार","qaraar","tranquillity; rest"],["भावनाएँ","बेचैनी","bechaini","restlessness"],["भावनाएँ","जज़्बात","jazbaat","emotions"],["यादें","रुसवाई","ruswaai","disgrace; public shame"],["यादें","तस्लीम","tasleem","acceptance"],["प्रेम","इश्क़","ishq","intense love"],["प्रेम","नज़ाकत","nazaakat","delicacy; grace"],["रात","शब","shab","night"],["दर्शन","तक़दीर","taqdeer","fate"]
+ ],
+ English:[
+  ["Emotion","yearning","—","a deep, persistent longing"],["Emotion","solace","—","comfort in a difficult moment"],["Emotion","restless","—","unable to settle or find peace"],["Night","afterglow","—","light or feeling remaining after an event"],["Night","dusk","—","the dim light after sunset"],["Nature","ember","—","a small glowing piece of coal"],["Nature","hollow","—","empty inside; lacking substance"],["Memory","reverie","—","a state of pleasant, absorbed thought"],["Memory","remnant","—","a small remaining part"],["Emotion","resilience","—","the ability to recover or adapt"]
+ ],
+ French:[
+  ["Poetic","âme","ahm","soul"],["Poetic","lumière","loo-mee-air","light"],["Poetic","éternité","ay-ter-nee-tay","eternity"],["Poetic","silence","see-lahns","silence"],["Poetic","rêve","rev","dream"],["Poetic","souvenir","soo-vuh-neer","memory"],["Poetic","espoir","es-pwar","hope"]
+ ],
+ Spanish:[
+  ["Poetic","alma","ahl-mah","soul"],["Poetic","esperanza","es-peh-ran-sah","hope"],["Poetic","recuerdo","reh-kwehr-doh","memory; remembrance"],["Poetic","destino","des-tee-noh","destiny"],["Poetic","silencio","see-len-see-oh","silence"],["Poetic","sueño","sweh-nyoh","dream"],["Poetic","luz","loos","light"]
+ ]
+};
+const categories=["भावनाएँ","यादें","रात","प्रकृति","प्रेम","विरह","मिलन","दर्शन"];
+const prompts=[
+ ["Dark","Storytelling rap","Tell the story of a person who keeps returning to a place that no longer exists."],
+ ["Nostalgic","Poetic verse","Write about an ordinary object that carries the weight of an entire year."],
+ ["Hopeful","Concept song","A city is asleep, but one person is quietly rebuilding their future."],
+ ["Confident","Freestyle","Describe ambition without using the words success, money or fame."],
+ ["Reflective","Storytelling rap","Write a conversation between your present self and the person you were five years ago."],
+ ["Restless","Concept song","A night drive becomes a metaphor for avoiding one difficult truth."],
+ ["Romantic","Melodic hook","Describe affection through weather, light and small everyday details."],
+ ["Dark","Poetic verse","Turn an unanswered question into the recurring image of the song."],
+ ["Hopeful","Melodic hook","Write a chorus about beginning again without using the word 'new'."]
+];
+const images=["a streetlight flickering over an empty road","rain collecting in the fold of a handwritten letter","a train window reflecting a tired face","an unopened door at the end of a familiar hallway","a match glowing against a black sky","dust floating through a narrow beam of morning light","a radio playing in a room nobody enters","footprints disappearing beneath fresh rain","a clock that sounds louder after midnight","a paper boat drifting beneath a bridge"];
+const contrasts=["a loud room and a silent mind","a crowded city and one empty seat","a bright sign above a dark doorway","a perfect photograph with a missing person","a fast train carrying a slow memory","a locked window facing an open sky"];
+const constraints=["Write eight bars without using the word “I”.","Describe a feeling without naming the emotion.","Use one image from nature in every two lines.","Write a verse as if it were a voice note never sent.","Make the final word of every second line connect.","Tell a story using only objects and places.","Write a hook with no more than six words per line.","Start with the ending, then explain how it happened."];
+
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(library));localStorage.setItem(DRAFT,JSON.stringify(song));return true}catch(e){notify("Could not save: browser storage may be full.");return false}}
+function id(){return "s_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
+function blankSong(){return {id:null,title:"",genre:"Hip-Hop",language:"Hindi",bpm:100,key:"Not decided",concept:"",mood:"Dark / Atmospheric",notes:"",sections:standard.map((name,i)=>({id:i+1,name,text:""})),pins:[],hooks:[],deliveries:[],adlibs:[],ideas:[],production:{beatRef:"",producer:"",timeSignature:"4/4",arrangementNotes:"",vocalLayers:"",recordNotes:"",checks:{}},versions:[],updated:new Date().toISOString()}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function notify(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(notify.t);notify.t=setTimeout(()=>el.style.display="none",2400)}
+function status(msg){$("status").textContent=msg}
+function activateTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".workspace").forEach(s=>s.classList.toggle("active",s.id===name));if(name==="hooks")renderHooks();if(name==="production")renderProduction()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
+function bind(id,fn){$(id).addEventListener("click",fn)}
+function readForm(){song.title=$("songTitle").value;song.genre=$("genre").value;song.language=$("language").value;song.bpm=$("bpm").value;song.key=$("key").value;song.concept=$("concept").value;song.mood=$("mood").value;song.notes=$("songNotes").value;song.updated=new Date().toISOString();return song}
+function writeForm(){ $("songTitle").value=song.title||"";$("genre").value=song.genre||"Hip-Hop";$("language").value=song.language||"Hindi";$("bpm").value=song.bpm||100;$("key").value=song.key||"Not decided";$("concept").value=song.concept||"";$("mood").value=song.mood||"Dark / Atmospheric";$("songNotes").value=song.notes||"";renderSections();renderPins();renderVersions();renderHooks();renderFlowNotes();renderIdeas();renderProduction();renderArchive();updateStats()}
+function changed(){readForm();status("UNSAVED CHANGES");clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>{persist();status("DRAFT AUTOSAVED");},500)}
+["songTitle","genre","language","bpm","key","concept","mood","songNotes"].forEach(k=>$(k).addEventListener("input",changed));
+function saveSong(){readForm();if(!song.title.trim()&&!song.sections.some(s=>s.text.trim())){notify("Add a title or write lyrics first.");return}if(!song.id)song.id=id();song.updated=new Date().toISOString();const i=library.findIndex(x=>x.id===song.id);if(i>=0)library[i]=structuredClone(song);else library.unshift(structuredClone(song));if(persist()){status("SAVED / "+(song.title||"UNTITLED"));renderArchive();notify("Song saved.");}}
+function newSong(){if(!confirm("Start a new song? Your current draft will be autosaved."))return;readForm();persist();song=blankSong();writeForm();activateTab("editor");status("NEW SONG / READY");}
+function loadSong(sid){const found=library.find(x=>x.id===sid);if(!found)return;song=structuredClone(found);writeForm();activateTab("editor");status("OPENED / "+(song.title||"UNTITLED"));$("archiveModal").style.display="none"}
+function deleteSong(sid){if(!confirm("Delete this saved song permanently?"))return;library=library.filter(x=>x.id!==sid);if(song.id===sid){song=blankSong();writeForm()}persist();renderArchive();renderModalArchive();notify("Song deleted.");}
+function renderArchive(){const q=($("archiveSearch").value||"").toLowerCase();const list=library.filter(s=>(s.title||"Untitled").toLowerCase().includes(q));$("archiveCount").textContent=library.length+" SAVED";$("archiveList").innerHTML=list.length?list.slice(0,8).map(s=>`<div class="archive-card"><strong>${esc(s.title||"UNTITLED")}</strong><small>${esc(s.genre)} · ${esc(s.language)} · ${new Date(s.updated).toLocaleDateString()}</small><button data-open="${esc(s.id)}">OPEN</button> <button class="danger" data-delete="${esc(s.id)}">DELETE</button></div>`).join(""):'<p class="empty">No matching saved songs.</p>'}
+$("archiveSearch").addEventListener("input",renderArchive);
+function renderModalArchive(){$("modalArchive").innerHTML=library.length?library.map(s=>`<div class="modal-row"><b>${esc(s.title||"UNTITLED")}</b><div class="muted">${esc(s.genre)} · ${esc(s.language)} · ${new Date(s.updated).toLocaleString()}</div><button data-open="${esc(s.id)}">OPEN</button><button class="danger" data-delete="${esc(s.id)}">DELETE</button></div>`).join(""):'<p class="empty">No saved songs yet.</p>'}
+function openArchive(){renderModalArchive();$("archiveModal").style.display="flex"}function closeArchive(){$("archiveModal").style.display="none"}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");const d=e.target.closest("[data-delete]");if(o)loadSong(o.dataset.open);if(d)deleteSong(d.dataset.delete)});
+bind("archiveBtn",openArchive);bind("closeArchiveBtn",closeArchive);bind("newSongBtn",newSong);bind("saveSongBtn",saveSong);
+function renderSections(){$("sections").innerHTML=song.sections.map((s,i)=>`<article class="section-card"><div class="section-top"><span class="section-name">${String(i+1).padStart(2,"0")} / ${esc(s.name)}</span><div class="section-actions"><button data-up="${s.id}">↑</button><button data-down="${s.id}">↓</button><button data-rename="${s.id}">RENAME</button><button data-pin="${s.id}">PIN LINE</button><button class="danger" data-remove="${s.id}">×</button></div></div><textarea data-section="${s.id}" placeholder="Write your lyrics here...">${esc(s.text)}</textarea><div class="section-foot"><span>${s.text.trim()?s.text.trim().split(/\s+/).length:0} WORDS · ${s.text.split("\n").filter(x=>x.trim()).length} LINES</span><span class="pill">SECTION ${i+1}</span></div></article>`).join("");$("sectionCount").textContent=song.sections.length+" SECTIONS";updateStats()}
+$("sections").addEventListener("input",e=>{if(e.target.matches("[data-section]")){const s=song.sections.find(x=>x.id==e.target.dataset.section);if(s){s.text=e.target.value;changed();const foot=e.target.closest(".section-card").querySelector(".section-foot span");foot.textContent=(s.text.trim()?s.text.trim().split(/\s+/).length:0)+" WORDS · "+s.text.split("\n").filter(x=>x.trim()).length+" LINES";updateStats()}}});
+$("sections").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;let i=song.sections.findIndex(s=>String(s.id)===String(b.dataset.up||b.dataset.down||b.dataset.rename||b.dataset.remove||b.dataset.pin));if(i<0)return;const s=song.sections[i];if(b.dataset.up){if(i>0)[song.sections[i-1],song.sections[i]]=[song.sections[i],song.sections[i-1]]}else if(b.dataset.down){if(i<song.sections.length-1)[song.sections[i+1],song.sections[i]]=[song.sections[i],song.sections[i+1]]}else if(b.dataset.rename){const n=prompt("Rename section:",s.name);if(n?.trim())s.name=n.trim().toUpperCase()}else if(b.dataset.remove){if(!confirm("Delete this section?"))return;song.sections.splice(i,1)}else if(b.dataset.pin){const text=s.text.split("\n").map(x=>x.trim()).filter(Boolean);if(!text.length){notify("Write a line before pinning.");return}const chosen=prompt("Which line should be pinned?\n\n"+text.map((x,j)=>(j+1)+". "+x).join("\n"),"1");const line=text[Number(chosen)-1];if(line){song.pins.unshift({id:id(),text:line,section:s.name});renderPins();notify("Line pinned.")}}renderSections();changed()});
+function updateStats(){const text=song.sections.map(s=>s.text).join("\n");$("wordCount").textContent=text.trim()?text.trim().split(/\s+/).length:0;$("lineCount").textContent=text.split("\n").filter(x=>x.trim()).length;$("charCount").textContent=text.length}
+bind("addSectionBtn",()=>{const n=prompt("Section name:");if(n?.trim()){song.sections.push({id:Date.now(),name:n.trim().toUpperCase(),text:""});renderSections();changed()}});
+bind("standardBtn",()=>{const have=new Set(song.sections.map(s=>s.name));standard.forEach(n=>{if(!have.has(n))song.sections.push({id:Date.now()+Math.random(),name:n,text:""})});renderSections();changed()});
+function renderPins(){const html=song.pins.map(p=>`<div class="list-item">“${esc(p.text)}”<small>${esc(p.section||"PINNED LINE")}</small><button data-copy-pin="${esc(p.id)}">COPY</button><button class="danger" data-unpin="${esc(p.id)}">REMOVE</button></div>`).join("")||'<p class="empty">Pin a strong line from the Song Editor.</p>';$("hookPins").innerHTML=html}
+document.addEventListener("click",e=>{if(e.target.dataset.unpin){song.pins=song.pins.filter(p=>p.id!==e.target.dataset.unpin);renderPins();changed()}if(e.target.dataset.copyPin){const p=song.pins.find(x=>x.id===e.target.dataset.copyPin);if(p)copy(p.text)}});
+function saveVersion(){readForm();song.versions.unshift({id:id(),date:new Date().toISOString(),snapshot:structuredClone({...song,versions:[]})});song.versions=song.versions.slice(0,20);renderVersions();persist();notify("Version saved.");}
+function renderVersions(){$("versionsList").innerHTML=song.versions.length?song.versions.map((v,i)=>`<div class="list-item">VERSION ${song.versions.length-i}<small>${new Date(v.date).toLocaleString()}</small><button data-restore="${esc(v.id)}">RESTORE</button></div>`).join(""):'<p class="empty">No versions saved.</p>'}
+document.addEventListener("click",e=>{if(e.target.dataset.restore){const v=song.versions.find(x=>x.id===e.target.dataset.restore);if(v&&confirm("Restore this version? Current unsaved changes will be replaced.")){const keep=song.versions;song=structuredClone(v.snapshot);song.versions=keep;writeForm();persist();notify("Version restored.")}}});
+bind("versionBtn",saveVersion);bind("saveVersionBtn",saveVersion);
+function currentLyrics(){return song.sections.map(s=>"["+s.name+"]\n"+s.text).join("\n\n")}
+function exportText(){readForm();const p=song.production;return `ISHANT. — SONGWRITING STUDIO\n${song.title||"UNTITLED"}\n\nGENRE: ${song.genre}\nLANGUAGE: ${song.language}\nBPM: ${song.bpm}\nKEY: ${song.key}\nMOOD: ${song.mood}\nCONCEPT: ${song.concept}\n\n${currentLyrics()}\n\nSONG NOTES\n${song.notes}\n\nHOOK VERSIONS\n${(song.hooks||[]).map(h=>h.name+"\n"+h.text).join("\n\n")}\n\nPRODUCTION\nBeat: ${p.beatRef}\nProducer/source: ${p.producer}\nTime signature: ${p.timeSignature}\nArrangement: ${p.arrangementNotes}\nVocal layers: ${p.vocalLayers}\nRecording notes: ${p.recordNotes}\n\nDELIVERY NOTES\n${(song.deliveries||[]).map(d=>`${d.line} | ${d.style} | ${d.emphasis}\n${d.note}`).join("\n\n")}\n\nAD-LIBS\n${(song.adlibs||[]).map(a=>`${a.text} — ${a.place}`).join("\n")}\n`}
+function download(name,content,type="text/plain"){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+bind("exportBtn",()=>{readForm();download((song.title||"song").replace(/[^\w-]+/g,"_")+".txt",exportText());notify("Song exported.")});
+function copy(t){navigator.clipboard?.writeText(t).then(()=>notify("Copied to clipboard.")).catch(()=>notify("Clipboard unavailable in this browser."))}
+
+/* LYRIC INTELLIGENCE */
+function syllables(word){word=String(word).toLowerCase().replace(/[^a-z]/g,"");if(!word)return 0;if(word.length<=3)return 1;word=word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,"").replace(/^y/,"");const m=word.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1)}
+function analyse(line){const words=line.trim().split(/\s+/).filter(Boolean);const counts={};words.forEach(w=>{const k=w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");if(k)counts[k]=(counts[k]||0)+1});const repeated=Object.entries(counts).filter(x=>x[1]>1);const english=words.filter(w=>/^[a-zA-Z'-]+$/.test(w));const syl=english.reduce((n,w)=>n+syllables(w),0);return {words:words.length,syllables:syl,repeated}}
+bind("analyseLineBtn",()=>{const line=$("analysisLine").value.trim();if(!line){notify("Enter a line first.");return}const a=analyse(line);$("lineResult").innerHTML=`<b>${a.words} words</b> · approx. <b>${a.syllables} English syllables</b><br>${a.repeated.length?"Repeated words: "+a.repeated.map(x=>esc(x[0])+" ("+x[1]+")").join(", "):"No repeated words detected."}<br><br><span class="muted">Craft prompts: identify the strongest image, check whether the final word carries impact, and read it aloud against the beat. Syllable counts are approximate.</span>`});
+bind("useSelectedBtn",()=>{const first=song.sections.find(s=>s.text.trim());if(!first){notify("No lyrics written yet.");return}$("analysisLine").value=first.text.split("\n").find(x=>x.trim())||""});
+bind("exploreWordBtn",()=>{const q=$("wordInput").value.trim().toLowerCase();if(!q)return;let matches=Object.entries(vocab).flatMap(([lang,rows])=>rows.filter(r=>r.slice(1,4).some(x=>String(x).toLowerCase()===q)).map(r=>({lang,r})));if(matches.length){$("wordResult").innerHTML=matches.map(({lang,r})=>`<b>${esc(r[1])}</b> <span class="pill">${lang}</span><br>Transliteration: ${esc(r[2])}<br>Meaning: ${esc(r[3])}<br><small>Category: ${esc(r[0])}</small>`).join("<hr style='border-color:#333'>")}else{$("wordResult").textContent="No exact match in the built-in vault. Try a related word or use the translation desk. Online dictionary lookup is not configured for every language."}});
+function renderVocabCategory(cat){const rows=vocab.Hindi.concat(vocab.Urdu).filter(r=>r[0]===cat);$("vocabResults").innerHTML=rows.map(r=>`<div class="list-item"><b>${esc(r[1])}</b> <small>${esc(r[2])} · ${esc(r[3])}</small><button data-wordcopy="${esc(r[1])}">COPY WORD</button></div>`).join("")||"No words in this category yet."}
+$("vocabCategories").innerHTML=categories.map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+$("vocabCategories").addEventListener("click",e=>{if(e.target.dataset.cat)renderVocabCategory(e.target.dataset.cat)});
+$("languageChips").addEventListener("click",e=>{const lang=e.target.dataset.vocab;if(!lang)return;const rows=vocab[lang]||[];$("multiVocab").innerHTML=rows.map(r=>`<div class="list-item"><b>${esc(r[1])}</b><small>${esc(r[2])} · ${esc(r[3])}</small><button data-wordcopy="${esc(r[1])}">COPY WORD</button></div>`).join("")});
+document.addEventListener("click",e=>{if(e.target.dataset.wordcopy)copy(e.target.dataset.wordcopy)});
+async function fetchJSON(url){const res=await fetch(url);if(!res.ok)throw new Error("Request failed");return res.json()}
+bind("rhymeBtn",async()=>{const q=$("rhymeInput").value.trim();if(!q)return;const type=$("rhymeType").value;const limit=$("rhymeLimit").value;$("rhymeResult").textContent="Searching...";try{const data=await fetchJSON("https://api.datamuse.com/words?"+type+"="+encodeURIComponent(q)+"&max="+limit);$("rhymeResult").innerHTML=data.length?data.map(x=>`<button class="chip" data-wordcopy="${esc(x.word)}">${esc(x.word)}</button>`).join(""):"No results found. Try another word."}catch{$("rhymeResult").textContent="Rhyme lookup needs an internet connection. You can still use your own rhyme patterns offline."}});
+bind("translateBtn",async()=>{const q=$("translateInput").value.trim();if(!q)return;const from=$("fromLang").value,to=$("toLang").value;$("translateResult").textContent="Translating...";try{const d=await fetchJSON("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+from+"|"+to);$("translateResult").textContent=d.responseData?.translatedText||"No translation returned. Verify with another source."}catch{$("translateResult").textContent="Translation service unavailable. Check your connection and try again."}});
+
+/* HOOK LAB */
+function saveHook(){const text=$("hookText").value.trim();if(!text){notify("Write a hook first.");return}song.hooks.unshift({id:id(),name:$("hookName").value.trim()||"Hook variation "+(song.hooks.length+1),text,date:new Date().toISOString()});$("hookText").value="";$("hookName").value="";renderHooks();persist();notify("Hook version saved.")}
+function renderHooks(){$("hookList").innerHTML=song.hooks.length?song.hooks.map((h,i)=>`<div class="archive-card"><strong>${esc(h.name)}</strong><small>VERSION ${song.hooks.length-i} · ${new Date(h.date).toLocaleString()}</small><div style="white-space:pre-wrap;font-size:12px;line-height:1.8;margin:10px 0">${esc(h.text)}</div><button data-hookload="${esc(h.id)}">LOAD INTO EDITOR</button><button data-hookcopy="${esc(h.id)}">COPY</button><button class="danger" data-hookdel="${esc(h.id)}">DELETE</button></div>`).join(""):'<p class="empty">No hook versions saved yet.</p>';renderPins()}
+bind("saveHookBtn",saveHook);bind("clearHookBtn",()=>{$("hookText").value="";$("hookName").value=""});
+document.addEventListener("click",e=>{const h=song.hooks.find(x=>x.id===e.target.dataset.hookload||x.id===e.target.dataset.hookcopy||x.id===e.target.dataset.hookdel);if(!h)return;if(e.target.dataset.hookload){$("hookText").value=h.text;$("hookName").value=h.name;notify("Hook loaded into editor.")}if(e.target.dataset.hookcopy)copy(h.text);if(e.target.dataset.hookdel&&confirm("Delete this hook version?")){song.hooks=song.hooks.filter(x=>x.id!==h.id);renderHooks();persist()}});
+
+/* FLOW & DELIVERY */
+bind("mapFlowBtn",mapFlow);
+function mapFlow(){const lines=$("flowText").value.split("\n").filter(x=>x.trim());lastFlow=lines.map((line,i)=>({line,words:line.trim().split(/\s+/).length,syl:line.trim().split(/\s+/).filter(w=>/^[a-zA-Z'-]+$/.test(w)).reduce((n,w)=>n+syllables(w),0)}));$("flowResult").innerHTML=lastFlow.length?lastFlow.map((x,i)=>`<div class="list-item"><b>BAR ${String(i+1).padStart(2,"0")}</b> · ${x.words} words · ~${x.syl} English syllables<div class="muted">${esc(x.line)}</div></div>`).join(""):'<p class="empty">Add one bar per line.</p>'}
+bind("loadVerseBtn",()=>{const s=song.sections.find(x=>/VERSE/i.test(x.name)&&x.text.trim())||song.sections.find(x=>x.text.trim());if(!s){notify("No written section found.");return}$("flowText").value=s.text;mapFlow()});
+function saveDelivery(){const line=$("deliveryLine").value.trim(),note=$("deliveryNote").value.trim();if(!line&&!note){notify("Add a line reference or note.");return}song.deliveries.unshift({id:id(),line:line||"Unassigned line",style:$("deliveryStyle").value,emphasis:$("emphasis").value,note});$("deliveryNote").value="";renderFlowNotes();persist();notify("Performance note saved.")}
+function renderFlowNotes(){$("deliveryList").innerHTML=song.deliveries.length?song.deliveries.map(d=>`<div class="list-item"><b>${esc(d.line)}</b><small>${esc(d.style)} · ${esc(d.emphasis)}</small>${esc(d.note)}<br><button class="danger" data-delivery="${esc(d.id)}">REMOVE</button></div>`).join(""):'<p class="empty">No delivery notes yet.</p>'; $("adlibList").innerHTML=song.adlibs.length?song.adlibs.map(a=>`<div class="list-item">${esc(a.text)}<small>${esc(a.place)}</small><button class="danger" data-adlib="${esc(a.id)}">REMOVE</button></div>`).join(""):'<p class="empty">No ad-libs saved.</p>'}
+bind("saveDeliveryBtn",saveDelivery);bind("addAdlibBtn",()=>{const text=$("adlibText").value.trim();if(!text)return;song.adlibs.unshift({id:id(),text,place:$("adlibPlace").value.trim()||"Unassigned"});$("adlibText").value="";$("adlibPlace").value="";renderFlowNotes();persist()});
+document.addEventListener("click",e=>{if(e.target.dataset.delivery){song.deliveries=song.deliveries.filter(x=>x.id!==e.target.dataset.delivery);renderFlowNotes();persist()}if(e.target.dataset.adlib){song.adlibs=song.adlibs.filter(x=>x.id!==e.target.dataset.adlib);renderFlowNotes();persist()}});
+
+/* INSPIRATION */
+bind("generatePromptBtn",()=>{const mood=$("promptMood").value,style=$("promptStyle").value;const matches=prompts.filter(p=>p[0]===mood||p[1]===style);const p=matches[Math.floor(Math.random()*matches.length)]||prompts[Math.floor(Math.random()*prompts.length)];currentPrompt=`${style} / ${mood}\n${p[2]}`;$("promptResult").textContent=currentPrompt});
+bind("usePromptBtn",()=>{if(!currentPrompt)return notify("Generate a prompt first.");$("concept").value=($("concept").value?$("concept").value+"\n":"")+currentPrompt;changed();activateTab("editor");notify("Prompt added to song concept.")});
+bind("savePromptBtn",()=>{if(!currentPrompt)return notify("Generate a prompt first.");song.ideas.unshift({id:id(),text:currentPrompt,date:new Date().toISOString()});renderIdeas();persist();notify("Idea saved.")});
+bind("generateImageBtn",()=>{const a=[...images].sort(()=>Math.random()-.5).slice(0,3),b=contrasts[Math.floor(Math.random()*contrasts.length)];$("imageResult").innerHTML=a.map((x,i)=>`<div class="list-item"><b>IMAGE ${i+1}</b><br>${esc(x)}</div>`).join("")+`<div class="list-item"><b>CONTRAST</b><br>${esc(b)}</div>`});
+bind("newConstraintBtn",()=>{$("constraintText").textContent=constraints[Math.floor(Math.random()*constraints.length)]});
+function renderIdeas(){$("ideaList").innerHTML=song.ideas.length?song.ideas.map(i=>`<div class="list-item">${esc(i.text)}<small>${new Date(i.date).toLocaleDateString()}</small><button data-idea-use="${esc(i.id)}">USE</button><button class="danger" data-idea-del="${esc(i.id)}">DELETE</button></div>`).join(""):'<p class="empty">Save prompts here to revisit later.</p>'}
+document.addEventListener("click",e=>{const i=song.ideas.find(x=>x.id===e.target.dataset.ideaUse||x.id===e.target.dataset.ideaDel);if(!i)return;if(e.target.dataset.ideaUse){$("concept").value=($("concept").value?$("concept").value+"\n":"")+i.text;changed();activateTab("editor")}if(e.target.dataset.ideaDel){song.ideas=song.ideas.filter(x=>x.id!==i.id);renderIdeas();persist()}});
+
+/* PRODUCTION DESK */
+const checklistItems=["Instrumental / beat reference confirmed","BPM and key checked","Lyrics finalised","Lead vocal plan ready","Doubles / harmonies planned","Ad-libs marked","Recording space prepared","Test take reviewed"];
+function readProduction(){song.production={beatRef:$("beatRef").value,producer:$("producer").value,timeSignature:$("timeSignature").value,arrangementNotes:$("arrangementNotes").value,vocalLayers:$("vocalLayers").value,recordNotes:$("recordNotes").value,checks:song.production?.checks||{}}}
+function renderProduction(){const p=song.production||{};$("beatRef").value=p.beatRef||"";$("producer").value=p.producer||"";$("timeSignature").value=p.timeSignature||"4/4";$("arrangementNotes").value=p.arrangementNotes||"";$("vocalLayers").value=p.vocalLayers||"";$("recordNotes").value=p.recordNotes||"";$("checklist").innerHTML=checklistItems.map((x,i)=>`<label style="display:flex;gap:9px;align-items:center;letter-spacing:0;color:#bbb;font:11px 'Space Grotesk';margin:12px 0"><input type="checkbox" data-check="${i}" style="width:auto;margin:0" ${p.checks?.[i]?"checked":""}>${x}</label>`).join("");$("snapshot").innerHTML=`<b>${esc(song.title||"UNTITLED")}</b><br>${esc(song.genre)} · ${esc(song.language)}<br>${esc(song.bpm)} BPM · ${esc(song.key)}<br>${esc(p.timeSignature||"4/4")}` }
+bind("saveProductionBtn",()=>{readProduction();persist();notify("Production notes saved.")});
+$("checklist").addEventListener("change",e=>{if(e.target.dataset.check!==undefined){readProduction();song.production.checks[e.target.dataset.check]=e.target.checked;persist()}});
+["beatRef","producer","timeSignature","arrangementNotes","vocalLayers","recordNotes"].forEach(k=>$(k).addEventListener("input",()=>{readProduction();clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>persist(),500)}));
+bind("exportHandoffBtn",()=>{readProduction();const p=song.production;const txt=`PRODUCTION HANDOFF — ${song.title||"UNTITLED"}\nGenre: ${song.genre}\nLanguage: ${song.language}\nBPM: ${song.bpm}\nKey: ${song.key}\nTime signature: ${p.timeSignature}\nBeat reference: ${p.beatRef}\nProducer/source: ${p.producer}\n\nARRANGEMENT\n${p.arrangementNotes}\n\nVOCAL LAYERS\n${p.vocalLayers}\n\nRECORDING NOTES\n${p.recordNotes}\n\nCHECKLIST\n${checklistItems.map((x,i)=>(p.checks[i]?"[x] ":"[ ] ")+x).join("\n")}`;download((song.title||"song")+"_production_handoff.txt",txt);notify("Handoff exported.")});
+
+/* EXPORT + EVENTS */
+bind("exportHandoffBtn",()=>readProduction());
+$("archiveModal").addEventListener("click",e=>{if(e.target===$("archiveModal"))closeArchive()});
+window.addEventListener("beforeunload",()=>{readForm();readProduction();persist()});
+
+/* INIT */
+function init(){const draft=read(DRAFT,null);if(draft){song={...blankSong(),...draft};song.sections=draft.sections||[];song.pins=draft.pins||[];song.hooks=draft.hooks||[];song.deliveries=draft.deliveries||[];song.adlibs=draft.adlibs||[];song.ideas=draft.ideas||[];song.versions=draft.versions||[];song.production=draft.production||blankSong().production;}writeForm();renderArchive();renderVocabCategory("भावनाएँ");status("READY / DRAFT RECOVERED");}
+init();
+})();
+</script>
+</body>
+</html>
