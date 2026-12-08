@@ -1665,3 +1665,39 @@ footer > span {
     background: transparent;
     color: #a51e27;
 } 
+/* FIX: CINEMATIC ROOFTOP HERO BACKGROUND */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: #080808 !important;
+}
+
+.hero-background {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(8,8,8,0.95) 0%,
+            rgba(8,8,8,0.65) 45%,
+            rgba(8,8,8,0.15) 100%
+        ),
+        url("./ishant-rooftop-artist.png") !important;
+
+    background-position: center, center 45% !important;
+    background-size: cover, cover !important;
+    background-repeat: no-repeat, no-repeat !important;
+}
+
+.hero-grain {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
