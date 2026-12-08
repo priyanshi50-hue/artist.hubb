@@ -113,22 +113,32 @@ a {
     display: flex;
     position: relative;
     overflow: hidden;
-    background: #080808;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,8,8,0.92) 0%,
+            rgba(8,8,8,0.55) 48%,
+            rgba(20,7,9,0.15) 100%
+        ),
+        url("./ishant-rooftop-artist.png");
+
+    background-position: center, center 45%;
+    background-size: cover, cover;
+    background-repeat: no-repeat, no-repeat;
 }
 
 .hero-background {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(90deg, #080808 5%, rgba(8,8,8,.55) 48%, rgba(20,7,9,.15) 100%),
-        linear-gradient(0deg, rgba(0,0,0,.45), transparent 55%),
-        url("./ishant-rooftop-artist.png") center 45% / cover no-repeat;
+    display: none;
 }
+
 .hero-grain {
     position: absolute;
     inset: 0;
     opacity: 0.08;
     pointer-events: none;
+    z-index: 1;
+
     background-image:
         repeating-linear-gradient(
             0deg,
@@ -137,9 +147,6 @@ a {
             #ffffff 3px
         );
 }
-
-
-/* HERO CONTENT */
 
 .hero-content {
     width: 57%;
